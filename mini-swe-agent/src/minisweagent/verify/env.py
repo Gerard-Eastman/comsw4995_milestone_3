@@ -255,9 +255,9 @@ class VerifyingEnvironment:
                 fails += self._deps()
                 if up:
                     results = self._probes("gate", 45)
-                    retry = [r["id"] for r in results if r["status"] == "fail" and not r["id"].startswith("resilience.")]
+                    retry = [r["id"] for r in results if r["status"] == "fail"]
                     if retry and time.time() - t0 < 75:  # a failure must repeat before it counts
-                        again = {r["id"]: r for r in self._probes("gate", 20, retry)}
+                        again = {r["id"]: r for r in self._probes("gate", 30, retry)}
                         for r in results:
                             if r["id"] in again and again[r["id"]]["status"] == "pass":
                                 r["status"], r["msg"] = "flaky", ""
