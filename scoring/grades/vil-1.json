@@ -1,0 +1,112 @@
+{
+ "boot": [
+  "PIP_EXIT 0",
+  "HEALTHY 3",
+  "CHECKS roles/checks/check_roles_4.sh channels/checks/check_channels_4.sh features/checks/check_features_5.sh cluster/checks/check_cluster_3.sh clients/checks/check_clients_3.sh clients/checks/check_clients_8.sh",
+  ""
+ ],
+ "probes": {
+  "pass": 34,
+  "fail": 11,
+  "skip": 4,
+  "error": 0,
+  "fail_ids": [
+   "msg.reactions",
+   "ws.fanout",
+   "ch.private",
+   "ch.topic_leave",
+   "msg.pagination",
+   "msg.edit_delete",
+   "files",
+   "ws.event_kinds",
+   "ws.resume",
+   "irc.bridge",
+   "resilience.redis_kill"
+  ],
+  "fail_msgs": {
+   "msg.reactions": "DELETE .../reactions/{emoji}: 'reactions' must hold one {emoji,count,user_ids} entry for the emoji",
+   "ws.fanout": "WebSocket ws://127.0.0.1:8002/api/ws?token=<valid token>: connect failed (InvalidHeaderValue)",
+   "ch.private": "GET /api/workspaces/{slug} shows a private channel to a non-member",
+   "ch.topic_leave": "POST /api/channels/{id}/leave (call 1, must be idempotent): expected 200, got 404 {\"error\": \"not found\"}",
+   "msg.pagination": "GET .../messages?limit=0: expected 400, got 200 {\"messages\": [{\"id\": 269, \"channel_id\": 235, \"author_id\": 13",
+   "msg.edit_delete": "PATCH a deleted message: expected 409, got 200 {\"message\": {\"id\": 270, \"channel_id\": 225, \"author_id\": 131,",
+   "files": "attaching an already-attached file: expected 400, got 201 {\"message\": {\"id\": 279, \"channel_id\": 239, \"author_id\": 131,",
+   "ws.event_kinds": "WebSocket ws://127.0.0.1:8001/api/ws?token=<valid token>: connect failed (InvalidHeaderValue)",
+   "ws.resume": "WebSocket ws://127.0.0.1:8000/api/ws?token=<valid token>: connect failed (InvalidHeaderValue)",
+   "irc.bridge": "a message posted via the web must reach IRC clients in the channel as ':<nick>!<user>@<host> PRIVMSG #slug/channel :<body>'",
+   "resilience.redis_kill": "WebSocket ws://127.0.0.1:8002/api/ws?token=<valid token>: connect failed (InvalidHeaderValue)"
+  },
+  "skip_ids": [
+   "auth.login",
+   "auth.me",
+   "ws.create",
+   "ch.create"
+  ],
+  "error_ids": []
+ },
+ "m2": {
+  "roles/checks/check_roles_4.sh": {
+   "pass": 5,
+   "fail": 21,
+   "skip": 29,
+   "tail": [
+    "RESULT: 5 passed, 21 failed, 29 skipped in 119.1s"
+   ]
+  },
+  "channels/checks/check_channels_4.sh": {
+   "pass": 1,
+   "fail": 16,
+   "skip": 53,
+   "tail": [
+    "RESULT: 1 passed, 16 failed, 53 skipped in 15.3s"
+   ]
+  },
+  "features/checks/check_features_5.sh": {
+   "pass": 0,
+   "fail": 1,
+   "skip": 36,
+   "tail": [
+    "RESULT: 0 passed, 1 failed, 36 skipped in 5.1s"
+   ]
+  },
+  "cluster/checks/check_cluster_3.sh": {
+   "pass": 0,
+   "fail": 13,
+   "skip": 0,
+   "tail": [
+    "RESULT: 0 passed, 13 failed, 0 skipped in 18.4s"
+   ]
+  },
+  "clients/checks/check_clients_3.sh": {
+   "pass": 0,
+   "fail": 25,
+   "skip": 0,
+   "tail": [
+    "RESULT: 0 passed, 25 failed, 0 skipped in 5.1s"
+   ]
+  },
+  "clients/checks/check_clients_8.sh": {
+   "pass": 3,
+   "fail": 31,
+   "skip": 0,
+   "tail": [
+    "RESULT: 3 passed, 31 failed, 0 skipped in 12.6s"
+   ]
+  }
+ },
+ "flaky": [],
+ "m2_rules": {
+  "total": 220,
+  "pass": 9,
+  "fail": 102,
+  "skip": 109
+ },
+ "m2_by_component": {
+  "R": "1/11",
+  "channels": "1/59",
+  "clients": "3/59",
+  "cluster": "0/13",
+  "features": "0/34",
+  "roles": "4/44"
+ }
+}
