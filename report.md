@@ -96,11 +96,15 @@ Runs compared: Baseline 1 and 2 against Improvement 2 only 1 and 2.
 | Probes on final app (of 49) | 20 | 8 | 41 | 34 |
 | M2 rules on final app | 7 | 15 | 22 | 32 |
 
-1. **Does it help?** Yes. The mean number of passing probes goes from 14 to 37.5, and the mean
-   on the milestone 2 rules, which the gate does not optimise for, from 11 to 27. The repeats agree
-   in direction: both improvement runs beat both baselines on both measures. The spread is large
-   (41 against 34 probes), and two repeats are too few to say more than that. The absolute level
-   is still low: 22 and 32 of about 219 rules.
+1. **Does it help?** Yes. Our main evidence is the milestone 2 rule suite, because the agent never
+   sees it: the mean goes from 11 rules (7 and 15) to 27 (22 and 32). The probe count goes from a
+   mean of 14 to 37.5, but the refusals list exactly these probes, so a higher probe count mostly
+   shows that the gate did its job, not that the app is close to done. The repeats agree in
+   direction: both improvement runs beat both baselines on both measures. Two repeats are too few
+   to say more than that. The absolute level is still low: 22 and 32 of about 219 rules, roughly
+   10 to 15%. This number is somewhat pessimistic, since some milestone 2 rules follow conventions
+   of our milestone 2 spec that an agent with an empty `/spec` cannot know, and several apps stop
+   answering during the suite, which fails every later rule.
 2. **Did the agent use it?** It could not avoid it, and it acted on it. In run 1 the agent
    submitted at step 49 after its own checks; the gate found 22 failures and refused. The agent
    then fixed failures and resubmitted five more times, and the passing count rose at every gate.
