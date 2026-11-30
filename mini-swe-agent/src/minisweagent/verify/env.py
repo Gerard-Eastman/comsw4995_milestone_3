@@ -168,6 +168,22 @@ class VerifyingEnvironment:
         finally:
             script.unlink(missing_ok=True)
 
+    @staticmethod
+    def _failures(results: list[dict]) -> list[dict]:
+        """Failed probes, plus what kept other probes from running: a failed setup request or a cluster too slow to finish."""
+        fails, seen = [], set()
+        for r in results:
+            if r["status"] == "fail":
+                fails.append(r)
+            elif r["status"] == "skip" and r["msg"] not in seen:
+                seen.add(r["msg"])
+                if r["msg"].startswith("setup step failed"):
+                    fails.append({**r, "msg": f"could not run: {r['msg']}"})
+                elif "time limit" in r["msg"] and "slow" not in seen:
+                    seen.add("slow")
+                    fails.append({**r, "id": "speed", "area": "Performance", "msg": "the cluster answered too slowly for the probes to finish (requests hang or take seconds); every request must return promptly."})
+        return fails
+
     def _lines(self, fails: list[dict]) -> list[str]:
         """At most SHOWN_LINES failure lines; items already shown twice give way to ones not shown yet."""
         order = sorted(range(len(fails)), key=lambda i: (self.shown[fails[i]["id"]] >= 2, i))
@@ -263,7 +279,7 @@ class VerifyingEnvironment:
                         for r in results:
                             if r["id"] in again and again[r["id"]]["status"] == "pass":
                                 r["status"], r["msg"] = "flaky", ""
-                    fails += [r for r in results if r["status"] == "fail"]
+                    fails += self._failures(results)
                     if proc is not None and proc.poll() is not None:
                         fails.insert(0, {"id": "boot.foreground", "area": "Boot", "msg": f"/app/start.sh exited (code {proc.returncode}) while the cluster was still being tested; it must stay in the foreground and keep the cluster alive."})
             finally:
@@ -281,7 +297,7 @@ class VerifyingEnvironment:
             "seconds": round(time.time() - t0, 1),
             "n_pass": counts["pass"] + counts["flaky"],
             "n_fail": len(fails),
-            "n_skip": counts["skip"],
+            "n_skip": counts["skip"] - sum(f["status"] == "skip" for f in fails if "status" in f),
             "n_error": counts["error"],
             "restarted": restarted,
             "pid": self.cluster_proc.pid if self.cluster_proc else None,
@@ -335,7 +351,7 @@ class VerifyingEnvironment:
             self._event("audit", running=False)
             return [f"{head} Nothing answers GET /api/health on 127.0.0.1:8000-8002, so the cluster is not running. When you submit, the harness starts /app/start.sh on a clean /app and tests the API contract; a failing submit is not accepted."]
         results = self._probes("audit", 25)
-        fails = (self._guard(self._deps) or []) + [r for r in results if r["status"] == "fail"]
+        fails = (self._guard(self._deps) or []) + self._failures(results)
         counts = Counter(r["status"] for r in results)
         self._event("audit", running=True, n_pass=counts["pass"], n_fail=len(fails), n_skip=counts["skip"], fails=[f["id"] for f in fails])
         self._record_live(results)
