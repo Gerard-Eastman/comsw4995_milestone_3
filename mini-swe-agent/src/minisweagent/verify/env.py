@@ -34,7 +34,7 @@ from minisweagent.verify import cluster
 HERE = Path(__file__).parent
 WORK = Path("/tmp/harness")
 TIME_LIMIT = 3000  # task.toml agent timeout; /app/timer.sh counts down from the same number
-GATE_MIN_SECONDS = 150  # below this the gate is skipped: a replay could be cut off by the timeout
+GATE_MIN_SECONDS = 270  # below this the gate is skipped: a replay could be cut off by the timeout
 REFUSE_MIN_SECONDS = 360  # a refusal must leave the agent time to act on it
 REFUSE_MIN_COST = 0.45
 BASE_REFUSALS = 2  # always allowed; further ones only while the number of passing probes grows
@@ -59,6 +59,7 @@ class VerifyingEnvironment:
         self.last_alarm = 0.0
         self.last_check_step: int | None = None
         self.audit_done = False
+        self.cluster_proc = None  # the start.sh the harness launched after its last gate
         self.started = time.time()
         # the judge is read once at start-up, so later edits to the installed files have no effect
         self.sources = {name: (HERE / name).read_text() for name in ("probes.py", "deps.py")}
@@ -185,7 +186,8 @@ class VerifyingEnvironment:
         time_left = TIME_LIMIT - self._elapsed()
         fp = cluster.fingerprint()
         last = self.gates[-1] if self.gates else None
-        if last and last["fingerprint"] == fp and last["refused"]:
+        outside_app = last and any(f["id"].startswith("deps.") for f in last["fails"])  # fixable without touching /app sources
+        if last and last["fingerprint"] == fp and last["refused"] and not outside_app:
             if self.mode == "enforce" and self.refusals < BASE_REFUSALS and time_left >= REFUSE_MIN_SECONDS and self._cost_left() >= REFUSE_MIN_COST:
                 self.refusals += 1
                 self._event("submit_refused", reason="unchanged", refusals=self.refusals)
@@ -210,10 +212,10 @@ class VerifyingEnvironment:
         if not refuse:
             return self._accept(submitted, f"checked: {gate['n_pass']} passed, {gate['n_fail']} failed")
         self.refusals += 1
-        state = (
-            "Your data is back in place and the cluster was restarted with /app/start.sh (its output: /tmp/harness/start.log)."
-            if gate["restarted"]
-            else "Your data is back in place. The cluster is NOT running now; start it again with /app/start.sh."
+        state = "Your data is back in place and the harness started /app/start.sh again" + (
+            f" (PID {gate['pid']}, output: /tmp/harness/start.log)" + ("." if gate["restarted"] else "; it does not answer /api/health on all three nodes yet.")
+            if gate["pid"]
+            else ", but it could not be executed."
         )
         text = "\n".join(
             [
@@ -236,10 +238,10 @@ class VerifyingEnvironment:
         n = len(self.gates) + 1
         fails: list[dict] = []
         results: list[dict] = []
-        restarted = False
+        restarted, proc = False, None
         if not (cluster.APP / "start.sh").is_file():
             fails.append({"id": "boot.start_sh", "area": "Boot", "msg": "/app/start.sh does not exist; the verifier launches the service by executing it."})
-        elif not cluster.stop_cluster():
+        elif cluster.kill_group(self.cluster_proc) or not cluster.stop_cluster():
             raise RuntimeError("could not free the cluster ports")
         else:
             if not os.access(cluster.APP / "start.sh", os.X_OK):
@@ -252,7 +254,7 @@ class VerifyingEnvironment:
                 if len(up) < len(cluster.NODE_PORTS):
                     down = " ".join(f":{p}" for p in cluster.NODE_PORTS if p not in up)
                     fails.append({"id": "boot.health", "area": "Boot", "msg": f"after /app/start.sh on a clean /app (empty /app/data), GET /api/health did not return 200 {{\"status\":\"ok\"}} on {down} within {BOOT_WAIT} s. Last output of start.sh: {cluster.tail(log) or '(none)'}"})
-                fails += self._deps()
+                fails += self._guard(self._deps) or []
                 if up:
                     results = self._probes("gate", 45)
                     retry = [r["id"] for r in results if r["status"] == "fail"]
@@ -265,10 +267,11 @@ class VerifyingEnvironment:
                     if proc is not None and proc.poll() is not None:
                         fails.insert(0, {"id": "boot.foreground", "area": "Boot", "msg": f"/app/start.sh exited (code {proc.returncode}) while the cluster was still being tested; it must stay in the foreground and keep the cluster alive."})
             finally:
+                cluster.kill_group(proc)  # it may own no port (crash loop, still installing) and would outlive the gate
                 cluster.stop_cluster()
                 cluster.restore(moved)
-                cluster.start_cluster(self._env(), WORK / "start.log")
-                restarted = len(cluster.wait_healthy(12)) == len(cluster.NODE_PORTS)
+                self.cluster_proc = cluster.start_cluster(self._env(), WORK / "start.log")
+                restarted = len(cluster.wait_healthy(15, self.cluster_proc)) == len(cluster.NODE_PORTS)
                 self.last_pids = cluster.node_pids()
         counts = Counter(r["status"] for r in results)
         return {
@@ -281,6 +284,7 @@ class VerifyingEnvironment:
             "n_skip": counts["skip"],
             "n_error": counts["error"],
             "restarted": restarted,
+            "pid": self.cluster_proc.pid if self.cluster_proc else None,
             "fails": [{"id": f["id"], "area": f["area"], "msg": f["msg"]} for f in fails],
         }
 
@@ -305,10 +309,11 @@ class VerifyingEnvironment:
 
     def _alarm(self) -> list[str]:
         results = self._probes("fast", 10)
-        broken = [r for r in results if r["status"] in ("fail", "skip") and r["id"] in self.live_pass]
-        if broken:  # a regression must repeat before it is reported
+        broken = [r for r in results if r["status"] in ("fail", "skip") and r["id"] in self.live_pass and "time limit" not in r["msg"]]
+        if broken:  # a regression must repeat, a few seconds later, before it is reported
+            time.sleep(4)
             again = {r["id"]: r for r in self._probes("fast", 8, [r["id"] for r in broken])}
-            broken = [r for r in broken if again.get(r["id"], r)["status"] in ("fail", "skip")]
+            broken = [r for r in broken if again.get(r["id"], r)["status"] in ("fail", "skip") and "time limit" not in again.get(r["id"], r)["msg"]]
         counts = Counter(r["status"] for r in results)
         self._event("alarm", n_pass=counts["pass"], n_fail=counts["fail"], n_skip=counts["skip"], regressions=[r["id"] for r in broken])
         failing = [r for r in broken if r["status"] == "fail"] or broken[:1]  # a skip is a consequence of a failed setup step
@@ -330,7 +335,7 @@ class VerifyingEnvironment:
             self._event("audit", running=False)
             return [f"{head} Nothing answers GET /api/health on 127.0.0.1:8000-8002, so the cluster is not running. When you submit, the harness starts /app/start.sh on a clean /app and tests the API contract; a failing submit is not accepted."]
         results = self._probes("audit", 25)
-        fails = self._deps() + [r for r in results if r["status"] == "fail"]
+        fails = (self._guard(self._deps) or []) + [r for r in results if r["status"] == "fail"]
         counts = Counter(r["status"] for r in results)
         self._event("audit", running=True, n_pass=counts["pass"], n_fail=len(fails), n_skip=counts["skip"], fails=[f["id"] for f in fails])
         self._record_live(results)

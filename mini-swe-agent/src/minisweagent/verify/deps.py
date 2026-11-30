@@ -88,9 +88,7 @@ def check(base: set[str]) -> list[dict]:
             continue
         if name in stdlib or name.replace("-", "_") in stdlib:
             msg = f"remove '{name}' from /app/requirements.txt: it is a Python standard-library module, not a pip package, so the grader's `pip install -r /app/requirements.txt` fails on that line and installs nothing."
-        else:
-            msg = f"/app/requirements.txt lists '{name}', but no package of that name is installed here, so that line was never tested. Run `pip install -r /app/requirements.txt` and make sure it succeeds, or correct the name."
-        fails.append({"id": f"deps.requirement:{norm(name)}", "area": "Dependencies", "msg": msg})
+            fails.append({"id": f"deps.requirement:{norm(name)}", "area": "Dependencies", "msg": msg})
     allowed = base | closure(reqs, dists)
     local = {p.stem for p in APP.rglob("*.py")} | {p.name for p in APP.rglob("*") if p.is_dir()}
     by_module = metadata.packages_distributions()

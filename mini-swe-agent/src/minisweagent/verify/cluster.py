@@ -113,11 +113,12 @@ def start_cluster(env: dict[str, str], log: Path) -> subprocess.Popen | None:
     cmd = [str(script)] if os.access(script, os.X_OK) else ["sh", str(script)]
     log.parent.mkdir(parents=True, exist_ok=True)
     with log.open("wb") as out:
-        try:
-            return subprocess.Popen(cmd, cwd=APP, env=env, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
-        except OSError as e:
-            out.write(f"could not execute {script}: {e}\n".encode())
-            return None
+        for attempt in (cmd, ["sh", str(script)]):  # like a shell, fall back to sh when the file has no shebang
+            try:
+                return subprocess.Popen(attempt, cwd=APP, env=env, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
+            except OSError as e:
+                out.write(f"could not execute {' '.join(attempt)}: {e}\n".encode())
+        return None
 
 
 def health(port: int, timeout: float = 1.5) -> dict | None:
@@ -182,10 +183,16 @@ def restore(moved: list[tuple[Path, Path]]) -> None:
     for src, dst in reversed(moved):
         if not dst.exists():
             continue
-        if src.is_dir() and not src.is_symlink():
-            shutil.rmtree(src, ignore_errors=True)
-        elif src.exists():
-            src.unlink()
+        for _ in range(3):  # whatever the replay created in its place goes away
+            if src.is_dir() and not src.is_symlink():
+                shutil.rmtree(src, ignore_errors=True)
+            elif src.exists():
+                src.unlink()
+            if not src.exists():
+                break
+            time.sleep(0.3)
+        if src.exists():
+            raise OSError(f"cannot restore {src}: something keeps recreating it; the original is kept at {dst}")
         src.parent.mkdir(parents=True, exist_ok=True)
         shutil.move(dst, src)
 
@@ -198,16 +205,32 @@ def code_files() -> list[Path]:
     return sorted(files)
 
 
+SOURCE = (".py", ".sh", ".html", ".js", ".css", ".sql", ".txt", ".json", ".toml", ".yaml", ".yml", ".cfg", ".ini", ".conf")
+
+
 def fingerprint() -> str:
-    """Hash of the code under /app (names, sizes, mtimes); databases, logs and data dirs are ignored."""
+    """Hash of the source files under /app (path, mode, content); data, logs and uploads are ignored."""
     h = hashlib.sha1()
     for f in code_files():
         try:
-            st = f.stat()
-            h.update(f"{f}\0{st.st_size}\0{st.st_mtime_ns}\n".encode())
+            if f.suffix in SOURCE and f.stat().st_size < 5_000_000:
+                h.update(f"{f}\0{f.stat().st_mode}\0".encode() + f.read_bytes())
         except OSError:
             pass
     return h.hexdigest()[:16]
+
+
+def kill_group(proc: subprocess.Popen | None) -> None:
+    """Kill a start.sh the harness launched itself (it runs in its own session)."""
+    if proc is not None:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except OSError:
+            pass
+        try:
+            proc.wait(timeout=3)
+        except subprocess.TimeoutExpired:
+            pass
 
 
 def container_age() -> float | None:

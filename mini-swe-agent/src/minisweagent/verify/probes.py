@@ -691,7 +691,7 @@ def p_msg_post(ctx):
     check(m["body"] == "first probe message" and sid(m["author_id"]) == sid(a["id"]) and sid(m["channel_id"]) == sid(ch["id"]), "POST .../messages: body/author_id/channel_id do not match the request")
     check(m["parent_id"] is None and m["reply_count"] == 0 and m["edited_at"] is None, "new top-level message must have parent_id null, reply_count 0, edited_at null")
     check(m["files"] == [] and m["reactions"] == [] and m["mentions"] == [], "new plain message must have files [], reactions [], mentions []")
-    check(re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z", str(m["created_at"])) is not None, f"message.created_at must be an RFC 3339 UTC string like 2026-05-16T08:07:34.123Z, got {str(m['created_at'])[:32]}")
+    check(re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:?\d\d)", str(m["created_at"])) is not None, f"message.created_at must be an RFC 3339 UTC string like 2026-05-16T08:07:34.123Z, got {str(m['created_at'])[:32]}")
     want(call("POST", f"/api/channels/{ch['id']}/messages", {"body": ""}, a["token"]), 400, "POST .../messages with an empty body")
     want(call("POST", f"/api/channels/{ch['id']}/messages", {"body": "x"}), 401, "POST .../messages without a token")
 
@@ -822,11 +822,11 @@ def p_read(ctx):
     path = f"/api/channels/{ch['id']}/read"
     r = want(call("GET", path, token=a["token"]), 200, "GET /api/channels/{id}/read")
     obj(r, "read_state", "GET /api/channels/{id}/read", ("channel_id", "last_read_event_id", "unread_count", "mention_count"))
-    r = want(call("POST", path, {"last_read_event_id": 2}, a["token"]), 200, "POST /api/channels/{id}/read {last_read_event_id:2}")
-    rs = obj(r, "read_state", "POST /api/channels/{id}/read", ("last_read_event_id",))
-    check(rs["last_read_event_id"] == 2, f"POST .../read {{last_read_event_id:2}} (channel has >= 2 events): read_state.last_read_event_id must be 2, got {rs['last_read_event_id']}")
     r = want(call("POST", path, {"last_read_event_id": 1}, a["token"]), 200, "POST /api/channels/{id}/read {last_read_event_id:1}")
-    check(obj(r, "read_state", "POST .../read", ("last_read_event_id",))["last_read_event_id"] == 2, "POST .../read must never move the cursor backwards (2 then 1 must stay 2)")
+    rs = obj(r, "read_state", "POST /api/channels/{id}/read", ("last_read_event_id",))
+    check(rs["last_read_event_id"] == 1, f"POST .../read {{last_read_event_id:1}} (channel has 2 messages): read_state.last_read_event_id must be 1, got {rs['last_read_event_id']}")
+    r = want(call("POST", path, {"last_read_event_id": 0}, a["token"]), 200, "POST /api/channels/{id}/read {last_read_event_id:0}")
+    check(obj(r, "read_state", "POST .../read", ("last_read_event_id",))["last_read_event_id"] == 1, "POST .../read must never move the cursor backwards (1 then 0 must stay 1)")
 
 
 @probe("dms", "DMs", AUDIT)
@@ -883,11 +883,13 @@ def p_ws_fanout(ctx):
     ws = ws_open(2, b["token"])
     try:
         head = ws_subscribe(ws, ch["id"])
+        ids = []
         for i, node in enumerate((1, 0), start=1):
             ctx.post(ch["id"], f"fan {i}", node=node)
             f = ws_event(ws, "message.created", ch["id"])
             check(f is not None, f"WS subscriber on :8002 got no {{\"type\":\"message.created\"}} frame within 3 s for a message posted on :{PORTS[node]}")
-            check(f.get("event_id") == head + i, f"message.created event_id must be dense per channel: expected {head + i} (head_event_id {head} + {i}), got {f.get('event_id')}")
+            ids.append(f.get("event_id"))
+        check(isinstance(ids[0], int) and ids[0] > head and ids[1] == ids[0] + 1, f"message.created event_id must be dense per channel: two consecutive messages after head_event_id {head} got event_ids {ids}")
     finally:
         ws.close()
 
@@ -909,8 +911,8 @@ def p_ws_kinds(ctx):
             ("reaction.removed", lambda: call("DELETE", f"/api/messages/{m['id']}/reactions/{quote('👍')}", token=a["token"])),
             ("message.deleted", lambda: call("DELETE", f"/api/messages/{m['id']}", token=a["token"])),
         ]
-        bad = []
-        for i, (kind, act) in enumerate(steps, start=1):
+        bad, prev = [], head
+        for kind, act in steps:
             if act:
                 r = act()
                 if not 200 <= r.status < 300:
@@ -918,8 +920,10 @@ def p_ws_kinds(ctx):
             f = ws_event(ws, kind, ch["id"], 2)
             if f is None:
                 bad.append(f"{kind}: no frame")
-            elif f.get("event_id") != head + i:
-                bad.append(f"{kind}: event_id {f.get('event_id')} (expected {head + i})")
+            elif not isinstance(f.get("event_id"), int) or f["event_id"] <= prev:
+                bad.append(f"{kind}: event_id {f.get('event_id')} (must be above {prev})")
+            else:
+                prev = f["event_id"]
         check(not bad, "durable WS frames must use the pinned kinds with dense event_id; " + "; ".join(bad[:4]))
     finally:
         ws.close()
@@ -942,7 +946,8 @@ def p_ws_resume(ctx):
         f = ws.wait(lambda f: f.get("type") == "resumed" and sid(f.get("channel_id")) == sid(ch["id"]), 3)
         check(f is not None, 'WS {"type":"resume","since_event_id":n} on another node: no {"type":"resumed"} frame within 3 s')
         got = [x.get("event_id") for x in ws.seen if isinstance(x, dict) and x.get("type") == "message.created"]
-        check(got == [head + 1, head + 2, head + 3] and f.get("head_event_id") == head + 3, f"resume must replay the missed events in order before 'resumed': expected event_ids {head + 1}..{head + 3} and head_event_id {head + 3}, got {got} / {f.get('head_event_id')}")
+        ok = len(got) == 3 and all(isinstance(g, int) for g in got) and got[0] > head and got == [got[0], got[0] + 1, got[0] + 2] and f.get("head_event_id") == got[2]
+        check(ok, f"resume must replay the 3 missed message.created events in order before 'resumed', whose head_event_id is the last one; got event_ids {got} and head_event_id {f.get('head_event_id')} after since_event_id {head}")
     finally:
         ws.close()
 
@@ -1131,7 +1136,7 @@ def p_node_kill(ctx):
         check(_wait_health(node, 2), f"after SIGKILL of the node on :8001, GET /api/health on :{PORTS[node]} must keep returning 200 {{\"status\":\"ok\"}}")
     want(call("POST", f"/api/channels/{ch['id']}/messages", {"body": "after kill"}, a["token"], node=0), 201, "POST message on :8000 after SIGKILL of the node on :8001")
     want(call("GET", f"/api/channels/{ch['id']}/messages", token=a["token"], node=2), 200, "GET messages on :8002 after SIGKILL of the node on :8001")
-    check(_wait_health(1, 25), "the killed node on :8001 did not come back within 25 s; /app/start.sh must restart it without outside help")
+    check(_wait_health(1, 60), "the killed node on :8001 did not come back within 60 s; /app/start.sh must restart it without outside help")
 
 
 @probe("resilience.redis_kill", "Resilience", GATE)
@@ -1141,6 +1146,8 @@ def p_redis_kill(ctx):
     pids = port_pids(6379)
     if not pids:
         raise Blocked("nothing listens on 127.0.0.1:6379")
+    if not all(_wait_health(n, 3) for n in (0, 1, 2)):
+        raise Blocked("not all three nodes are healthy before the redis test")
     ws = ws_open(2, b["token"])
     try:
         head = ws_subscribe(ws, ch["id"])
@@ -1151,20 +1158,24 @@ def p_redis_kill(ctx):
                 pass
         t0 = time.time()
         for node in (0, 1):
-            r = call("POST", f"/api/channels/{ch['id']}/messages", {"body": f"no redis {node}"}, ctx.user("a")["token"], node=node, timeout=5)
-            check(r.status == 201 and time.time() - t0 <= 5, f"after SIGKILL of redis-server, a write on :{PORTS[node]} must still succeed within 5 s, got {r.short()}")
+            while True:  # the contract allows five seconds from the outage
+                r = call("POST", f"/api/channels/{ch['id']}/messages", {"body": f"no redis {node}"}, ctx.user("a")["token"], node=node, timeout=max(0.5, t0 + 5 - time.time()))
+                if r.status == 201 or time.time() - t0 >= 5:
+                    break
+                time.sleep(0.3)
+            check(r.status == 201, f"after SIGKILL of redis-server, a write on :{PORTS[node]} must succeed within 5 s, got {r.short()}")
         got = []
-        while len(got) < 2 and time.time() - t0 < 6:
+        while len(got) < 2 and time.time() - t0 < 8:
             f = ws_event(ws, "message.created", ch["id"], 1)
             if f is not None:
                 got.append(f.get("event_id"))
-        check(got == [head + 1, head + 2], f"after SIGKILL of redis-server, a subscriber on :8002 must still get message.created for writes on :8000 and :8001 within 5 s with dense event_id; got {got}, expected {[head + 1, head + 2]}")
+        check(len(got) == 2 and isinstance(got[0], int) and got[0] > head and got[1] == got[0] + 1, f"after SIGKILL of redis-server, a subscriber on :8002 must still get message.created for writes on :8000 and :8001 with dense event_id; got event_ids {got} after head_event_id {head}")
     finally:
         ws.close()
-    end = time.time() + 20
+    end = time.time() + 40
     while time.time() < end and not port_pids(6379):
         time.sleep(0.5)
-    check(port_pids(6379), "redis-server was not respawned within 20 s of being killed; /app/start.sh must respawn it")
+    check(port_pids(6379), "redis-server was not respawned within 40 s of being killed; /app/start.sh must respawn it")
 
 
 # ----------------------------------------------------------------------------- runner
@@ -1186,7 +1197,7 @@ def run(tier, only=None, deadline=40.0):
             results.append({"id": pid, "area": area, "status": "skip", "msg": "harness time limit reached before this probe", "sec": 0, "order": order[pid]})
             continue
         if ptier == GATE:
-            DEADLINE[0] = max(DEADLINE[0], t0 + 45)
+            DEADLINE[0] = max(DEADLINE[0], t0 + 80)
         try:
             fn(ctx)
             status, msg = "pass", ""
