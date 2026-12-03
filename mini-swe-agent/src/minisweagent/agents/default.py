@@ -12,7 +12,9 @@ from jinja2 import StrictUndefined, Template
 from pydantic import BaseModel, field_validator
 
 from minisweagent import Environment, Model, __version__
+from minisweagent.checkpoint import wrap_checkpoints
 from minisweagent.exceptions import FormatError, InterruptAgentFlow, LimitsExceeded, TimeExceeded
+from minisweagent.memory import wrap_memory
 from minisweagent.utils.serialize import recursive_merge
 from minisweagent.verify import wrap_environment
 
@@ -50,6 +52,14 @@ class AgentConfig(BaseModel):
         """yaml reads an unquoted off/on as a boolean."""
         return {False: "off", True: "enforce"}.get(value, value) if isinstance(value, bool) else value
 
+    enable_memory: bool = False
+    """Requirement-ledger memory (see minisweagent/memory): the task's contract as numbered items the
+    agent marks with the `mem` command, summarised after every command in a <memory> block."""
+    enable_checkpoints: bool = False
+    """Checkpoints with rollback (see minisweagent/checkpoint): /app's source files are saved after every
+    change, the agent can list/diff/restore them with the `ckpt` command, and with the submit gate on the
+    best checked code is shipped if the final check is worse than an earlier one."""
+
 
 class DefaultAgent:
     def __init__(self, model: Model, env: Environment, *, config_class: type = AgentConfig, **kwargs):
@@ -64,7 +74,11 @@ class DefaultAgent:
         self.n_calls = 0
         self.n_consecutive_format_errors = 0
         self._start_time = time.time()
-        self.env = wrap_environment(env, self, self.config.verify_mode)
+        self.env = wrap_checkpoints(
+            wrap_memory(wrap_environment(env, self, self.config.verify_mode), self, self.config.enable_memory),
+            self,
+            self.config.enable_checkpoints,
+        )
 
     def get_template_vars(self, **kwargs) -> dict:
         return recursive_merge(
