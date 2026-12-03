@@ -1,0 +1,62 @@
+{"event": "setup", "step": 1, "cost": 0.0021, "on_path": "/usr/local/bin/ckpt"}
+{"event": "auto", "step": 2, "cost": 0.011, "n": 1, "files": ["requirements.txt", "server.py", "start.sh"]}
+{"event": "auto", "step": 5, "cost": 0.0251, "n": 2, "files": ["server.py"]}
+{"event": "auto", "step": 7, "cost": 0.036, "n": 3, "files": ["server.py"]}
+{"event": "auto", "step": 8, "cost": 0.0431, "n": 4, "files": ["server.py"]}
+{"event": "auto", "step": 9, "cost": 0.0491, "n": 5, "files": ["server.py"]}
+{"event": "auto", "step": 10, "cost": 0.0562, "n": 6, "files": ["server.py"]}
+{"event": "auto", "step": 11, "cost": 0.0642, "n": 7, "files": ["server.py"]}
+{"event": "auto", "step": 16, "cost": 0.1017, "n": 8, "files": ["server.py"]}
+{"event": "auto", "step": 18, "cost": 0.1213, "n": 9, "files": ["irc.py", "start.sh"]}
+{"event": "auto", "step": 19, "cost": 0.1316, "n": 10, "files": ["server.py"]}
+{"event": "auto", "step": 20, "cost": 0.1418, "n": 11, "files": ["server.py"]}
+{"event": "auto", "step": 21, "cost": 0.1525, "n": 12, "files": ["server.py"]}
+{"event": "auto", "step": 22, "cost": 0.1628, "n": 13, "files": ["server.py"]}
+{"event": "auto", "step": 23, "cost": 0.1745, "n": 14, "files": ["server.py"]}
+{"event": "auto", "step": 25, "cost": 0.1959, "n": 15, "files": ["server.py"]}
+{"event": "auto", "step": 27, "cost": 0.2196, "n": 16, "files": ["start.sh"]}
+{"event": "auto", "step": 28, "cost": 0.2312, "n": 17, "files": ["irc.py"]}
+{"event": "auto", "step": 30, "cost": 0.2552, "n": 18, "files": ["server.py"]}
+{"event": "auto", "step": 32, "cost": 0.2801, "n": 19, "files": ["server.py"]}
+{"event": "auto", "step": 35, "cost": 0.3201, "n": 20, "files": ["start.sh"]}
+{"event": "auto", "step": 36, "cost": 0.3345, "n": 21, "files": ["server.py"]}
+{"event": "auto", "step": 37, "cost": 0.3495, "n": 22, "files": ["server.py"]}
+{"event": "auto", "step": 39, "cost": 0.3771, "n": 23, "files": ["server.py"]}
+{"event": "auto", "step": 40, "cost": 0.3913, "n": 24, "files": ["server.py"]}
+{"event": "auto", "step": 42, "cost": 0.421, "n": 25, "files": ["irc.py"]}
+{"event": "auto", "step": 43, "cost": 0.4366, "n": 26, "files": ["server.py"]}
+{"event": "auto", "step": 45, "cost": 0.4683, "n": 27, "files": ["server.py"]}
+{"event": "auto", "step": 46, "cost": 0.4843, "n": 28, "files": ["server.py"]}
+{"event": "auto", "step": 49, "cost": 0.5341, "n": 29, "files": ["irc.py"]}
+{"event": "auto", "step": 52, "cost": 0.5867, "n": 30, "files": ["server.py"]}
+{"event": "auto", "step": 54, "cost": 0.6236, "n": 31, "files": ["irc.py", "server.py"]}
+{"event": "auto", "step": 57, "cost": 0.6791, "n": 32, "files": ["server.py"]}
+{"event": "auto", "step": 58, "cost": 0.698, "n": 33, "files": ["irc.py"]}
+{"event": "auto", "step": 59, "cost": 0.7172, "n": 34, "files": ["server.py"]}
+{"event": "auto", "step": 64, "cost": 0.8161, "n": 35, "files": ["start.sh"]}
+{"event": "auto", "step": 65, "cost": 0.8373, "n": 36, "files": ["server.py"]}
+{"event": "auto", "step": 66, "cost": 0.8579, "n": 37, "files": ["server.py"]}
+{"event": "auto", "step": 67, "cost": 0.8796, "n": 38, "files": ["server.py"]}
+{"event": "auto", "step": 70, "cost": 0.9438, "n": 39, "files": ["server.py"]}
+{"event": "auto", "step": 71, "cost": 0.9661, "n": 40, "files": ["server.py"]}
+{"event": "auto", "step": 72, "cost": 0.988, "n": 41, "files": ["server.py"]}
+{"event": "auto", "step": 74, "cost": 1.0325, "n": 42, "files": ["server.py"]}
+{"event": "auto", "step": 75, "cost": 1.0551, "n": 43, "files": ["server.py"]}
+{"event": "auto", "step": 76, "cost": 1.0778, "n": 44, "files": ["server.py"]}
+{"event": "gate", "step": 79, "cost": 1.1482, "gate": 1, "n_pass": 34, "n": 44, "best": {"gate": 1, "n_pass": 34, "n": 44}}
+{"event": "auto", "step": 83, "cost": 1.2488, "n": 45, "files": ["server.py"]}
+{"event": "auto", "step": 84, "cost": 1.2762, "n": 46, "files": ["server.py"]}
+{"event": "gate", "step": 85, "cost": 1.3026, "gate": 2, "n_pass": 38, "n": 46, "best": {"gate": 2, "n_pass": 38, "n": 46}}
+{"event": "auto", "step": 87, "cost": 1.3579, "n": 47, "files": ["server.py"]}
+{"event": "gate", "step": 88, "cost": 1.3854, "gate": 3, "n_pass": 42, "n": 47, "best": {"gate": 3, "n_pass": 42, "n": 47}}
+{"event": "auto", "step": 89, "cost": 1.4146, "n": 48, "files": ["irc.py", "server.py"]}
+{"event": "auto", "step": 92, "cost": 1.5018, "n": 49, "files": ["irc.py", "server.py"]}
+{"event": "gate", "step": 93, "cost": 1.5316, "gate": 4, "n_pass": 45, "n": 49, "best": {"gate": 4, "n_pass": 45, "n": 49}}
+{"event": "auto", "step": 95, "cost": 1.5931, "n": 50, "files": ["server.py"]}
+{"event": "auto", "step": 99, "cost": 1.7178, "n": 51, "files": ["server.py"]}
+{"event": "auto", "step": 102, "cost": 1.8142, "n": 52, "files": ["server.py"]}
+{"event": "auto", "step": 104, "cost": 1.8799, "n": 53, "files": ["server.py"]}
+{"event": "auto", "step": 106, "cost": 1.9461, "n": 54, "files": ["server.py"]}
+{"event": "auto", "step": 109, "cost": 2.0491, "n": 55, "files": ["server.py"]}
+{"event": "auto", "step": 114, "cost": 2.224, "n": 56, "files": ["server.py"]}
+{"event": "final_kept", "step": 115, "cost": 2.2594, "n_pass": 47, "best": {"gate": 4, "n_pass": 45, "n": 49}}

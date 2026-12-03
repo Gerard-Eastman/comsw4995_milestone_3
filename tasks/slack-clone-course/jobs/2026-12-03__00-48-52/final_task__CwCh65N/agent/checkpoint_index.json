@@ -1,0 +1,80 @@
+{
+ "next": 6,
+ "checkpoints": [
+  {
+   "n": 1,
+   "step": 3,
+   "time": 1796277011,
+   "kind": "auto",
+   "label": "",
+   "gate": null,
+   "gate_pass": null,
+   "fingerprint": "eea60140f70c35e5",
+   "files": [
+    "requirements.txt",
+    "server.py",
+    "start.sh"
+   ]
+  },
+  {
+   "n": 2,
+   "step": 7,
+   "time": 1796277039,
+   "kind": "auto",
+   "label": "",
+   "gate": null,
+   "gate_pass": null,
+   "fingerprint": "7602e88938e2c251",
+   "files": [
+    "requirements.txt",
+    "server.py",
+    "start.sh"
+   ]
+  },
+  {
+   "n": 3,
+   "step": 10,
+   "time": 1796277055,
+   "kind": "auto",
+   "label": "",
+   "gate": null,
+   "gate_pass": null,
+   "fingerprint": "0d1dbafe075b5b33",
+   "files": [
+    "requirements.txt",
+    "server.py",
+    "start.sh"
+   ]
+  },
+  {
+   "n": 4,
+   "step": 11,
+   "time": 1796277072,
+   "kind": "auto",
+   "label": "",
+   "gate": null,
+   "gate_pass": null,
+   "fingerprint": "52b1dd15a4fe8cc2",
+   "files": [
+    "requirements.txt",
+    "server.py",
+    "start.sh"
+   ]
+  },
+  {
+   "n": 5,
+   "step": 12,
+   "time": 1796277082,
+   "kind": "auto",
+   "label": "",
+   "gate": null,
+   "gate_pass": null,
+   "fingerprint": "f11bf11ee7c5b08a",
+   "files": [
+    "requirements.txt",
+    "server.py",
+    "start.sh"
+   ]
+  }
+ ]
+}

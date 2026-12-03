@@ -1,0 +1,24 @@
+{"event": "setup", "step": 1, "cost": 0.0019, "on_path": "/usr/local/bin/ckpt"}
+{"event": "auto", "step": 3, "cost": 0.0132, "n": 1, "files": ["requirements.txt", "server.py", "start.sh"]}
+{"event": "auto", "step": 6, "cost": 0.0242, "n": 2, "files": ["server.py"]}
+{"event": "auto", "step": 9, "cost": 0.0376, "n": 3, "files": ["server.py"]}
+{"event": "auto", "step": 11, "cost": 0.0495, "n": 4, "files": ["server.py"]}
+{"event": "auto", "step": 14, "cost": 0.068, "n": 5, "files": ["server.py"]}
+{"event": "auto", "step": 15, "cost": 0.075, "n": 6, "files": ["server.py"]}
+{"event": "auto", "step": 17, "cost": 0.0898, "n": 7, "files": ["server.py"]}
+{"event": "auto", "step": 19, "cost": 0.1044, "n": 8, "files": ["server.py"]}
+{"event": "auto", "step": 20, "cost": 0.1121, "n": 9, "files": ["server.py"]}
+{"event": "auto", "step": 21, "cost": 0.1214, "n": 10, "files": ["server.py"]}
+{"event": "auto", "step": 22, "cost": 0.1312, "n": 11, "files": ["server.py"]}
+{"event": "auto", "step": 24, "cost": 0.1506, "n": 12, "files": ["server.py"]}
+{"event": "auto", "step": 25, "cost": 0.1606, "n": 13, "files": ["server.py"]}
+{"event": "auto", "step": 27, "cost": 0.1789, "n": 14, "files": ["server.py"]}
+{"event": "auto", "step": 28, "cost": 0.1895, "n": 15, "files": ["server.py"]}
+{"event": "auto", "step": 30, "cost": 0.2096, "n": 16, "files": ["server.py"]}
+{"event": "auto", "step": 32, "cost": 0.2309, "n": 17, "files": ["start.sh"]}
+{"event": "auto", "step": 33, "cost": 0.243, "n": 18, "files": ["server.py"]}
+{"event": "auto", "step": 34, "cost": 0.2552, "n": 19, "files": ["server.py", "start.sh"]}
+{"event": "auto", "step": 35, "cost": 0.2669, "n": 20, "files": ["start.sh"]}
+{"event": "auto", "step": 36, "cost": 0.2785, "n": 21, "files": ["start.sh"]}
+{"event": "auto", "step": 37, "cost": 0.2907, "n": 22, "files": ["server.py"]}
+{"event": "auto", "step": 40, "cost": 0.3271, "n": 23, "files": ["server.py"]}

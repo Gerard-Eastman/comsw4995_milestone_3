@@ -5,10 +5,32 @@
 
 ## 1. Implementation
 
-### Improvement 1
+### Improvement 1: requirement-ledger memory
 
-- **What it is:** _(memory, to be filled in by Gerard)_
-- **Why/how it is new:**
+- **What it is:** A checklist memory built into the agent code. It lives in
+  `mini-swe-agent/src/minisweagent/memory/` and is switched by `agent.enable_memory` in the Luna yaml.
+  When the agent starts, the harness splits the task text from `## Overview` to the end into 76
+  numbered requirements (one per bullet of the API contract, plus the Overview paragraphs) and keeps
+  them in a ledger file in `/tmp/memory`, outside `/app`. Two parts:
+  1. **The `mem` command.** `mem show` prints the full text of the open requirements (`mem show 12-18`
+     or `mem show Channels` for some of them), `mem done 12-18` and `mem skip 40` mark them, `mem todo 13`
+     reopens one, and `mem note "..."` keeps a short note.
+  2. **A `<memory>` block after every command.** It shows how many requirements are done, skipped and
+     open, which sections are still open, the agent's last 8 notes, and two facts the harness checks
+     in `/app`'s code by itself: how many open items name an endpoint that does not appear anywhere in
+     the code yet, and which items the agent marked done although their endpoint is not in the code.
+     Every 15 commands the block lists every open requirement.
+
+  The prompt describes the ledger and asks the agent to work through the open sections and to run
+  `mem show` before it submits. Memory never refuses anything; it only keeps the task in view.
+- **Why/how it is new:** In milestones 1 and 2 the only thing that told the agent what to build was the
+  spec text in `/spec`, read once at the start. Nothing kept track of which requirements were done,
+  and the agent had no place to write down what it learned. Improvement 2's analysis below shows the
+  cost: the agent fixes exactly what a check names and little else, so its apps pass 37 of 49 probes
+  but only about 27 of 219 milestone 2 rules. The ledger is a working memory of the whole contract
+  that persists through the run, is updated by the agent, and is cross-checked against the code by
+  the harness. It works with an empty `/spec` and contains no app code.
+
 
 ### Improvement 2: verification in the loop
 
@@ -47,12 +69,42 @@
   keeping the judge out of reach of the change comes from Anthropic's post "How the Claude Code
   team thinks about verification".
 
+### Improvement 3: checkpoints with rollback
+
+- **What it is:** Versioning of the agent's code, built into the agent code. It lives in
+  `mini-swe-agent/src/minisweagent/checkpoint/` and is switched by `agent.enable_checkpoints`.
+  1. **Automatic checkpoints.** After every command, if `/app`'s source files changed (code, scripts,
+     HTML/JS/CSS, `requirements.txt`), the harness copies them to `/tmp/checkpoints/N` and says so in a
+     one-line `<checkpoint>` block naming the changed files. Data directories, databases, logs and JSON
+     files are never copied or touched, because agents keep their data there (one Improvement 2 run
+     stored its whole database in `/app/state.json`).
+  2. **The `ckpt` command.** `ckpt list`, `ckpt diff N [--stat] [FILE]` (what changed since checkpoint
+     N), `ckpt restore N` (the current code is saved first, so a restore can be undone) and
+     `ckpt save "label"`.
+  3. **With Improvement 2 on**, every harness check is recorded on the checkpoint of the code it
+     tested. A check that passes fewer probes than an earlier one adds a hint naming the better
+     checkpoint and the `ckpt diff` / `ckpt restore` commands. When a submit is accepted and its check
+     passed fewer probes than the best earlier check, the harness restores the best checked code as the
+     final `/app`.
+- **Why/how it is new:** Before, every edit was final: the agent could only go back by retyping old
+  code from its context. In Improvement 2 run 2 the gate went from 44 passing probes to 33 because the
+  last fix made requests slow, and the gate accepted that worse version. Keeping the best checked
+  version is the same idea as early stopping, where the model with the best validation score is kept
+  rather than the last one; the code checkpoints follow coding tools such as Claude Code's
+  checkpoints and rewind. No milestone 1 or 2 setup had versioning or compared versions by a score.
+
 ## 2. Experiments
 
 All runs use an empty `/spec`. "Probes" is the number of the 49 harness probes that pass on the
 final `/app` in a fresh container. "M2 rules" is our milestone 2 check suite (about 219 rules for
 components A to E), which the agent never sees in these runs. Both are computed after the run by
 `scoring/grade.sh`; the per-run results are in `scoring/grades/`.
+
+All settings run the same code; only the three switches differ (`scoring/set_setting.sh`). With a
+switch off, that improvement's code does not run and its prompt section is not shown, so the
+Baseline and Improvement 2 runs stay valid after Improvements 1 and 3 were added. Baseline and
+Improvement 2 ran on Genrui's machine on Nov 29; Improvement 1, Improvement 3 and All improvements
+ran on Gerard's Mac (Colima, 4 CPUs, 12 GB) on Dec 2 and 3. Both of us ran two trials at a time.
 
 | Setting | Repeat | Job folder | Check results | Cost | Ran checks (times) | Submitted with failures? | Problems |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -62,6 +114,8 @@ components A to E), which the agent never sees in these runs. Both are computed 
 | Improvement 1 only | 2 | | | | | | |
 | Improvement 2 only | 1 | `2026-11-29__23-11-32` | probes 41/49, M2 rules 22/219 | $0.91 | harness: 6 gates, 10 re-tests | yes: 8 failing, after 5 refusals | no IRC registration, no Redis respawn |
 | Improvement 2 only | 2 | `2026-11-29__23-12-12` | probes 34/49, M2 rules 32/219 | $1.27 | harness: 5 gates, 16 re-tests | yes: 7 failing, after 4 refusals | the last fix broke 11 probes that passed in the gate before |
+| Improvement 3 only | 1 | | | | | | |
+| Improvement 3 only | 2 | | | | | | |
 | All improvements | 1 | | | | | | |
 | All improvements | 2 | | | | | | |
 
@@ -136,17 +190,30 @@ _(to be filled in after the "All improvements" runs)_
 ## 4. Replay instructions
 
 - **Files changed or added:**
-  - `mini-swe-agent/src/minisweagent/verify/` (new: `__init__.py`, `env.py`, `cluster.py`,
+  - Improvement 1: `mini-swe-agent/src/minisweagent/memory/` (new: `__init__.py`, `ledger.py`, `cli.py`)
+  - Improvement 2: `mini-swe-agent/src/minisweagent/verify/` (new: `__init__.py`, `env.py`, `cluster.py`,
     `deps.py`, `probes.py`)
-  - `mini-swe-agent/src/minisweagent/agents/default.py` (`verify_mode` setting and the wrapper)
-  - `tasks/slack-clone-course/course-staff-files/final_task/agent_llm_config/mswea-openai-gpt-5.6-luna-no-reasoning.yaml`
-    (`verify_mode: "enforce"`, prompt text, `<harness>` block in the observation template)
-  - _(improvement 1 files, to be added)_
+  - Improvement 3: `mini-swe-agent/src/minisweagent/checkpoint/` (new: `__init__.py`, `store.py`, `cli.py`)
+  - `mini-swe-agent/src/minisweagent/agents/default.py`: the three settings (`enable_memory`,
+    `verify_mode`, `enable_checkpoints`) and the wrappers around the agent's environment
+  - `tasks/slack-clone-course/course-staff-files/final_task/agent_llm_config/mswea-openai-gpt-5.6-luna-no-reasoning.yaml`:
+    the three switches, one prompt section per improvement (shown only when it is on), and the
+    `<memory>`, `<checkpoint>` and `<harness>` blocks in the observation template
+  - `mini-swe-agent/tests/memory/`, `mini-swe-agent/tests/checkpoint/`: tests (`pytest tests/memory tests/checkpoint`)
+  - `scoring/`: `set_setting.sh` (switches a setting), `grade.sh` (scores a finished run), `analyze.py`
+    and `usage.py` (facts and improvement usage per run), `grades/` (results)
 - **Setup steps:** the usual ones from the README (Docker, `uv`, the key in `dev.env`, the `spec`
-  link to `milestone-3-specs`). Improvement 2 needs no extra setup: it is installed with
-  `mini-swe-agent` on every run and uses only tools that are in the task image. Keep
-  `verify_mode: "enforce"` in the yaml, with the quotes. For a baseline run set it to `"off"`,
-  which gives the same prompt and observations as the unmodified repo.
+  link to `milestone-3-specs`). The improvements need no extra setup: they are installed with
+  `mini-swe-agent` on every run, use only the Python that runs the agent, and keep their files in
+  `/tmp`, outside `/app`. The committed yaml is the final setup ("All improvements"). To run another
+  setting, switch it first from the repo root:
+
+  ```bash
+  scoring/set_setting.sh all        # baseline | imp1 | imp2 | imp3 | all
+  ```
+
+  With all three switched off (`baseline`), the agent gets exactly the prompt and observations of the
+  unmodified repo.
 - **Commands:**
 
   ```bash
@@ -155,4 +222,6 @@ _(to be filled in after the "All improvements" runs)_
   ./run_student_openai.sh 3
   ```
 
-  The harness events of a run are in `<job>/<trial>/agent/verify_events.jsonl`.
+  Per run, the improvements log to `<job>/<trial>/agent/`: `memory_events.jsonl` and
+  `memory_ledger.json` (Improvement 1), `verify_events.jsonl` (Improvement 2), `checkpoint_events.jsonl`
+  and `checkpoint_index.json` (Improvement 3). `python3 scoring/usage.py <job>` summarises them.

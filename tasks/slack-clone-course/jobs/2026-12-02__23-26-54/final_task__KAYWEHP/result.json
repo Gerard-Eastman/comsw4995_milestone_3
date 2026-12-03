@@ -1,0 +1,109 @@
+{
+    "id": "22bc74d8-9c37-4581-9a66-a89be2da8a17",
+    "task_name": "abundant/slack-clone",
+    "trial_name": "final_task__KAYWEHP",
+    "trial_uri": "file:///Users/gerbear/Desktop/Adv%20software%20w%20AI/comsw4995_milestone_3/tasks/slack-clone-course/jobs/2026-12-02__23-26-54/final_task__KAYWEHP",
+    "task_id": {
+        "path": "tasks/slack-clone-course/course-staff-files/final_task"
+    },
+    "source": null,
+    "task_checksum": "6ce794846addffc6f66b22b516beef27a8bbc2a872bf73e18786648ed5a10293",
+    "config": {
+        "task": {
+            "path": "tasks/slack-clone-course/course-staff-files/final_task",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "final_task__KAYWEHP",
+        "trials_dir": "/Users/gerbear/Desktop/Adv software w AI/comsw4995_milestone_3/tasks/slack-clone-course/jobs/2026-12-02__23-26-54",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "mini_swe_agent_local:MiniSweAgentLocal",
+            "import_path": null,
+            "model_name": "openai/gpt-5.6-luna",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "config_file": "/Users/gerbear/Desktop/Adv software w AI/comsw4995_milestone_3/tasks/slack-clone-course/course-staff-files/final_task/agent_llm_config/mswea-openai-gpt-5.6-luna-no-reasoning.yaml",
+                "cost_limit": 3
+            },
+            "mcp_servers": []
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": true
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "job_id": "17e3e5a7-fbaf-4172-8d63-08f2adffcb56"
+    },
+    "agent_info": {
+        "name": "mini-swe-agent-local",
+        "version": "2.4.6",
+        "model_info": {
+            "name": "gpt-5.6-luna",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 2388863,
+        "n_cache_tokens": 2314664,
+        "n_output_tokens": 32303,
+        "cost_usd": 0.5681898200000001,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": null,
+    "exception_info": null,
+    "started_at": "2026-12-03T04:26:55.948996Z",
+    "finished_at": "2026-12-03T04:53:04.661426Z",
+    "environment_setup": {
+        "started_at": "2026-12-03T04:26:56.014763Z",
+        "finished_at": "2026-12-03T04:26:57.393192Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-03T04:26:57.393260Z",
+        "finished_at": "2026-12-03T04:27:11.721139Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-03T04:27:11.721524Z",
+        "finished_at": "2026-12-03T04:52:53.301006Z"
+    },
+    "verifier": null,
+    "step_results": null
+}

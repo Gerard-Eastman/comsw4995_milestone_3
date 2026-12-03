@@ -1,0 +1,6 @@
+{"event": "setup", "step": 1, "cost": 0.002, "on_path": "/usr/local/bin/ckpt"}
+{"event": "auto", "step": 3, "cost": 0.0152, "n": 1, "files": ["requirements.txt", "server.py", "start.sh"]}
+{"event": "auto", "step": 7, "cost": 0.0324, "n": 2, "files": ["server.py"]}
+{"event": "auto", "step": 10, "cost": 0.0471, "n": 3, "files": ["server.py"]}
+{"event": "auto", "step": 11, "cost": 0.0542, "n": 4, "files": ["server.py"]}
+{"event": "auto", "step": 12, "cost": 0.0604, "n": 5, "files": ["server.py"]}
