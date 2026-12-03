@@ -9,11 +9,12 @@ import traceback
 from pathlib import Path
 
 from jinja2 import StrictUndefined, Template
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 
 from minisweagent import Environment, Model, __version__
 from minisweagent.exceptions import FormatError, InterruptAgentFlow, LimitsExceeded, TimeExceeded
 from minisweagent.utils.serialize import recursive_merge
+from minisweagent.verify import wrap_environment
 
 
 class AgentConfig(BaseModel):
@@ -38,6 +39,16 @@ class AgentConfig(BaseModel):
     format_error_log_path: Path | None = None
     """Append each rejected (FormatError) model response here as JSONL, for bad-example
     mining and manual investigation. If None, defaults to <output_path dir>/format_errors.jsonl."""
+    verify_mode: str = "off"
+    """Verification-in-the-loop (see minisweagent/verify): "off", "observe" (the submit gate runs
+    silently and is only logged) or "enforce" (failing submits are refused, regressions and one
+    audit are reported, and each observation carries a time/cost line). Quote the value in yaml."""
+
+    @field_validator("verify_mode", mode="before")
+    @classmethod
+    def _yaml_bool_to_mode(cls, value):
+        """yaml reads an unquoted off/on as a boolean."""
+        return {False: "off", True: "enforce"}.get(value, value) if isinstance(value, bool) else value
 
 
 class DefaultAgent:
@@ -53,6 +64,7 @@ class DefaultAgent:
         self.n_calls = 0
         self.n_consecutive_format_errors = 0
         self._start_time = time.time()
+        self.env = wrap_environment(env, self, self.config.verify_mode)
 
     def get_template_vars(self, **kwargs) -> dict:
         return recursive_merge(

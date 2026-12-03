@@ -1,0 +1,142 @@
+{
+ "boot": [
+  "PIP_EXIT 0",
+  "HEALTHY 3",
+  "CHECKS roles/checks/check_roles_4.sh channels/checks/check_channels_4.sh features/checks/check_features_5.sh cluster/checks/check_cluster_3.sh clients/checks/check_clients_3.sh clients/checks/check_clients_8.sh",
+  ""
+ ],
+ "probes": {
+  "pass": 13,
+  "fail": 20,
+  "skip": 16,
+  "error": 0,
+  "fail_ids": [
+   "irc.listening",
+   "users.patch_me",
+   "ws.members",
+   "ws.patch",
+   "roles.patch",
+   "roles.member_guest",
+   "ws.invite_only",
+   "invitations.manage",
+   "groups.crud",
+   "ch.private",
+   "ch.archive",
+   "msg.pagination",
+   "msg.mentions",
+   "slash",
+   "read_state",
+   "files",
+   "ws.event_kinds",
+   "ws.resume",
+   "ui.testids",
+   "resilience.node_kill"
+  ],
+  "fail_msgs": {
+   "irc.listening": "nothing accepts connections on 127.0.0.1:6667; /app/start.sh must start the IRC gateway (PASS/NICK/USER, JOIN #slug/channel, PRIVMSG bridge)",
+   "users.patch_me": "PATCH /api/users/me with an invalid timezone: expected 400, got 200 {\"user\": {\"id\": 10, \"username\": \"vppfdb1be\", \"display_name\":",
+   "ws.members": "a user who joined #general of an open workspace must be listed in /members with role \"member\"",
+   "ws.patch": "PATCH /api/workspaces/{slug} by a plain member: expected 403, got 200 {\"workspace\": {\"id\": 1, \"slug\": \"vp-df0e68\", \"name\": \"nope\",",
+   "roles.patch": "PATCH /api/workspaces/{slug}/members/{user_id} {role:admin} by the owner: expected 200, got 404 {\"error\": \"not found\"}",
+   "roles.member_guest": "POST .../channels {is_private:true} by a plain member: expected 403, got 201 {\"channel\": {\"id\": 3, \"workspace_id\": 1, \"name\": \"priv-b7593",
+   "ws.invite_only": "POST /api/channels/{id}/join by a non-member of an invite_only workspace: expected 403, got 200 {\"joined\": true}",
+   "invitations.manage": "POST .../invitations by a plain member: expected 403, got 201 {\"invitation\": {\"code\": \"i9XG2TTK2yaLs8Bt\", \"workspace_id\":",
+   "groups.crud": "POST /api/workspaces/{slug}/groups: expected 201, got 404 {\"error\": \"not found\"}",
+   "ch.private": "POST /api/channels/{id}/join on a private channel without invite: expected 403, got 200 {\"joined\": true}",
+   "ch.archive": "POST /api/channels/{id}/archive by a non-owner: expected 403, got 200 {\"channel\": {\"id\": 7, \"workspace_id\": 1, \"name\": \"ch-bccd15\"",
+   "msg.pagination": "GET .../messages?limit=2 with 3 messages: expected the 2 newest and a string next_cursor",
+   "msg.mentions": "message.mentions must be [id of the @mentioned member]: no self-mention, deduped, no in-word match",
+   "slash": "\"/shrug oh well\" must store body \"oh well \u00af\\_(\u30c4)_/\u00af\", got \"/shrug oh well\"",
+   "read_state": "POST .../read must never move the cursor backwards (1 then 0 must stay 1)",
+   "files": "POST /api/files (multipart, part 'file'): expected 201, got no response (RemoteDisconnected on :8000)",
+   "ws.event_kinds": "WebSocket ws://127.0.0.1:8001/api/ws?token=<valid token>: connect failed (ValueError)",
+   "ws.resume": "WebSocket ws://127.0.0.1:8000/api/ws?token=<valid token>: connect failed (ValueError)",
+   "ui.testids": "the initial HTML of GET / lacks 1 pinned data-testid values: empty-state-create-workspace",
+   "resilience.node_kill": "the killed node on :8001 did not come back within 60 s; /app/start.sh must restart it without outside help"
+  },
+  "skip_ids": [
+   "auth.login",
+   "auth.me",
+   "ws.create",
+   "ch.create",
+   "ch.join",
+   "msg.post",
+   "msg.list",
+   "msg.thread",
+   "msg.reactions",
+   "ws.fanout",
+   "users.get",
+   "irc.register",
+   "irc.bad_pass",
+   "irc.join",
+   "irc.bridge",
+   "resilience.redis_kill"
+  ],
+  "error_ids": []
+ },
+ "m2": {
+  "roles/checks/check_roles_4.sh": {
+   "pass": 3,
+   "fail": 13,
+   "skip": 39,
+   "tail": [
+    "RESULT: 3 passed, 13 failed, 39 skipped in 119.0s"
+   ]
+  },
+  "channels/checks/check_channels_4.sh": {
+   "pass": 0,
+   "fail": 17,
+   "skip": 53,
+   "tail": [
+    "RESULT: 0 passed, 17 failed, 53 skipped in 25.4s"
+   ]
+  },
+  "features/checks/check_features_5.sh": {
+   "pass": 0,
+   "fail": 1,
+   "skip": 36,
+   "tail": [
+    "RESULT: 0 passed, 1 failed, 36 skipped in 5.1s"
+   ]
+  },
+  "cluster/checks/check_cluster_3.sh": {
+   "pass": 1,
+   "fail": 12,
+   "skip": 0,
+   "tail": [
+    "RESULT: 1 passed, 12 failed, 0 skipped in 18.5s"
+   ]
+  },
+  "clients/checks/check_clients_3.sh": {
+   "pass": 0,
+   "fail": 25,
+   "skip": 0,
+   "tail": [
+    "RESULT: 0 passed, 25 failed, 0 skipped in 5.1s"
+   ]
+  },
+  "clients/checks/check_clients_8.sh": {
+   "pass": 3,
+   "fail": 31,
+   "skip": 0,
+   "tail": [
+    "RESULT: 3 passed, 31 failed, 0 skipped in 42.7s"
+   ]
+  }
+ },
+ "flaky": [],
+ "m2_rules": {
+  "total": 220,
+  "pass": 7,
+  "fail": 93,
+  "skip": 120
+ },
+ "m2_by_component": {
+  "R": "0/11",
+  "channels": "0/59",
+  "clients": "3/59",
+  "cluster": "1/13",
+  "features": "0/34",
+  "roles": "3/44"
+ }
+}

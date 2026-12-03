@@ -1,0 +1,12 @@
+{"event": "alarm", "step": 4, "elapsed": 77, "cost": 0.0149, "n_pass": 6, "n_fail": 0, "n_skip": 10, "regressions": []}
+{"event": "alarm", "step": 7, "elapsed": 127, "cost": 0.0294, "n_pass": 6, "n_fail": 0, "n_skip": 10, "regressions": []}
+{"event": "alarm", "step": 15, "elapsed": 193, "cost": 0.0705, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": ["auth.me"]}
+{"event": "alarm", "step": 20, "elapsed": 242, "cost": 0.1023, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": ["auth.me"]}
+{"event": "alarm", "step": 25, "elapsed": 289, "cost": 0.1392, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": ["auth.me"]}
+{"event": "alarm", "step": 28, "elapsed": 339, "cost": 0.1646, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": ["auth.me"]}
+{"event": "alarm", "step": 34, "elapsed": 391, "cost": 0.2165, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": ["auth.me"]}
+{"event": "alarm", "step": 37, "elapsed": 443, "cost": 0.2465, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": ["auth.me"]}
+{"event": "alarm", "step": 41, "elapsed": 498, "cost": 0.2872, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": ["auth.me"]}
+{"event": "alarm", "step": 48, "elapsed": 567, "cost": 0.3654, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": ["auth.me"]}
+{"event": "gate", "step": 49, "elapsed": 621, "cost": 0.3767, "gate": 1, "fingerprint": "c92ca4904f323a1b", "seconds": 50.6, "n_pass": 4, "n_fail": 0, "n_skip": 45, "n_error": 0, "restarted": true, "pid": 30336, "refused": false, "fails": []}
+{"event": "submit_accepted", "step": 49, "elapsed": 621, "cost": 0.3767, "how": "checked: 4 passed, 0 failed", "refusals": 0}

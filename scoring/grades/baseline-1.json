@@ -1,0 +1,139 @@
+{
+ "boot": [
+  "PIP_EXIT 0",
+  "HEALTHY 3",
+  "CHECKS roles/checks/check_roles_4.sh channels/checks/check_channels_4.sh features/checks/check_features_5.sh cluster/checks/check_cluster_3.sh clients/checks/check_clients_3.sh clients/checks/check_clients_8.sh",
+  ""
+ ],
+ "probes": {
+  "pass": 20,
+  "fail": 24,
+  "skip": 5,
+  "error": 0,
+  "fail_ids": [
+   "msg.reactions",
+   "ws.fanout",
+   "users.patch_me",
+   "roles.patch",
+   "roles.member_guest",
+   "ws.invite_only",
+   "invitations.manage",
+   "groups.crud",
+   "ch.private",
+   "ch.topic_leave",
+   "msg.pagination",
+   "msg.edit_delete",
+   "msg.mentions",
+   "slash",
+   "read_state",
+   "files",
+   "search",
+   "ws.event_kinds",
+   "ws.resume",
+   "irc.bridge",
+   "ui.testids",
+   "ui.button_roles",
+   "redis.running",
+   "resilience.node_kill"
+  ],
+  "fail_msgs": {
+   "msg.reactions": "POST .../reactions reactions[0] lacks count, user_ids",
+   "ws.fanout": "WebSocket ws://127.0.0.1:8002/api/ws?token=<valid token>: connect failed (ValueError)",
+   "users.patch_me": "PATCH /api/users/me with an invalid timezone: expected 400, got 200 {\"user\": {\"id\": 7, \"username\": \"vpp135894\", \"display_name\":",
+   "roles.patch": "PATCH /api/workspaces/{slug}/members/{user_id} {role:admin} by the owner: expected 200, got 404 {\"error\": \"not found\"}",
+   "roles.member_guest": "PATCH .../members/{user_id} {role:guest}: expected 200, got 404 {\"error\": \"not found\"}",
+   "ws.invite_only": "POST /api/channels/{id}/join by a non-member of an invite_only workspace: expected 403, got 200 {\"channel\": {\"id\": 10, \"workspace_id\": 3, \"name\": \"general\",",
+   "invitations.manage": "POST .../invitations by a plain member: expected 403, got 404 {\"error\": \"not found\"}",
+   "groups.crud": "POST /api/workspaces/{slug}/groups: expected 201, got 404 {\"error\": \"not found\"}",
+   "ch.private": "POST /api/channels/{id}/join on a private channel without invite: expected 403, got 200 {\"channel\": {\"id\": 11, \"workspace_id\": 2, \"name\": \"ch-c5cd44",
+   "ch.topic_leave": "PATCH /api/channels/{id} with a 251-char topic: expected 400, got 200 {\"channel\": {\"id\": 12, \"workspace_id\": 2, \"name\": \"ch-36e189",
+   "msg.pagination": "GET .../messages?limit=2 with 3 messages: expected the 2 newest and a string next_cursor",
+   "msg.edit_delete": "DELETE /api/messages/{id} by a user who is neither author nor owner: expected 403, got 200 {\"deleted\": true}",
+   "msg.mentions": "message.mentions must be [id of the @mentioned member]: no self-mention, deduped, no in-word match",
+   "slash": "\"/shrug oh well\" must store body \"oh well \u00af\\_(\u30c4)_/\u00af\", got \"/shrug oh well\"",
+   "read_state": "POST .../read must never move the cursor backwards (2 then 1 must stay 2)",
+   "files": "message.files must list the attached FileObj",
+   "search": "GET /api/search must only match channels the caller can access",
+   "ws.event_kinds": "WebSocket ws://127.0.0.1:8001/api/ws?token=<valid token>: connect failed (ValueError)",
+   "ws.resume": "WebSocket ws://127.0.0.1:8000/api/ws?token=<valid token>: connect failed (ValueError)",
+   "irc.bridge": "a message posted via the web must reach IRC clients in the channel as ':<nick>!<user>@<host> PRIVMSG #slug/channel :<body>'",
+   "ui.testids": "the initial HTML of GET / lacks 36 pinned data-testid values: auth-toggle workspace-create-form empty-state-create-workspace join-workspace-form join-workspace-submit dms-list workspace-settings-btn ...",
+   "ui.button_roles": "14 buttons in the initial HTML lack the pinned data-button-role attribute: create-channel-submit=primary join-workspace-submit=primary workspace-general-submit=primary create-invitation-submit=primary channel-topic-submit=primary channel-add-member-submit=primary ...",
+   "redis.running": "nothing listens on 127.0.0.1:6379; /app/start.sh must run a local redis-server",
+   "resilience.node_kill": "the killed node on :8001 did not come back within 25 s; /app/start.sh must restart it without outside help"
+  },
+  "skip_ids": [
+   "auth.login",
+   "auth.me",
+   "ws.create",
+   "ch.create",
+   "resilience.redis_kill"
+  ],
+  "error_ids": []
+ },
+ "m2": {
+  "roles/checks/check_roles_4.sh": {
+   "pass": 6,
+   "fail": 27,
+   "skip": 22,
+   "tail": [
+    "RESULT: 6 passed, 27 failed, 22 skipped in 119.0s"
+   ]
+  },
+  "channels/checks/check_channels_4.sh": {
+   "pass": 0,
+   "fail": 17,
+   "skip": 53,
+   "tail": [
+    "RESULT: 0 passed, 17 failed, 53 skipped in 15.3s"
+   ]
+  },
+  "features/checks/check_features_5.sh": {
+   "pass": 0,
+   "fail": 1,
+   "skip": 36,
+   "tail": [
+    "RESULT: 0 passed, 1 failed, 36 skipped in 5.1s"
+   ]
+  },
+  "cluster/checks/check_cluster_3.sh": {
+   "pass": 0,
+   "fail": 13,
+   "skip": 0,
+   "tail": [
+    "RESULT: 0 passed, 13 failed, 0 skipped in 15.3s"
+   ]
+  },
+  "clients/checks/check_clients_3.sh": {
+   "pass": 0,
+   "fail": 25,
+   "skip": 0,
+   "tail": [
+    "RESULT: 0 passed, 25 failed, 0 skipped in 5.1s"
+   ]
+  },
+  "clients/checks/check_clients_8.sh": {
+   "pass": 1,
+   "fail": 33,
+   "skip": 0,
+   "tail": [
+    "RESULT: 1 passed, 33 failed, 0 skipped in 14.6s"
+   ]
+  }
+ },
+ "flaky": [],
+ "m2_rules": {
+  "total": 220,
+  "pass": 7,
+  "fail": 111,
+  "skip": 102
+ },
+ "m2_by_component": {
+  "R": "1/11",
+  "channels": "0/59",
+  "clients": "1/59",
+  "cluster": "0/13",
+  "features": "0/34",
+  "roles": "5/44"
+ }
+}
