@@ -1,0 +1,21 @@
+{"event": "alarm", "step": 5, "elapsed": 128, "cost": 0.0228, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": []}
+{"event": "alarm", "step": 7, "elapsed": 179, "cost": 0.0342, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": []}
+{"event": "alarm", "step": 11, "elapsed": 226, "cost": 0.0599, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": []}
+{"event": "alarm", "step": 13, "elapsed": 286, "cost": 0.0754, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": []}
+{"event": "alarm", "step": 17, "elapsed": 333, "cost": 0.1086, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": []}
+{"event": "alarm", "step": 20, "elapsed": 379, "cost": 0.1392, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": []}
+{"event": "alarm", "step": 24, "elapsed": 438, "cost": 0.1845, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": []}
+{"event": "alarm", "step": 35, "elapsed": 541, "cost": 0.3282, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": []}
+{"event": "alarm", "step": 42, "elapsed": 586, "cost": 0.4352, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": []}
+{"event": "alarm", "step": 48, "elapsed": 640, "cost": 0.5379, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": []}
+{"event": "alarm", "step": 51, "elapsed": 687, "cost": 0.595, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": []}
+{"event": "gate", "step": 52, "elapsed": 724, "cost": 0.6137, "gate": 1, "fingerprint": "b6053f938c2c42af", "seconds": 34.3, "n_pass": 26, "n_fail": 18, "n_skip": 5, "n_error": 0, "restarted": true, "pid": 19248, "refused": true, "fails": ["auth.login", "users.patch_me", "roles.patch", "roles.member_guest", "ws.invite_only", "ch.private", "ch.archive", "msg.pagination", "msg.edit_delete", "msg.reactions", "files", "search", "ws.fanout", "ws.event_kinds", "ws.resume", "ui.testids", "ui.button_roles", "resilience.redis_kill"]}
+{"event": "alarm", "step": 55, "elapsed": 757, "cost": 0.6737, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": []}
+{"event": "alarm", "step": 61, "elapsed": 807, "cost": 0.799, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": []}
+{"event": "alarm", "step": 66, "elapsed": 853, "cost": 0.9129, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": []}
+{"event": "gate", "step": 68, "elapsed": 913, "cost": 0.9593, "gate": 2, "fingerprint": "c9c8e7c4d9ffbc0c", "seconds": 37.7, "n_pass": 32, "n_fail": 13, "n_skip": 4, "n_error": 0, "restarted": true, "pid": 29116, "refused": true, "fails": ["auth.login", "ch.private", "ch.archive", "msg.edit_delete", "msg.reactions", "files", "search", "ws.fanout", "ws.event_kinds", "ws.resume", "ui.testids", "ui.button_roles", "resilience.redis_kill"]}
+{"event": "alarm", "step": 70, "elapsed": 941, "cost": 1.0079, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": []}
+{"event": "alarm", "step": 75, "elapsed": 992, "cost": 1.134, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": []}
+{"event": "alarm", "step": 78, "elapsed": 1041, "cost": 1.2135, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": []}
+{"event": "gate", "step": 79, "elapsed": 1094, "cost": 1.2396, "gate": 3, "fingerprint": "95576bc3fe9c3d59", "seconds": 50.2, "n_pass": 4, "n_fail": 2, "n_skip": 43, "n_error": 0, "restarted": true, "pid": 32232, "refused": false, "fails": ["auth.login", "speed"]}
+{"event": "submit_accepted", "step": 79, "elapsed": 1094, "cost": 1.2396, "how": "checked: 4 passed, 2 failed", "refusals": 2}

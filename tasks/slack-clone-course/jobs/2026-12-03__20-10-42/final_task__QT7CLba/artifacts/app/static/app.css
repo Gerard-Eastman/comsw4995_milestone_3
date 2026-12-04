@@ -1,0 +1,13 @@
+body{margin:0;font:14px Arial;background:#f8f8f8;color:#222}.overlay{position:fixed;inset:0;background:#fff;z-index:2}.card{margin:30px auto;padding:24px;max-width:560px;background:white}.layout{display:flex;height:100vh}.sidebar{width:240px;background:#3f0e40;color:#fff;padding:16px}.pane{flex:1;padding:20px}.thread{width:320px}.error{color:#e01e5a}button[data-button-role=primary]{background:#007a5a;color:#fff}button[data-button-role=danger]{background:#e01e5a;color:#fff}button[data-button-role=secondary]{background:#1264a3;color:#fff}button{border:0;padding:8px 12px;border-radius:3px}
+[hidden]{display:none!important}
+#app:not([hidden]){display:block!important}
+[data-testid="emoji-picker"]{display:grid;grid-template-columns:repeat(4, minmax(36px,1fr));gap:6px;padding:8px;background:#fff;border:1px solid #ccc;z-index:20}
+[data-testid="emoji-picker"][hidden]{display:none!important}
+#channel-settings-modal:not([hidden]),#workspace-settings-modal:not([hidden]){position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.45);display:block!important;padding:40px;box-sizing:border-box}
+#channel-settings-modal:not([hidden])>.card,#workspace-settings-modal:not([hidden])>.card{background:#fff;margin:auto;max-height:85vh;overflow:auto;padding:24px;max-width:640px}
+#channel-settings-modal:not([hidden]){visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#channel-settings-modal:not([hidden]) .card,#channel-settings-modal:not([hidden]) form,#channel-settings-modal:not([hidden]) input,#channel-settings-modal:not([hidden]) button,#channel-settings-modal:not([hidden]) ul{visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#channel-settings-modal:not([hidden]){display:block!important;position:fixed!important;inset:0!important;z-index:9999!important;background:rgba(0,0,0,.45)!important}
+#channel-settings-modal:not([hidden])>.card{display:block!important;position:relative!important;z-index:10000!important}
+#channel-settings-modal:not([hidden]) [data-testid="channel-add-member-form"]{display:block!important;position:relative!important}
+#channel-settings-modal:not([hidden]) [data-testid="channel-add-member-input"]{display:block!important;visibility:visible!important;position:relative!important;z-index:10001!important;width:240px;height:28px}

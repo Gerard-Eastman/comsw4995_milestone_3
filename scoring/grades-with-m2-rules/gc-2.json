@@ -1,0 +1,99 @@
+{
+ "boot": [
+  "PIP_EXIT 0",
+  "HEALTHY 3",
+  "CHECKS roles/checks/check_roles_4.sh channels/checks/check_channels_4.sh features/checks/check_features_5.sh cluster/checks/check_cluster_3.sh clients/checks/check_clients_3.sh clients/checks/check_clients_8.sh",
+  ""
+ ],
+ "probes": {
+  "pass": 42,
+  "fail": 7,
+  "skip": 0,
+  "error": 0,
+  "fail_ids": [
+   "ws.fanout",
+   "ws.event_kinds",
+   "irc.bridge",
+   "ui.testids",
+   "ui.button_roles",
+   "resilience.node_kill",
+   "resilience.redis_kill"
+  ],
+  "fail_msgs": {
+   "ws.fanout": "WS subscriber on :8002 got no {\"type\":\"message.created\"} frame within 3 s for a message posted on :8000",
+   "ws.event_kinds": "durable WS frames must use the pinned kinds with dense event_id; message.reply: no frame; message.updated: no frame; reaction.added: no frame; reaction.removed: no frame",
+   "irc.bridge": "a message posted via the web must reach IRC clients in the channel as ':<nick>!<user>@<host> PRIVMSG #slug/channel :<body>'",
+   "ui.testids": "the initial HTML of GET / lacks 1 pinned data-testid values: workspace-settings-btn",
+   "ui.button_roles": "1 buttons in the initial HTML lack the pinned data-button-role attribute: workspace-settings-btn=secondary",
+   "resilience.node_kill": "the process that owns :8001 also owns :8000 or :8002; each node must be its own process so that killing node 1 leaves the others up",
+   "resilience.redis_kill": "after SIGKILL of redis-server, a write on :8000 must succeed within 5 s, got no response (connection refused on :8000)"
+  },
+  "skip_ids": [],
+  "error_ids": []
+ },
+ "m2": {
+  "roles/checks/check_roles_4.sh": {
+   "pass": 20,
+   "fail": 35,
+   "skip": 0,
+   "tail": [
+    "RESULT: 20 passed, 35 failed, 0 skipped in 26.3s"
+   ]
+  },
+  "channels/checks/check_channels_4.sh": {
+   "pass": 17,
+   "fail": 50,
+   "skip": 2,
+   "tail": [
+    "RESULT: 17 passed, 50 failed, 2 skipped in 18.8s"
+   ]
+  },
+  "features/checks/check_features_5.sh": {
+   "pass": 6,
+   "fail": 26,
+   "skip": 4,
+   "tail": [
+    "RESULT: 6 passed, 26 failed, 4 skipped in 7.9s"
+   ]
+  },
+  "cluster/checks/check_cluster_3.sh": {
+   "pass": 0,
+   "fail": 13,
+   "skip": 0,
+   "tail": [
+    "RESULT: 0 passed, 13 failed, 0 skipped in 20.0s"
+   ]
+  },
+  "clients/checks/check_clients_3.sh": {
+   "pass": 4,
+   "fail": 21,
+   "skip": 0,
+   "tail": [
+    "RESULT: 4 passed, 21 failed, 0 skipped in 9.7s"
+   ]
+  },
+  "clients/checks/check_clients_8.sh": {
+   "pass": 0,
+   "fail": 3,
+   "skip": 31,
+   "tail": [
+    "RESULT: 0 passed, 3 failed, 31 skipped in 119.0s"
+   ]
+  }
+ },
+ "flaky": [],
+ "m2_rules": {
+  "total": 218,
+  "pass": 43,
+  "fail": 138,
+  "skip": 37
+ },
+ "m2_by_component": {
+  "R": "6/11",
+  "channels": "12/58",
+  "clients": "4/59",
+  "cluster": "0/13",
+  "features": "4/33",
+  "roles": "17/44"
+ }
+}

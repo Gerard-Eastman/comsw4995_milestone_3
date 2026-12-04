@@ -1,0 +1,19 @@
+{"event": "alarm", "step": 6, "elapsed": 99, "cost": 0.0313, "n_pass": 6, "n_fail": 0, "n_skip": 10, "regressions": []}
+{"event": "alarm", "step": 10, "elapsed": 158, "cost": 0.058, "n_pass": 5, "n_fail": 1, "n_skip": 10, "regressions": ["auth.register"]}
+{"event": "alarm", "step": 14, "elapsed": 231, "cost": 0.085, "n_pass": 4, "n_fail": 0, "n_skip": 12, "regressions": ["auth.login", "auth.me"]}
+{"event": "alarm", "step": 18, "elapsed": 257, "cost": 0.1164, "n_pass": 12, "n_fail": 4, "n_skip": 0, "regressions": []}
+{"event": "alarm", "step": 27, "elapsed": 310, "cost": 0.2025, "n_pass": 12, "n_fail": 4, "n_skip": 0, "regressions": []}
+{"event": "alarm", "step": 32, "elapsed": 365, "cost": 0.2604, "n_pass": 13, "n_fail": 3, "n_skip": 0, "regressions": []}
+{"event": "alarm", "step": 37, "elapsed": 414, "cost": 0.325, "n_pass": 14, "n_fail": 2, "n_skip": 0, "regressions": []}
+{"event": "gate", "step": 41, "elapsed": 541, "cost": 0.3785, "gate": 1, "fingerprint": "7fe66a4a88893c8b", "seconds": 99.8, "n_pass": 26, "n_fail": 22, "n_skip": 1, "n_error": 0, "restarted": true, "pid": 1380, "refused": true, "fails": ["users.patch_me", "ws.patch", "roles.patch", "roles.member_guest", "ws.invite_only", "invitations.manage", "groups.crud", "ch.create", "ch.private", "ch.topic_leave", "ch.archive", "msg.pagination", "msg.edit_delete", "slash", "files", "search", "ws.fanout", "ws.event_kinds", "irc.bridge", "ui.testids", "redis.running", "resilience.node_kill"]}
+{"event": "alarm", "step": 45, "elapsed": 578, "cost": 0.437, "n_pass": 15, "n_fail": 1, "n_skip": 0, "regressions": []}
+{"event": "alarm", "step": 51, "elapsed": 624, "cost": 0.5348, "n_pass": 15, "n_fail": 1, "n_skip": 0, "regressions": []}
+{"event": "alarm", "step": 55, "elapsed": 670, "cost": 0.6045, "n_pass": 15, "n_fail": 1, "n_skip": 0, "regressions": []}
+{"event": "alarm", "step": 60, "elapsed": 718, "cost": 0.696, "n_pass": 15, "n_fail": 1, "n_skip": 0, "regressions": []}
+{"event": "alarm", "step": 64, "elapsed": 769, "cost": 0.7743, "n_pass": 15, "n_fail": 1, "n_skip": 0, "regressions": []}
+{"event": "gate", "step": 70, "elapsed": 891, "cost": 0.8951, "gate": 2, "fingerprint": "9b25e19d343790f2", "seconds": 89.4, "n_pass": 30, "n_fail": 18, "n_skip": 1, "n_error": 0, "restarted": true, "pid": 2258, "refused": true, "fails": ["ws.patch", "roles.member_guest", "ws.invite_only", "invitations.manage", "groups.crud", "ch.private", "ch.topic_leave", "msg.pagination", "msg.edit_delete", "slash", "files", "search", "ws.fanout", "ws.event_kinds", "irc.bridge", "ui.testids", "redis.running", "resilience.node_kill"]}
+{"event": "alarm", "step": 74, "elapsed": 930, "cost": 0.9817, "n_pass": 15, "n_fail": 1, "n_skip": 0, "regressions": []}
+{"event": "gate", "step": 79, "elapsed": 1052, "cost": 1.0941, "gate": 3, "fingerprint": "9f9dbc7f7c8bb569", "seconds": 89.8, "n_pass": 34, "n_fail": 14, "n_skip": 1, "n_error": 0, "restarted": true, "pid": 2653, "refused": true, "fails": ["ws.invite_only", "invitations.manage", "ch.private", "msg.pagination", "msg.edit_delete", "slash", "files", "search", "ws.fanout", "ws.event_kinds", "irc.bridge", "ui.testids", "redis.running", "resilience.node_kill"]}
+{"event": "alarm", "step": 85, "elapsed": 1091, "cost": 1.2412, "n_pass": 15, "n_fail": 1, "n_skip": 0, "regressions": []}
+{"event": "gate", "step": 86, "elapsed": 1166, "cost": 1.2665, "gate": 4, "fingerprint": "db9aec6bd006b225", "seconds": 71.8, "n_pass": 34, "n_fail": 14, "n_skip": 1, "n_error": 0, "restarted": true, "pid": 3079, "refused": false, "fails": ["ws.invite_only", "invitations.manage", "ch.private", "msg.pagination", "msg.edit_delete", "slash", "files", "search", "ws.fanout", "ws.event_kinds", "irc.bridge", "ui.testids", "redis.running", "resilience.node_kill"]}
+{"event": "submit_accepted", "step": 86, "elapsed": 1166, "cost": 1.2665, "how": "checked: 34 passed, 14 failed", "refusals": 3}

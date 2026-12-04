@@ -1,0 +1,97 @@
+{
+ "boot": [
+  "PIP_EXIT 0",
+  "HEALTHY 3",
+  "CHECKS roles/checks/check_roles_4.sh channels/checks/check_channels_4.sh features/checks/check_features_5.sh cluster/checks/check_cluster_3.sh clients/checks/check_clients_3.sh clients/checks/check_clients_8.sh",
+  ""
+ ],
+ "probes": {
+  "pass": 44,
+  "fail": 5,
+  "skip": 0,
+  "error": 0,
+  "fail_ids": [
+   "ch.private",
+   "files",
+   "search",
+   "ws.event_kinds",
+   "irc.bridge"
+  ],
+  "fail_msgs": {
+   "ch.private": "GET /api/workspaces/{slug} shows a private channel to a non-member",
+   "files": "download must send the stored Content-Type and a Content-Disposition header with the filename",
+   "search": "GET /api/search must only match channels the caller can access",
+   "ws.event_kinds": "durable WS frames must use the pinned kinds with dense event_id; message.updated: no frame; reaction.added: no frame; reaction.removed: no frame; message.deleted: no frame",
+   "irc.bridge": "a message posted via the web must reach IRC clients in the channel as ':<nick>!<user>@<host> PRIVMSG #slug/channel :<body>'"
+  },
+  "skip_ids": [],
+  "error_ids": []
+ },
+ "m2": {
+  "roles/checks/check_roles_4.sh": {
+   "pass": 21,
+   "fail": 34,
+   "skip": 0,
+   "tail": [
+    "RESULT: 21 passed, 34 failed, 0 skipped in 5.3s"
+   ]
+  },
+  "channels/checks/check_channels_4.sh": {
+   "pass": 13,
+   "fail": 46,
+   "skip": 10,
+   "tail": [
+    "RESULT: 13 passed, 46 failed, 10 skipped in 18.7s"
+   ]
+  },
+  "features/checks/check_features_5.sh": {
+   "pass": 7,
+   "fail": 26,
+   "skip": 3,
+   "tail": [
+    "RESULT: 7 passed, 26 failed, 3 skipped in 38.5s"
+   ]
+  },
+  "cluster/checks/check_cluster_3.sh": {
+   "pass": 7,
+   "fail": 6,
+   "skip": 0,
+   "tail": [
+    "RESULT: 7 passed, 6 failed, 0 skipped in 41.9s"
+   ]
+  },
+  "clients/checks/check_clients_3.sh": {
+   "pass": 4,
+   "fail": 21,
+   "skip": 0,
+   "tail": [
+    "RESULT: 4 passed, 21 failed, 0 skipped in 14.6s"
+   ]
+  },
+  "clients/checks/check_clients_8.sh": {
+   "pass": 2,
+   "fail": 32,
+   "skip": 0,
+   "tail": [
+    "RESULT: 2 passed, 32 failed, 0 skipped in 9.8s"
+   ]
+  }
+ },
+ "flaky": [
+  "msg.list"
+ ],
+ "m2_rules": {
+  "total": 218,
+  "pass": 52,
+  "fail": 153,
+  "skip": 13
+ },
+ "m2_by_component": {
+  "R": "6/11",
+  "channels": "9/58",
+  "clients": "6/59",
+  "cluster": "7/13",
+  "features": "5/33",
+  "roles": "19/44"
+ }
+}

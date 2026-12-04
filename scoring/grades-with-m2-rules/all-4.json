@@ -1,0 +1,103 @@
+{
+ "boot": [
+  "PIP_EXIT 0",
+  "HEALTHY 3",
+  "CHECKS roles/checks/check_roles_4.sh channels/checks/check_channels_4.sh features/checks/check_features_5.sh cluster/checks/check_cluster_3.sh clients/checks/check_clients_3.sh clients/checks/check_clients_8.sh",
+  ""
+ ],
+ "probes": {
+  "pass": 40,
+  "fail": 9,
+  "skip": 0,
+  "error": 0,
+  "fail_ids": [
+   "invitations.manage",
+   "groups.crud",
+   "read_state",
+   "files",
+   "ws.event_kinds",
+   "irc.bridge",
+   "ui.testids",
+   "ui.button_roles",
+   "resilience.redis_kill"
+  ],
+  "fail_msgs": {
+   "invitations.manage": "GET .../invitations by the owner: expected 200, got 201 {\"invitation\": {\"code\": \"jYc9R__--XHqkIcv\", \"workspace_id\":",
+   "groups.crud": "GET /api/workspaces/{slug}/groups: expected 200, got 409 {\"error\": \"duplicate\"}",
+   "read_state": "POST /api/channels/{id}/read {last_read_event_id:1}: expected 200, got 404 {\"error\": \"not found\"}",
+   "files": "POST /api/files: file.filename/size do not match the upload",
+   "ws.event_kinds": "durable WS frames must use the pinned kinds with dense event_id; message.updated: no frame; reaction.added: no frame; reaction.removed: no frame; message.deleted: no frame",
+   "irc.bridge": "a message posted via the web must reach IRC clients in the channel as ':<nick>!<user>@<host> PRIVMSG #slug/channel :<body>'",
+   "ui.testids": "the initial HTML of GET / lacks 7 pinned data-testid values: logout-btn workspace-header channel-title channel-topic message-list message-input send-btn",
+   "ui.button_roles": "2 buttons in the initial HTML lack the pinned data-button-role attribute: send-btn=primary logout-btn=danger",
+   "resilience.redis_kill": "redis-server was not respawned within 40 s of being killed; /app/start.sh must respawn it"
+  },
+  "skip_ids": [],
+  "error_ids": []
+ },
+ "m2": {
+  "roles/checks/check_roles_4.sh": {
+   "pass": 21,
+   "fail": 34,
+   "skip": 0,
+   "tail": [
+    "RESULT: 21 passed, 34 failed, 0 skipped in 4.2s"
+   ]
+  },
+  "channels/checks/check_channels_4.sh": {
+   "pass": 13,
+   "fail": 50,
+   "skip": 6,
+   "tail": [
+    "RESULT: 13 passed, 50 failed, 6 skipped in 16.3s"
+   ]
+  },
+  "features/checks/check_features_5.sh": {
+   "pass": 6,
+   "fail": 30,
+   "skip": 0,
+   "tail": [
+    "RESULT: 6 passed, 30 failed, 0 skipped in 32.7s"
+   ]
+  },
+  "cluster/checks/check_cluster_3.sh": {
+   "pass": 5,
+   "fail": 8,
+   "skip": 0,
+   "tail": [
+    "RESULT: 5 passed, 8 failed, 0 skipped in 39.0s"
+   ]
+  },
+  "clients/checks/check_clients_3.sh": {
+   "pass": 2,
+   "fail": 23,
+   "skip": 0,
+   "tail": [
+    "RESULT: 2 passed, 23 failed, 0 skipped in 14.5s"
+   ]
+  },
+  "clients/checks/check_clients_8.sh": {
+   "pass": 1,
+   "fail": 33,
+   "skip": 0,
+   "tail": [
+    "RESULT: 1 passed, 33 failed, 0 skipped in 8.0s"
+   ]
+  }
+ },
+ "flaky": [],
+ "m2_rules": {
+  "total": 218,
+  "pass": 47,
+  "fail": 165,
+  "skip": 6
+ },
+ "m2_by_component": {
+  "R": "4/11",
+  "channels": "10/58",
+  "clients": "3/59",
+  "cluster": "5/13",
+  "features": "5/33",
+  "roles": "20/44"
+ }
+}

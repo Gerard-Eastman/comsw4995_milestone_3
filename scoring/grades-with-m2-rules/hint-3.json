@@ -1,0 +1,99 @@
+{
+ "boot": [
+  "PIP_EXIT 0",
+  "HEALTHY 3",
+  "CHECKS roles/checks/check_roles_4.sh channels/checks/check_channels_4.sh features/checks/check_features_5.sh cluster/checks/check_cluster_3.sh clients/checks/check_clients_3.sh clients/checks/check_clients_8.sh",
+  ""
+ ],
+ "probes": {
+  "pass": 42,
+  "fail": 6,
+  "skip": 1,
+  "error": 0,
+  "fail_ids": [
+   "files",
+   "irc.register",
+   "irc.bridge",
+   "ui.testids",
+   "redis.running",
+   "resilience.node_kill"
+  ],
+  "fail_msgs": {
+   "files": "POST /api/files: file.filename/size do not match the upload",
+   "irc.register": "IRC unknown command must be answered with 421 ERR_UNKNOWNCOMMAND",
+   "irc.bridge": "a message posted via the web must reach IRC clients in the channel as ':<nick>!<user>@<host> PRIVMSG #slug/channel :<body>'",
+   "ui.testids": "the initial HTML of GET / lacks DOM ids: create-invitation-form",
+   "redis.running": "nothing listens on 127.0.0.1:6379; /app/start.sh must run a local redis-server",
+   "resilience.node_kill": "the process that owns :8001 also owns :8000 or :8002; each node must be its own process so that killing node 1 leaves the others up"
+  },
+  "skip_ids": [
+   "resilience.redis_kill"
+  ],
+  "error_ids": []
+ },
+ "m2": {
+  "roles/checks/check_roles_4.sh": {
+   "pass": 21,
+   "fail": 34,
+   "skip": 0,
+   "tail": [
+    "RESULT: 21 passed, 34 failed, 0 skipped in 25.4s"
+   ]
+  },
+  "channels/checks/check_channels_4.sh": {
+   "pass": 14,
+   "fail": 44,
+   "skip": 11,
+   "tail": [
+    "RESULT: 14 passed, 44 failed, 11 skipped in 16.0s"
+   ]
+  },
+  "features/checks/check_features_5.sh": {
+   "pass": 6,
+   "fail": 26,
+   "skip": 4,
+   "tail": [
+    "RESULT: 6 passed, 26 failed, 4 skipped in 21.9s"
+   ]
+  },
+  "cluster/checks/check_cluster_3.sh": {
+   "pass": 0,
+   "fail": 13,
+   "skip": 0,
+   "tail": [
+    "RESULT: 0 passed, 13 failed, 0 skipped in 19.7s"
+   ]
+  },
+  "clients/checks/check_clients_3.sh": {
+   "pass": 3,
+   "fail": 22,
+   "skip": 0,
+   "tail": [
+    "RESULT: 3 passed, 22 failed, 0 skipped in 39.8s"
+   ]
+  },
+  "clients/checks/check_clients_8.sh": {
+   "pass": 2,
+   "fail": 32,
+   "skip": 0,
+   "tail": [
+    "RESULT: 2 passed, 32 failed, 0 skipped in 6.9s"
+   ]
+  }
+ },
+ "flaky": [],
+ "m2_rules": {
+  "total": 218,
+  "pass": 42,
+  "fail": 161,
+  "skip": 15
+ },
+ "m2_by_component": {
+  "R": "6/11",
+  "channels": "9/58",
+  "clients": "5/59",
+  "cluster": "0/13",
+  "features": "4/33",
+  "roles": "18/44"
+ }
+}

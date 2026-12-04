@@ -1,0 +1,97 @@
+{
+ "boot": [
+  "PIP_EXIT 0",
+  "HEALTHY 3",
+  "CHECKS roles/checks/check_roles_4.sh channels/checks/check_channels_4.sh features/checks/check_features_5.sh cluster/checks/check_cluster_3.sh clients/checks/check_clients_3.sh clients/checks/check_clients_8.sh",
+  ""
+ ],
+ "probes": {
+  "pass": 44,
+  "fail": 5,
+  "skip": 0,
+  "error": 0,
+  "fail_ids": [
+   "ws.fanout",
+   "invitations.manage",
+   "ws.event_kinds",
+   "irc.bridge",
+   "resilience.redis_kill"
+  ],
+  "fail_msgs": {
+   "ws.fanout": "WS subscriber on :8002 got no {\"type\":\"message.created\"} frame within 3 s for a message posted on :8001",
+   "invitations.manage": "DELETE .../invitations/{code}: expected 200, got 404 {\"error\": \"not found\"}",
+   "ws.event_kinds": "durable WS frames must use the pinned kinds with dense event_id; message.created: no frame; message.reply: no frame; message.updated: no frame; reaction.added: no frame",
+   "irc.bridge": "a message posted via the web must reach IRC clients in the channel as ':<nick>!<user>@<host> PRIVMSG #slug/channel :<body>'",
+   "resilience.redis_kill": "after SIGKILL of redis-server, a subscriber on :8002 must still get message.created for writes on :8000 and :8001 with dense event_id; got event_ids [] after head_event_id 0"
+  },
+  "skip_ids": [],
+  "error_ids": []
+ },
+ "m2": {
+  "roles/checks/check_roles_4.sh": {
+   "pass": 12,
+   "fail": 43,
+   "skip": 0,
+   "tail": [
+    "RESULT: 12 passed, 43 failed, 0 skipped in 15.8s"
+   ]
+  },
+  "channels/checks/check_channels_4.sh": {
+   "pass": 11,
+   "fail": 47,
+   "skip": 11,
+   "tail": [
+    "RESULT: 11 passed, 47 failed, 11 skipped in 17.2s"
+   ]
+  },
+  "features/checks/check_features_5.sh": {
+   "pass": 6,
+   "fail": 27,
+   "skip": 3,
+   "tail": [
+    "RESULT: 6 passed, 27 failed, 3 skipped in 34.1s"
+   ]
+  },
+  "cluster/checks/check_cluster_3.sh": {
+   "pass": 2,
+   "fail": 11,
+   "skip": 0,
+   "tail": [
+    "RESULT: 2 passed, 11 failed, 0 skipped in 41.8s"
+   ]
+  },
+  "clients/checks/check_clients_3.sh": {
+   "pass": 3,
+   "fail": 22,
+   "skip": 0,
+   "tail": [
+    "RESULT: 3 passed, 22 failed, 0 skipped in 17.2s"
+   ]
+  },
+  "clients/checks/check_clients_8.sh": {
+   "pass": 3,
+   "fail": 31,
+   "skip": 0,
+   "tail": [
+    "RESULT: 3 passed, 31 failed, 0 skipped in 15.7s"
+   ]
+  }
+ },
+ "flaky": [
+  "msg.list"
+ ],
+ "m2_rules": {
+  "total": 218,
+  "pass": 37,
+  "fail": 167,
+  "skip": 14
+ },
+ "m2_by_component": {
+  "R": "6/11",
+  "channels": "7/58",
+  "clients": "6/59",
+  "cluster": "2/13",
+  "features": "4/33",
+  "roles": "12/44"
+ }
+}

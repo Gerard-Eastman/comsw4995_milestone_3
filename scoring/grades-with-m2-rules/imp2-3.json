@@ -1,0 +1,117 @@
+{
+ "boot": [
+  "PIP_EXIT 0",
+  "HEALTHY 3",
+  "CHECKS roles/checks/check_roles_4.sh channels/checks/check_channels_4.sh features/checks/check_features_5.sh cluster/checks/check_cluster_3.sh clients/checks/check_clients_3.sh clients/checks/check_clients_8.sh",
+  ""
+ ],
+ "probes": {
+  "pass": 32,
+  "fail": 14,
+  "skip": 3,
+  "error": 0,
+  "fail_ids": [
+   "users.patch_me",
+   "roles.patch",
+   "roles.member_guest",
+   "invitations.manage",
+   "groups.crud",
+   "msg.edit_delete",
+   "files",
+   "search",
+   "ws.event_kinds",
+   "irc.register",
+   "irc.bad_pass",
+   "ui.testids",
+   "ui.button_roles",
+   "redis.running"
+  ],
+  "fail_msgs": {
+   "users.patch_me": "PATCH /api/users/me with an invalid timezone: expected 400, got 200 {\"user\":{\"id\":68,\"username\":\"vppf551bd\",\"display_name\":\"Rena",
+   "roles.patch": "POST .../transfer_ownership to a non-admin: expected 400, got 404 {\"error\":\"not found\"}",
+   "roles.member_guest": "POST .../channels by a guest: expected 403, got 201 {\"channel\":{\"id\":175,\"workspace_id\":45,\"name\":\"gst-9749f0\",\"",
+   "invitations.manage": "DELETE .../invitations/{code}: expected 200, got 404 {\"error\":\"not found\"}",
+   "groups.crud": "DELETE .../groups/{handle} (call 1, must be idempotent): expected 200, got 404 {\"error\":\"not found\"}",
+   "msg.edit_delete": "DELETE /api/messages/{id} by a user who is neither author nor owner: expected 403, got 200 {\"deleted\":true}",
+   "files": "attaching an already-attached file: expected 400, got 201 {\"message\":{\"id\":238,\"channel_id\":185,\"author_id\":66,\"author",
+   "search": "GET /api/search must only match channels the caller can access",
+   "ws.event_kinds": "durable WS frames must use the pinned kinds with dense event_id; message.updated: no frame; reaction.added: no frame; reaction.removed: no frame; message.deleted: no frame",
+   "irc.register": "IRC registration (PASS <token>, NICK, USER) must emit 001-005 then 422; missing: 001 002 003 004 005 422",
+   "irc.bad_pass": "IRC PASS with a bad token must be answered with 464",
+   "ui.testids": "the initial HTML of GET / lacks 7 pinned data-testid values: empty-state-create-workspace workspace-header channel-add-member-form channel-add-member-input channel-add-member-submit archive-channel-btn unarchive-channel-btn",
+   "ui.button_roles": "3 buttons in the initial HTML lack the pinned data-button-role attribute: channel-add-member-submit=primary archive-channel-btn=danger unarchive-channel-btn=secondary",
+   "redis.running": "nothing listens on 127.0.0.1:6379; /app/start.sh must run a local redis-server"
+  },
+  "skip_ids": [
+   "irc.join",
+   "irc.bridge",
+   "resilience.redis_kill"
+  ],
+  "error_ids": []
+ },
+ "m2": {
+  "roles/checks/check_roles_4.sh": {
+   "pass": 22,
+   "fail": 33,
+   "skip": 0,
+   "tail": [
+    "RESULT: 22 passed, 33 failed, 0 skipped in 3.7s"
+   ]
+  },
+  "channels/checks/check_channels_4.sh": {
+   "pass": 13,
+   "fail": 35,
+   "skip": 21,
+   "tail": [
+    "RESULT: 13 passed, 35 failed, 21 skipped in 63.0s"
+   ]
+  },
+  "features/checks/check_features_5.sh": {
+   "pass": 3,
+   "fail": 13,
+   "skip": 20,
+   "tail": [
+    "RESULT: 3 passed, 13 failed, 20 skipped in 81.1s"
+   ]
+  },
+  "cluster/checks/check_cluster_3.sh": {
+   "pass": 0,
+   "fail": 13,
+   "skip": 0,
+   "tail": [
+    "RESULT: 0 passed, 13 failed, 0 skipped in 15.3s"
+   ]
+  },
+  "clients/checks/check_clients_3.sh": {
+   "pass": 0,
+   "fail": 25,
+   "skip": 0,
+   "tail": [
+    "RESULT: 0 passed, 25 failed, 0 skipped in 5.1s"
+   ]
+  },
+  "clients/checks/check_clients_8.sh": {
+   "pass": 1,
+   "fail": 33,
+   "skip": 0,
+   "tail": [
+    "RESULT: 1 passed, 33 failed, 0 skipped in 12.6s"
+   ]
+  }
+ },
+ "flaky": [],
+ "m2_rules": {
+  "total": 218,
+  "pass": 36,
+  "fail": 141,
+  "skip": 41
+ },
+ "m2_by_component": {
+  "R": "7/11",
+  "channels": "7/58",
+  "clients": "1/59",
+  "cluster": "0/13",
+  "features": "1/33",
+  "roles": "20/44"
+ }
+}

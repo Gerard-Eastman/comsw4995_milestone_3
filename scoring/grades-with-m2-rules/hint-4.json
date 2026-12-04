@@ -1,0 +1,101 @@
+{
+ "boot": [
+  "PIP_EXIT 0",
+  "HEALTHY 3",
+  "CHECKS roles/checks/check_roles_4.sh channels/checks/check_channels_4.sh features/checks/check_features_5.sh cluster/checks/check_cluster_3.sh clients/checks/check_clients_3.sh clients/checks/check_clients_8.sh",
+  ""
+ ],
+ "probes": {
+  "pass": 41,
+  "fail": 8,
+  "skip": 0,
+  "error": 0,
+  "fail_ids": [
+   "ws.fanout",
+   "invitations.manage",
+   "ws.event_kinds",
+   "ws.resume",
+   "irc.bridge",
+   "ui.testids",
+   "resilience.node_kill",
+   "resilience.redis_kill"
+  ],
+  "fail_msgs": {
+   "ws.fanout": "WebSocket ws://127.0.0.1:8002/api/ws?token=<valid token>: connect failed (NegotiationError)",
+   "invitations.manage": "DELETE .../invitations/{code}: expected 200, got 404 {\"error\":\"not found\"}",
+   "ws.event_kinds": "WebSocket ws://127.0.0.1:8001/api/ws?token=<valid token>: connect failed (NegotiationError)",
+   "ws.resume": "WebSocket ws://127.0.0.1:8000/api/ws?token=<valid token>: connect failed (NegotiationError)",
+   "irc.bridge": "a message posted via the web must reach IRC clients in the channel as ':<nick>!<user>@<host> PRIVMSG #slug/channel :<body>'",
+   "ui.testids": "the initial HTML of GET / lacks 3 pinned data-testid values: create-channel-form create-channel-private thread-input",
+   "resilience.node_kill": "the process that owns :8001 also owns :8000 or :8002; each node must be its own process so that killing node 1 leaves the others up",
+   "resilience.redis_kill": "WebSocket ws://127.0.0.1:8002/api/ws?token=<valid token>: connect failed (NegotiationError)"
+  },
+  "skip_ids": [],
+  "error_ids": []
+ },
+ "m2": {
+  "roles/checks/check_roles_4.sh": {
+   "pass": 22,
+   "fail": 33,
+   "skip": 0,
+   "tail": [
+    "RESULT: 22 passed, 33 failed, 0 skipped in 10.9s"
+   ]
+  },
+  "channels/checks/check_channels_4.sh": {
+   "pass": 15,
+   "fail": 54,
+   "skip": 0,
+   "tail": [
+    "RESULT: 15 passed, 54 failed, 0 skipped in 0.9s"
+   ]
+  },
+  "features/checks/check_features_5.sh": {
+   "pass": 3,
+   "fail": 22,
+   "skip": 11,
+   "tail": [
+    "RESULT: 3 passed, 22 failed, 11 skipped in 0.1s"
+   ]
+  },
+  "cluster/checks/check_cluster_3.sh": {
+   "pass": 0,
+   "fail": 13,
+   "skip": 0,
+   "tail": [
+    "RESULT: 0 passed, 13 failed, 0 skipped in 3.4s"
+   ]
+  },
+  "clients/checks/check_clients_3.sh": {
+   "pass": 1,
+   "fail": 24,
+   "skip": 0,
+   "tail": [
+    "RESULT: 1 passed, 24 failed, 0 skipped in 30.2s"
+   ]
+  },
+  "clients/checks/check_clients_8.sh": {
+   "pass": 2,
+   "fail": 32,
+   "skip": 0,
+   "tail": [
+    "RESULT: 2 passed, 32 failed, 0 skipped in 6.5s"
+   ]
+  }
+ },
+ "flaky": [],
+ "m2_rules": {
+  "total": 218,
+  "pass": 42,
+  "fail": 165,
+  "skip": 11
+ },
+ "m2_by_component": {
+  "R": "7/11",
+  "channels": "11/58",
+  "clients": "3/59",
+  "cluster": "0/13",
+  "features": "2/33",
+  "roles": "19/44"
+ }
+}

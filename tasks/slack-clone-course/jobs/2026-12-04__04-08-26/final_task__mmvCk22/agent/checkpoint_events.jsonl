@@ -1,0 +1,37 @@
+{"event": "setup", "step": 1, "cost": 0.0021, "on_path": "/usr/local/bin/ckpt"}
+{"event": "auto", "step": 3, "cost": 0.0133, "n": 1, "files": ["requirements.txt", "server.py", "start.sh"]}
+{"event": "auto", "step": 6, "cost": 0.0261, "n": 2, "files": ["server.py"]}
+{"event": "auto", "step": 8, "cost": 0.0359, "n": 3, "files": ["server.py", "start.sh"]}
+{"event": "auto", "step": 10, "cost": 0.0469, "n": 4, "files": ["server.py"]}
+{"event": "auto", "step": 11, "cost": 0.0527, "n": 5, "files": ["server.py"]}
+{"event": "auto", "step": 13, "cost": 0.0674, "n": 6, "files": ["server.py"]}
+{"event": "auto", "step": 14, "cost": 0.0762, "n": 7, "files": ["server.py"]}
+{"event": "auto", "step": 15, "cost": 0.0842, "n": 8, "files": ["server.py"]}
+{"event": "auto", "step": 17, "cost": 0.1008, "n": 9, "files": ["server.py"]}
+{"event": "auto", "step": 18, "cost": 0.1116, "n": 10, "files": ["irc.py", "start.sh"]}
+{"event": "auto", "step": 19, "cost": 0.1223, "n": 11, "files": ["server.py"]}
+{"event": "auto", "step": 20, "cost": 0.1335, "n": 12, "files": ["server.py"]}
+{"event": "auto", "step": 21, "cost": 0.1443, "n": 13, "files": ["server.py"]}
+{"event": "auto", "step": 23, "cost": 0.1671, "n": 14, "files": ["server.py"]}
+{"event": "auto", "step": 24, "cost": 0.1797, "n": 15, "files": ["server.py"]}
+{"event": "gate", "step": 26, "cost": 0.2021, "gate": 1, "n_pass": 25, "n": 15, "best": {"gate": 1, "n_pass": 25, "n": 15}}
+{"event": "auto", "step": 28, "cost": 0.2272, "n": 16, "files": ["server.py", "start.sh"]}
+{"event": "auto", "step": 32, "cost": 0.2807, "n": 17, "files": ["start.sh"]}
+{"event": "auto", "step": 34, "cost": 0.3098, "n": 18, "files": ["server.py", "start.sh"]}
+{"event": "auto", "step": 36, "cost": 0.3401, "n": 19, "files": ["start.sh"]}
+{"event": "auto", "step": 38, "cost": 0.371, "n": 20, "files": ["server.py"]}
+{"event": "auto", "step": 41, "cost": 0.4186, "n": 21, "files": ["start.sh"]}
+{"event": "auto", "step": 47, "cost": 0.5193, "n": 22, "files": ["server.py", "start.sh"]}
+{"event": "gate", "step": 48, "cost": 0.5371, "gate": 2, "n_pass": 28, "n": 22, "best": {"gate": 2, "n_pass": 28, "n": 22}}
+{"event": "auto", "step": 50, "cost": 0.5755, "n": 23, "files": ["server.py"]}
+{"event": "gate", "step": 52, "cost": 0.6142, "gate": 3, "n_pass": 31, "n": 23, "best": {"gate": 3, "n_pass": 31, "n": 23}}
+{"event": "auto", "step": 53, "cost": 0.6347, "n": 24, "files": ["irc.py", "server.py"]}
+{"event": "auto", "step": 55, "cost": 0.6745, "n": 25, "files": ["irc.py"]}
+{"event": "gate", "step": 56, "cost": 0.6946, "gate": 4, "n_pass": 36, "n": 25, "best": {"gate": 4, "n_pass": 36, "n": 25}}
+{"event": "auto", "step": 57, "cost": 0.716, "n": 26, "files": ["server.py", "start.sh"]}
+{"event": "auto", "step": 61, "cost": 0.8013, "n": 27, "files": ["server.py"]}
+{"event": "auto", "step": 62, "cost": 0.825, "n": 28, "files": ["server.py"]}
+{"event": "auto", "step": 63, "cost": 0.8487, "n": 29, "files": ["server.py"]}
+{"event": "auto", "step": 64, "cost": 0.8724, "n": 30, "files": ["irc.py"]}
+{"event": "auto", "step": 66, "cost": 0.9193, "n": 31, "files": ["server.py", "start.sh"]}
+{"event": "final_restored", "step": 68, "cost": 0.966, "final_pass": 6, "best": {"gate": 4, "n_pass": 36, "n": 25}, "backup": 32, "removed": [], "written": ["irc.py", "server.py", "start.sh"]}
