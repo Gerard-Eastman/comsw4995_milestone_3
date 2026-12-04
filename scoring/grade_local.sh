@@ -3,13 +3,13 @@
 # machine (grade.sh also needs a milestone 2 suite that is not in this repo). Same steps as grade.sh: fresh /app copy
 # (minus data/, __pycache__, timer.sh), fresh Python 3.12 venv first on PATH (as /opt/venv in the task image),
 # pip install -r requirements.txt, start.sh, wait for 3 healthy nodes, probes --tier gate --deadline 90, failures
-# re-run once (a failure counts only if it repeats). Writes scoring/grades-local/<label>.json.
+# re-run once (a failure counts only if it repeats). Writes scoring/grades-probes-all-runs/<label>.json.
 # Needs python3.12, redis-server, curl, fuser and ss (iproute2). It DELETES /app and kills whatever listens on
 # 8000-8002, 6667 and 6379, so run it only in a throwaway container or VM.
 # Example: scoring/grade_local.sh all-1 tasks/slack-clone-course/jobs/2026-12-02__23-25-48/*/artifacts/app
 set -uo pipefail
 REPO=$(cd "$(dirname "$0")/.." && pwd)
-LABEL=${1:?label}; APP=$(cd "${2:?app dir}" && pwd); mkdir -p "$REPO/scoring/grades-local"; OUT=$REPO/scoring/grades-local/$LABEL.json
+LABEL=${1:?label}; APP=$(cd "${2:?app dir}" && pwd); mkdir -p "$REPO/scoring/grades-probes-all-runs"; OUT=$REPO/scoring/grades-probes-all-runs/$LABEL.json
 PROBES=$REPO/mini-swe-agent/src/minisweagent/verify/probes.py
 W=/tmp/m3grade/$LABEL; rm -rf "$W"; mkdir -p "$W"
 PV=/tmp/m3grade/probevenv   # the probes' client libraries, as in /opt/test-venv

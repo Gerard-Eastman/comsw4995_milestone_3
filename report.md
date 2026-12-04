@@ -100,14 +100,14 @@
 All runs use an empty `/spec`. "Probes" is the number of the 49 harness probes that pass on the
 final `/app` in a fresh container. "M2 rules" is our milestone 2 check suite (about 219 rules for
 components A to E), which the agent never sees in these runs. Both are computed after the run by
-`scoring/grade.sh`; the per-run results are in `scoring/grades/`.
+`scoring/grade.sh`; the per-run results are in `scoring/grades-with-m2-rules/`.
 
 `grade.sh` needs Genrui's milestone 2 suite, which is not in this repo, so the six runs of Dec 2 and
 3 have no M2 rule count. To compare all ten runs with one scorer, `scoring/grade_local.sh` runs the
 probe half of `grade.sh` the same way (fresh copy of `/app` without `data/`, a fresh Python 3.12
 venv, `pip install -r requirements.txt`, `start.sh`, wait for three healthy nodes, gate-tier probes
 with the 90 s deadline, failures re-run once) on one machine for every run; results are in
-`scoring/grades-local/`. On the four Nov 29 runs it reproduces `grade.sh` exactly for three of them
+`scoring/grades-probes-all-runs/`. On the four Nov 29 runs it reproduces `grade.sh` exactly for three of them
 (8, 41 and 34) and gives 16 instead of 20 for Baseline 1, whose IRC gateway did not start there.
 The analysis below uses these re-scored probe counts for all ten runs.
 
@@ -147,7 +147,7 @@ because the harness code changed after each of them:
 
 ## 3. Analysis
 
-All probe counts in this section are the re-scored ones from `scoring/grades-local/` (one scorer
+All probe counts in this section are the re-scored ones from `scoring/grades-probes-all-runs/` (one scorer
 for every run). "Agent time" is the time from the start of the agent to the accepted submit, rounded.
 
 | Setting | Probes, run 1 / run 2 (of 49) | Mean | Cost, mean | Agent time | Steps |
@@ -349,8 +349,8 @@ those the probe count is the only measure of the final app.
   - `mini-swe-agent/tests/memory/`, `mini-swe-agent/tests/checkpoint/`: tests (`pytest tests/memory tests/checkpoint`)
   - `scoring/`: `set_setting.sh` (switches a setting), `grade.sh` (scores a finished run: probes and
     the milestone 2 suite), `grade_local.sh` (the probe half without Docker, used to score all ten runs
-    the same way), `analyze.py` and `usage.py` (facts and improvement usage per run), `grades/` and
-    `grades-local/` (results)
+    the same way), `analyze.py` and `usage.py` (facts and improvement usage per run), `grades-with-m2-rules/` and
+    `grades-probes-all-runs/` (results; `scoring/README.md` explains the two)
 - **Setup steps:** the usual ones from the README (Docker, `uv`, the key in `dev.env`, the `spec`
   link to `milestone-3-specs`). Leave `milestone-3-specs/` empty, as committed: the final setup
   gives the agent no spec files, only the three improvements. The improvements need no extra setup: they are installed with

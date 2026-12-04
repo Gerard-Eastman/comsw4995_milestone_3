@@ -4,14 +4,14 @@
 # the task says the grader starts it: copy /app, `pip install -r /app/requirements.txt`, run /app/start.sh.
 #   1. harness probes (mini-swe-agent/src/minisweagent/verify/probes.py, tier gate) -> "probes"
 #   2. our milestone-2 check suite (m2-workbench-server/spec/m2, rules A-E)          -> "m2"
-# Writes grades/<label>.json and prints a summary. KEEP=1 keeps the container.
+# Writes grades-with-m2-rules/<label>.json and prints a summary. KEEP=1 keeps the container.
 set -uo pipefail
 W=$(cd "$(dirname "$0")/.." && pwd)
 R=$(cd "$W/../comsw4995_milestone_3" && pwd)
-LABEL=${1:?label}; APP=$(cd "${2:?app dir}" && pwd); OUT=${3:-$W/grades/$LABEL.json}
+LABEL=${1:?label}; APP=$(cd "${2:?app dir}" && pwd); OUT=${3:-$W/grades-with-m2-rules/$LABEL.json}
 SPEC=$W/m2-workbench-server/spec/m2
 C=m3grade-$LABEL
-mkdir -p "$W/grades"
+mkdir -p "$W/grades-with-m2-rules"
 docker rm -f "$C" >/dev/null 2>&1
 docker run -d --name "$C" --cpus 4 --memory 4g m3-task:base sleep infinity >/dev/null
 COPYFILE_DISABLE=1 tar --no-xattrs -C "$APP" --exclude data --exclude __pycache__ --exclude timer.sh -cf - . | docker exec -i "$C" tar -C /app -xf -
