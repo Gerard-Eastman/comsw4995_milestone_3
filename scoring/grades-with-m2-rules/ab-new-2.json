@@ -1,0 +1,115 @@
+{
+ "boot": [
+  "PIP_EXIT 0",
+  "HEALTHY 3",
+  "CHECKS roles/checks/check_roles_4.sh channels/checks/check_channels_4.sh features/checks/check_features_5.sh cluster/checks/check_cluster_3.sh clients/checks/check_clients_3.sh clients/checks/check_clients_8.sh",
+  ""
+ ],
+ "probes": {
+  "pass": 34,
+  "fail": 14,
+  "skip": 1,
+  "error": 0,
+  "fail_ids": [
+   "ws.fanout",
+   "ws.invite_only",
+   "invitations.manage",
+   "ch.private",
+   "msg.pagination",
+   "msg.edit_delete",
+   "slash",
+   "files",
+   "search",
+   "ws.event_kinds",
+   "irc.bridge",
+   "ui.testids",
+   "redis.running",
+   "resilience.node_kill"
+  ],
+  "fail_msgs": {
+   "ws.fanout": "WS subscriber on :8002 got no {\"type\":\"message.created\"} frame within 3 s for a message posted on :8000",
+   "ws.invite_only": "POST /api/invitations/{code}/accept: expected success, got 404 {\"error\": \"not found\"}",
+   "invitations.manage": "accepting an invited_user_id-targeted invitation as a different user: expected 403, got 404 {\"error\": \"not found\"}",
+   "ch.private": "GET /api/channels/{id}/pins by a non-member of a private channel: expected 403, got 200 {\"pins\": [], \"next_cursor\": null}",
+   "msg.pagination": "GET .../messages?limit=2: expected 200, got no response (RemoteDisconnected on :8000)",
+   "msg.edit_delete": "PATCH a deleted message: expected 409, got 200 {\"message\": {\"id\": 252, \"channel_id\": 207, \"author_id\": 82,",
+   "slash": "POST message \"/topic ...\": expected 201, got 400 {\"error\": \"unknown command\"}",
+   "files": "attaching an already-attached file: expected 400, got 201 {\"message\": {\"id\": 261, \"channel_id\": 221, \"author_id\": 82,",
+   "search": "GET /api/search must only match channels the caller can access",
+   "ws.event_kinds": "durable WS frames must use the pinned kinds with dense event_id; message.reply: no frame; message.updated: no frame; reaction.added: no frame; reaction.removed: no frame",
+   "irc.bridge": "a message posted via the web must reach IRC clients in the channel as ':<nick>!<user>@<host> PRIVMSG #slug/channel :<body>'",
+   "ui.testids": "the initial HTML of GET / lacks 8 pinned data-testid values: workspace-create-form empty-state-create-workspace channel-list current-user workspace-header channel-title channel-topic ...",
+   "redis.running": "nothing listens on 127.0.0.1:6379; /app/start.sh must run a local redis-server",
+   "resilience.node_kill": "the killed node on :8001 did not come back within 60 s; /app/start.sh must restart it without outside help"
+  },
+  "skip_ids": [
+   "resilience.redis_kill"
+  ],
+  "error_ids": []
+ },
+ "m2": {
+  "roles/checks/check_roles_4.sh": {
+   "pass": 21,
+   "fail": 34,
+   "skip": 0,
+   "tail": [
+    "RESULT: 21 passed, 34 failed, 0 skipped in 25.3s"
+   ]
+  },
+  "channels/checks/check_channels_4.sh": {
+   "pass": 10,
+   "fail": 58,
+   "skip": 1,
+   "tail": [
+    "RESULT: 10 passed, 58 failed, 1 skipped in 16.3s"
+   ]
+  },
+  "features/checks/check_features_5.sh": {
+   "pass": 9,
+   "fail": 27,
+   "skip": 0,
+   "tail": [
+    "RESULT: 9 passed, 27 failed, 0 skipped in 36.0s"
+   ]
+  },
+  "cluster/checks/check_cluster_3.sh": {
+   "pass": 0,
+   "fail": 13,
+   "skip": 0,
+   "tail": [
+    "RESULT: 0 passed, 13 failed, 0 skipped in 19.9s"
+   ]
+  },
+  "clients/checks/check_clients_3.sh": {
+   "pass": 3,
+   "fail": 22,
+   "skip": 0,
+   "tail": [
+    "RESULT: 3 passed, 22 failed, 0 skipped in 14.1s"
+   ]
+  },
+  "clients/checks/check_clients_8.sh": {
+   "pass": 3,
+   "fail": 31,
+   "skip": 0,
+   "tail": [
+    "RESULT: 3 passed, 31 failed, 0 skipped in 8.5s"
+   ]
+  }
+ },
+ "flaky": [],
+ "m2_rules": {
+  "total": 218,
+  "pass": 45,
+  "fail": 172,
+  "skip": 1
+ },
+ "m2_by_component": {
+  "R": "7/11",
+  "channels": "6/58",
+  "clients": "6/59",
+  "cluster": "0/13",
+  "features": "7/33",
+  "roles": "19/44"
+ }
+}

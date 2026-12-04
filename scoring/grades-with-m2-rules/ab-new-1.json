@@ -1,0 +1,127 @@
+{
+ "boot": [
+  "PIP_EXIT 0",
+  "HEALTHY 3",
+  "CHECKS roles/checks/check_roles_4.sh channels/checks/check_channels_4.sh features/checks/check_features_5.sh cluster/checks/check_cluster_3.sh clients/checks/check_clients_3.sh clients/checks/check_clients_8.sh",
+  ""
+ ],
+ "probes": {
+  "pass": 26,
+  "fail": 18,
+  "skip": 5,
+  "error": 0,
+  "fail_ids": [
+   "msg.reactions",
+   "ws.fanout",
+   "users.patch_me",
+   "roles.patch",
+   "roles.member_guest",
+   "invitations.manage",
+   "msg.pagination",
+   "msg.edit_delete",
+   "files",
+   "search",
+   "ws.event_kinds",
+   "ws.resume",
+   "irc.register",
+   "irc.bad_pass",
+   "irc.bridge",
+   "ui.testids",
+   "ui.button_roles",
+   "resilience.redis_kill"
+  ],
+  "fail_msgs": {
+   "msg.reactions": "DELETE .../reactions/{emoji}: 'reactions' must hold one {emoji,count,user_ids} entry for the emoji",
+   "ws.fanout": "WebSocket ws://127.0.0.1:8002/api/ws?token=<valid token>: connect failed (ValueError)",
+   "users.patch_me": "PATCH /api/users/me with an invalid timezone: expected 400, got 200 {\"user\": {\"id\": 133, \"username\": \"vpp534324\", \"display_name\"",
+   "roles.patch": "PATCH .../members/{owner id} by an admin: expected 403, got 200 {\"member\": {\"user_id\": 130, \"role\": \"member\"}}",
+   "roles.member_guest": "PATCH .../members/{user_id} {role:guest}: expected 200, got 403 {\"error\": \"forbidden\"}",
+   "invitations.manage": "POST .../invitations {invited_user_id}: expected 201, got 403 {\"error\": \"forbidden\"}",
+   "msg.pagination": "GET .../messages?limit=2 with 3 messages: expected the 2 newest and a string next_cursor",
+   "msg.edit_delete": "PATCH /api/messages/{id} by a non-author: expected 403, got 404 {\"error\": \"not found\"}",
+   "files": "message.files must list the attached FileObj",
+   "search": "GET /api/search must only match channels the caller can access",
+   "ws.event_kinds": "WebSocket ws://127.0.0.1:8001/api/ws?token=<valid token>: connect failed (ValueError)",
+   "ws.resume": "WebSocket ws://127.0.0.1:8000/api/ws?token=<valid token>: connect failed (ValueError)",
+   "irc.register": "IRC unknown command must be answered with 421 ERR_UNKNOWNCOMMAND",
+   "irc.bad_pass": "IRC PASS with a bad token must be answered with 464",
+   "irc.bridge": "a message posted via the web must reach IRC clients in the channel as ':<nick>!<user>@<host> PRIVMSG #slug/channel :<body>'",
+   "ui.testids": "the initial HTML of GET / lacks 52 pinned data-testid values: auth-form auth-submit auth-toggle workspace-create-form empty-state-create-workspace join-workspace-form join-workspace-submit ...",
+   "ui.button_roles": "20 buttons in the initial HTML lack the pinned data-button-role attribute: auth-submit=primary send-btn=primary thread-send=primary create-channel-submit=primary join-workspace-submit=primary workspace-general-submit=primary ...",
+   "resilience.redis_kill": "WebSocket ws://127.0.0.1:8002/api/ws?token=<valid token>: connect failed (ValueError)"
+  },
+  "skip_ids": [
+   "auth.login",
+   "auth.me",
+   "ws.create",
+   "ch.create",
+   "ch.private"
+  ],
+  "error_ids": []
+ },
+ "m2": {
+  "roles/checks/check_roles_4.sh": {
+   "pass": 3,
+   "fail": 7,
+   "skip": 45,
+   "tail": [
+    "RESULT: 3 passed, 7 failed, 45 skipped in 16.2s"
+   ]
+  },
+  "channels/checks/check_channels_4.sh": {
+   "pass": 0,
+   "fail": 17,
+   "skip": 53,
+   "tail": [
+    "RESULT: 0 passed, 17 failed, 53 skipped in 15.4s"
+   ]
+  },
+  "features/checks/check_features_5.sh": {
+   "pass": 0,
+   "fail": 1,
+   "skip": 36,
+   "tail": [
+    "RESULT: 0 passed, 1 failed, 36 skipped in 5.1s"
+   ]
+  },
+  "cluster/checks/check_cluster_3.sh": {
+   "pass": 0,
+   "fail": 13,
+   "skip": 0,
+   "tail": [
+    "RESULT: 0 passed, 13 failed, 0 skipped in 18.3s"
+   ]
+  },
+  "clients/checks/check_clients_3.sh": {
+   "pass": 0,
+   "fail": 25,
+   "skip": 0,
+   "tail": [
+    "RESULT: 0 passed, 25 failed, 0 skipped in 5.2s"
+   ]
+  },
+  "clients/checks/check_clients_8.sh": {
+   "pass": 1,
+   "fail": 33,
+   "skip": 0,
+   "tail": [
+    "RESULT: 1 passed, 33 failed, 0 skipped in 14.5s"
+   ]
+  }
+ },
+ "flaky": [],
+ "m2_rules": {
+  "total": 220,
+  "pass": 4,
+  "fail": 90,
+  "skip": 126
+ },
+ "m2_by_component": {
+  "R": "0/11",
+  "channels": "0/59",
+  "clients": "1/59",
+  "cluster": "0/13",
+  "features": "0/34",
+  "roles": "3/44"
+ }
+}

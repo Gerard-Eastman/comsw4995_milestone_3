@@ -71,6 +71,10 @@
   keeping the judge out of reach of the change comes from Anthropic's post "How the Claude Code
   team thinks about verification".
 
+**Storage sentence (added Dec 4).** When the gate is on, the prompt also has a two-line
+"Storage" section that tells the agent not to share one SQLite file between the three nodes.
+Section 3, "The final setting", gives the reason and the runs.
+
 ### Improvement 3: checkpoints with rollback
 
 - **What it is:** Versioning of the agent's code, built into the agent code. It lives in
@@ -171,8 +175,11 @@ last rows use Genrui's milestone 2 setup (Run 5.3, 65 files, `spec-copies/m2-run
 itself, so its M2 rule count is not a hidden measure there. All were scored with `grade.sh`. Two
 runs that started in the same second share a timestamp, so the second job folder carries its label
 as a suffix. Labels in `scoring/` and `spec-copies/`, in table order: `imp2-3`, `imp2-4`, `all-3`, `all-4`,
-`all-5` and `all-6` (aborted, not scored), `all-7` and `all-8` (repeats 5 and 6), `gm-1`, `gm-2`,
-`gc-1`, `gc-2`, `m2all-gz-1`, `m2all-gz-2`.
+`all-5` and `all-6` (aborted, not scored), `all-7` and `all-8` (repeats 5 and 6), `ab-new-1`,
+`ab-old-2`, `ab-new-2` (repeats 7 to 9), `hint-2`, `hint-3`, `hint-4` (storage sentence), `gm-1`,
+`gm-2`, `gc-1`, `gc-2`, `m2all-gz-1`, `m2all-gz-2`. Two more runs (one of repeat 8's partner on
+the old code, one with the storage sentence) ended in Harbor's `AgentSetupTimeoutError` before
+the agent's first step and are not kept.
 
 | Setting | Repeat | Job folder | Check results | Cost | Ran checks (times) | Submitted with failures? | Problems |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -184,6 +191,12 @@ as a suffix. Labels in `scoring/` and `spec-copies/`, in table order: `imp2-3`, 
 | All improvements (with the port fix) | aborted | `2026-12-04__02-41-58_all-6` | not scored (run aborted) | $1.00 | harness: 1 gate (24 probes), 9 re-tests | no submit | Docker on the Mac stopped after 10 minutes and ended the trial (`NetworkConnectionError`); the gates ran without a gate error |
 | All improvements (with the port fix) | 5 | `2026-12-04__02-53-41` | probes 23/49, M2 rules 14/219 | $0.47 | harness: 3 gates, 7 re-tests; 24 checkpoints | yes: 20 failing, after 2 refusals | gates 18, 21, 17; final-version check: restored |
 | All improvements (with the port fix) | 6 | `2026-12-04__02-53-41_all-8` | probes 25/49, M2 rules 7/220 | $0.84 | harness: 5 gates, 10 re-tests; 25 checkpoints | yes: 16 failing, after 4 refusals | gates 13, 18, 21, 23, 9; final-version check: restored |
+| All improvements (with the port fix) | 7 | `2026-12-04__03-49-09` | probes 26/49, M2 rules 4/220 | $0.98 | harness: 5 gates, 14 re-tests; 27 checkpoints | yes: 18 failing, after 4 refusals | gates 20, 4, 21, 26, 25; final-version check: restored; SQLite |
+| All improvements (code before the port fix) | 8 | `2026-12-04__04-08-26` | probes 36/49, M2 rules 7/220 | $0.97 | harness: 5 gates, 17 re-tests; 32 checkpoints | yes: 8 failing, after 4 refusals | gates 25, 28, 31, 36, 6; final-version check: restored; SQLite; started together with repeat 9 |
+| All improvements (with the port fix) | 9 | `2026-12-04__04-08-26_ab-new-2` | probes 34/49, M2 rules 45/218 | $1.27 | harness: 4 gates, 14 re-tests; 37 checkpoints; `mem show` twice | yes: 14 failing, after 3 refusals | gates 26, 30, 34, 34; final-version check: kept; SQLite |
+| All improvements + storage sentence | 1 | `2026-12-04__04-33-19` | probes 41/49, M2 rules 35/160 | $0.63 | harness: 6 gates, 9 re-tests; 20 checkpoints | yes: 8 failing, after 5 refusals | gates 23, 25, 30, 33, 40, 41; final-version check: kept; no SQLite; the `clients` rule file stopped at its first rule, so M2 rules are of 160 |
+| All improvements + storage sentence | 2 | `2026-12-04__04-44-38` | probes 42/49, M2 rules 42/218 | $1.06 | harness: 4 gates, 8 re-tests; 30 checkpoints | yes: 6 failing, after 3 refusals | gates 34, 38, 42, 41; final-version check: restored; no SQLite |
+| All improvements + storage sentence | 3 | `2026-12-04__04-44-38_hint-4` | probes 41/49, M2 rules 42/218 | $1.02 | harness: 6 gates, 7 re-tests; 32 checkpoints | yes: 8 failing, after 5 refusals | gates 23, 27, 32, 34, 37, 41; final-version check: kept; no SQLite |
 | Gate + memory | 1 | `2026-12-03__19-36-58_gm-1` | probes 33/49, M2 rules 6/220 | $1.24 | harness: 3 gates, 17 re-tests; `mem show` 3 times | yes: 2 refusals, then accepted because the count did not grow | the last gate read 4 probes (login and speed probes timed out) but the same app passes 33 in a fresh container |
 | Gate + memory | 2 | `2026-12-03__19-55-49` | probes 44/49, M2 rules 37/218 | $0.68 | harness: 6 gates, 5 re-tests; `mem` 0 times | yes: 5 failing, after 5 refusals | none |
 | Gate + checkpoints | 1 | `2026-12-03__19-36-58` | probes 28/49, M2 rules 5/220 | $0.57 | harness: 5 gates, 15 re-tests; 27 checkpoints | yes: 14 failing, 7 cannot run, after 4 refusals | the last gate fell from 28 to 9 probes; the harness shipped the code of the 28-probe gate; `auth.login` failed at every gate |
@@ -468,6 +481,45 @@ baseline (27 to 41 probes against 8 and 20) but spread widely on the hidden rule
 All improvements runs spread as widely (23 to 47 probes, 7 to 52 rules). With this model one run
 tells little, and a fair comparison of settings needs enough runs to balance the storage choice
 of point 7.
+
+### The final setting: one prompt sentence about storage
+
+Runs compared: the five All improvements runs of Dec 4 (repeats 5 to 9) against three runs of the
+same night with one more section in the prompt, shown only when the gate is on (`verify_mode:
+"enforce"`), so the Baseline, Improvement 1 and Improvement 3 settings do not see it:
+
+> ## Storage
+>
+> Do not store data in a SQLite file shared by the three nodes: their writes block each other and
+> requests time out. Keep state in memory or in Redis.
+
+It comes from point 7 above: the gate reports the timeout at every check, but the agent does not
+give up the SQLite design, so we tell it before it starts.
+
+| | All, repeats 5 to 9 | All + storage sentence, 1 to 3 |
+| --- | --- | --- |
+| Uses a shared SQLite file | 5 of 5 | 0 of 3 |
+| Probes on final app (of 49) | 23, 25, 26, 36, 34 | 41, 42, 41 |
+| M2 rules on final app | 14, 7, 4, 7, 45 | 35, 42, 42 |
+| Cost | $0.47, $0.84, $0.98, $0.97, $1.27 | $0.63, $1.06, $1.02 |
+| Agent time (minutes) | 11, 15, 19, 24, 19 | 11, 13, 10 |
+
+1. **The sentence changes the design and the result.** No run with it uses SQLite, and all three
+   end at 41 or 42 probes and 35 to 42 M2 rules, the level of the earlier runs that happened to
+   avoid SQLite (41 to 47). The five runs without it, made in the same hours on the same machine,
+   all use SQLite and end at 23 to 36 probes; four of them pass 14 M2 rules or fewer.
+2. **It is cheaper in time.** With the sentence the agent needs 10 to 13 minutes; without it 11 to
+   24, because every gate on a slow app takes about a minute.
+3. **Old and new gate code behave alike.** Repeat 8 (code before the port fix) and repeat 9
+   (with it) ran side by side with SQLite apps: 36 and 34 probes, 4 and 3 refusals, no gate error.
+4. **Limits.** Three runs, one night, one machine. The sentence is specific to this task (three
+   nodes, one host), not a general harness feature; a general version would be a gate that
+   names the design problem when the same timeout repeats. The numbers in the tables of sections
+   2 and 3 for Improvement 2 only and All improvements were measured before the sentence
+   existed, so the committed final setting is "All improvements + storage sentence".
+
+**Consistency:** the three runs agree within one probe (41, 42, 41) and choose the same kind of
+storage; the runs without the sentence agree on SQLite but spread from 23 to 36.
 
 ### Extra setting: milestone 2 spec + all improvements
 
