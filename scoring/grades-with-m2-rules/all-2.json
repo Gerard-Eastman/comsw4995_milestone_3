@@ -1,0 +1,97 @@
+{
+ "boot": [
+  "PIP_EXIT 0",
+  "HEALTHY 3",
+  "CHECKS roles/checks/check_roles_4.sh channels/checks/check_channels_4.sh features/checks/check_features_5.sh cluster/checks/check_cluster_3.sh clients/checks/check_clients_3.sh clients/checks/check_clients_8.sh",
+  ""
+ ],
+ "probes": {
+  "pass": 43,
+  "fail": 6,
+  "skip": 0,
+  "error": 0,
+  "fail_ids": [
+   "msg.reactions",
+   "files",
+   "irc.bridge",
+   "ui.testids",
+   "ui.button_roles",
+   "resilience.redis_kill"
+  ],
+  "fail_msgs": {
+   "msg.reactions": "after one user removes the reaction: count must be 1",
+   "files": "attaching an already-attached file: expected 400, got 201 {\"message\": {\"id\": \"367afa6f04a1e98e\", \"channel_id\": \"128e86",
+   "irc.bridge": "a message posted via the web must reach IRC clients in the channel as ':<nick>!<user>@<host> PRIVMSG #slug/channel :<body>'",
+   "ui.testids": "the initial HTML of GET / lacks 11 pinned data-testid values: auth-form auth-submit auth-toggle channel-list current-user workspace-header channel-title ...",
+   "ui.button_roles": "1 buttons in the initial HTML lack the pinned data-button-role attribute: auth-submit=primary",
+   "resilience.redis_kill": "redis-server was not respawned within 40 s of being killed; /app/start.sh must respawn it"
+  },
+  "skip_ids": [],
+  "error_ids": []
+ },
+ "m2": {
+  "roles/checks/check_roles_4.sh": {
+   "pass": 16,
+   "fail": 39,
+   "skip": 0,
+   "tail": [
+    "RESULT: 16 passed, 39 failed, 0 skipped in 3.9s"
+   ]
+  },
+  "channels/checks/check_channels_4.sh": {
+   "pass": 11,
+   "fail": 58,
+   "skip": 0,
+   "tail": [
+    "RESULT: 11 passed, 58 failed, 0 skipped in 14.8s"
+   ]
+  },
+  "features/checks/check_features_5.sh": {
+   "pass": 5,
+   "fail": 27,
+   "skip": 4,
+   "tail": [
+    "RESULT: 5 passed, 27 failed, 4 skipped in 15.2s"
+   ]
+  },
+  "cluster/checks/check_cluster_3.sh": {
+   "pass": 5,
+   "fail": 8,
+   "skip": 0,
+   "tail": [
+    "RESULT: 5 passed, 8 failed, 0 skipped in 28.2s"
+   ]
+  },
+  "clients/checks/check_clients_3.sh": {
+   "pass": 1,
+   "fail": 24,
+   "skip": 0,
+   "tail": [
+    "RESULT: 1 passed, 24 failed, 0 skipped in 37.1s"
+   ]
+  },
+  "clients/checks/check_clients_8.sh": {
+   "pass": 1,
+   "fail": 33,
+   "skip": 0,
+   "tail": [
+    "RESULT: 1 passed, 33 failed, 0 skipped in 16.3s"
+   ]
+  }
+ },
+ "flaky": [],
+ "m2_rules": {
+  "total": 218,
+  "pass": 37,
+  "fail": 177,
+  "skip": 4
+ },
+ "m2_by_component": {
+  "R": "6/11",
+  "channels": "8/58",
+  "clients": "2/59",
+  "cluster": "5/13",
+  "features": "3/33",
+  "roles": "13/44"
+ }
+}

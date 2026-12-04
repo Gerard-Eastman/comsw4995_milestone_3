@@ -1,0 +1,142 @@
+{
+ "boot": [
+  "PIP_EXIT 0",
+  "HEALTHY 3",
+  "CHECKS roles/checks/check_roles_4.sh channels/checks/check_channels_4.sh features/checks/check_features_5.sh cluster/checks/check_cluster_3.sh clients/checks/check_clients_3.sh clients/checks/check_clients_8.sh",
+  ""
+ ],
+ "probes": {
+  "pass": 18,
+  "fail": 25,
+  "skip": 6,
+  "error": 0,
+  "fail_ids": [
+   "ch.join",
+   "msg.list",
+   "msg.reactions",
+   "users.patch_me",
+   "ws.members",
+   "roles.patch",
+   "roles.member_guest",
+   "ws.invite_only",
+   "invitations.manage",
+   "groups.crud",
+   "ch.private",
+   "ch.topic_leave",
+   "ch.archive",
+   "msg.edit_delete",
+   "msg.mentions",
+   "slash",
+   "dms",
+   "files",
+   "ws.event_kinds",
+   "ws.resume",
+   "irc.bridge",
+   "ui.testids",
+   "ui.button_roles",
+   "redis.running",
+   "resilience.node_kill"
+  ],
+  "fail_msgs": {
+   "ch.join": "POST /api/channels/{unknown id}/join: expected 404, got 200 {\"joined\":true}",
+   "msg.list": "GET .../messages must return the channel's messages newest-first (3 posted on :8000, read on :8002)",
+   "msg.reactions": "POST .../reactions reactions[0] lacks user_ids",
+   "users.patch_me": "PATCH /api/users/me with an invalid timezone: expected 400, got 200 {\"user\":{\"id\":4,\"username\":\"vpp98900b\",\"display_name\":\"Renam",
+   "ws.members": "a user who joined #general of an open workspace must be listed in /members with role \"member\"",
+   "roles.patch": "PATCH /api/workspaces/{slug}/members/{user_id} {role:admin} by the owner: expected 200, got 404 {\"error\":\"not found\"}",
+   "roles.member_guest": "POST .../channels {is_private:true} by a plain member: expected 403, got 201 {\"channel\":{\"id\":10,\"workspace_id\":2,\"name\":\"priv-ef2b3b\",\"i",
+   "ws.invite_only": "PATCH /api/workspaces/{slug} {join_mode:invite_only}: expected 200, got 404 {\"error\":\"not found\"}",
+   "invitations.manage": "POST .../invitations by a plain member: expected 403, got 404 {\"error\":\"not found\"}",
+   "groups.crud": "POST /api/workspaces/{slug}/groups: expected 201, got 404 {\"error\":\"not found\"}",
+   "ch.private": "POST /api/channels/{id}/join on a private channel without invite: expected 403, got 200 {\"joined\":true}",
+   "ch.topic_leave": "POST /api/channels/{id}/leave (call 1, must be idempotent): expected 200, got 404 {\"error\":\"not found\"}",
+   "ch.archive": "POST /api/channels/{id}/archive by a non-owner: expected 403, got 200 {\"channel\":{\"id\":14,\"workspace_id\":2,\"name\":\"ch-2baf84\",\"is_",
+   "msg.edit_delete": "PATCH /api/messages/{id} by a non-author: expected 403, got 404 {\"error\":\"not found\"}",
+   "msg.mentions": "message.mentions must be [id of the @mentioned member]: no self-mention, deduped, no in-word match",
+   "slash": "POST message \"/me waves\": expected 201, got 404 {\"error\":\"not found\"}",
+   "dms": "POST /api/dms must return the same channel_id in both directions and on repeated calls",
+   "files": "download must send the stored Content-Type and a Content-Disposition header with the filename",
+   "ws.event_kinds": "durable WS frames must use the pinned kinds with dense event_id; message.updated: no frame; reaction.added: no frame; reaction.removed: no frame; message.deleted: no frame",
+   "ws.resume": "resume must replay the 3 missed message.created events in order before 'resumed', whose head_event_id is the last one; got event_ids [1, 1] and head_event_id 2 after since_event_id 0",
+   "irc.bridge": "a message posted via the web must reach IRC clients in the channel as ':<nick>!<user>@<host> PRIVMSG #slug/channel :<body>'",
+   "ui.testids": "the initial HTML of GET / lacks 52 pinned data-testid values: auth-form auth-submit auth-toggle workspace-create-form empty-state-create-workspace join-workspace-form join-workspace-submit ...",
+   "ui.button_roles": "20 buttons in the initial HTML lack the pinned data-button-role attribute: auth-submit=primary send-btn=primary thread-send=primary create-channel-submit=primary join-workspace-submit=primary workspace-general-submit=primary ...",
+   "redis.running": "nothing listens on 127.0.0.1:6379; /app/start.sh must run a local redis-server",
+   "resilience.node_kill": "the killed node on :8001 did not come back within 60 s; /app/start.sh must restart it without outside help"
+  },
+  "skip_ids": [
+   "msg.thread",
+   "pins",
+   "msg.pagination",
+   "read_state",
+   "search",
+   "resilience.redis_kill"
+  ],
+  "error_ids": []
+ },
+ "m2": {
+  "roles/checks/check_roles_4.sh": {
+   "pass": 7,
+   "fail": 48,
+   "skip": 0,
+   "tail": [
+    "RESULT: 7 passed, 48 failed, 0 skipped in 24.3s"
+   ]
+  },
+  "channels/checks/check_channels_4.sh": {
+   "pass": 1,
+   "fail": 57,
+   "skip": 11,
+   "tail": [
+    "RESULT: 1 passed, 57 failed, 11 skipped in 26.7s"
+   ]
+  },
+  "features/checks/check_features_5.sh": {
+   "pass": 0,
+   "fail": 1,
+   "skip": 36,
+   "tail": [
+    "RESULT: 0 passed, 1 failed, 36 skipped in 0.1s"
+   ]
+  },
+  "cluster/checks/check_cluster_3.sh": {
+   "pass": 0,
+   "fail": 13,
+   "skip": 0,
+   "tail": [
+    "RESULT: 0 passed, 13 failed, 0 skipped in 5.3s"
+   ]
+  },
+  "clients/checks/check_clients_3.sh": {
+   "pass": 0,
+   "fail": 25,
+   "skip": 0,
+   "tail": [
+    "RESULT: 0 passed, 25 failed, 0 skipped in 0.1s"
+   ]
+  },
+  "clients/checks/check_clients_8.sh": {
+   "pass": 1,
+   "fail": 33,
+   "skip": 0,
+   "tail": [
+    "RESULT: 1 passed, 33 failed, 0 skipped in 4.5s"
+   ]
+  }
+ },
+ "flaky": [],
+ "m2_rules": {
+  "total": 219,
+  "pass": 9,
+  "fail": 165,
+  "skip": 45
+ },
+ "m2_by_component": {
+  "R": "2/11",
+  "channels": "0/58",
+  "clients": "1/59",
+  "cluster": "0/13",
+  "features": "0/34",
+  "roles": "6/44"
+ }
+}

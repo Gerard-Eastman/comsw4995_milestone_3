@@ -1,0 +1,82 @@
+{
+ "scorer": "no Docker: probes from grade_local.sh (grades-probes-all-runs/m2all-1.json), milestone 2 rules from grade_m2_local.sh, which gave exactly grade.sh's counts on all-1 and all-2",
+ "boot": [
+  "PIP_EXIT 0",
+  "HEALTHY 3",
+  "CHECKS roles/checks/check_roles_4.sh channels/checks/check_channels_4.sh features/checks/check_features_5.sh cluster/checks/check_cluster_3.sh clients/checks/check_clients_3.sh clients/checks/check_clients_8.sh",
+  ""
+ ],
+ "probes": {
+  "pass": 49,
+  "fail": 0,
+  "skip": 0,
+  "error": 0,
+  "fail_ids": [],
+  "skip_ids": []
+ },
+ "flaky": [],
+ "m2": {
+  "roles/checks/check_roles_4.sh": {
+   "pass": 28,
+   "fail": 27,
+   "skip": 0,
+   "tail": [
+    "RESULT: 28 passed, 27 failed, 0 skipped in 8.4s"
+   ]
+  },
+  "channels/checks/check_channels_4.sh": {
+   "pass": 29,
+   "fail": 40,
+   "skip": 0,
+   "tail": [
+    "RESULT: 29 passed, 40 failed, 0 skipped in 17.9s"
+   ]
+  },
+  "features/checks/check_features_5.sh": {
+   "pass": 11,
+   "fail": 22,
+   "skip": 3,
+   "tail": [
+    "RESULT: 11 passed, 22 failed, 3 skipped in 15.3s"
+   ]
+  },
+  "cluster/checks/check_cluster_3.sh": {
+   "pass": 8,
+   "fail": 5,
+   "skip": 0,
+   "tail": [
+    "RESULT: 8 passed, 5 failed, 0 skipped in 20.4s"
+   ]
+  },
+  "clients/checks/check_clients_3.sh": {
+   "pass": 7,
+   "fail": 18,
+   "skip": 0,
+   "tail": [
+    "RESULT: 7 passed, 18 failed, 0 skipped in 2.7s"
+   ]
+  },
+  "clients/checks/check_clients_8.sh": {
+   "pass": 7,
+   "fail": 27,
+   "skip": 0,
+   "tail": [
+    "RESULT: 7 passed, 27 failed, 0 skipped in 14.3s"
+   ]
+  }
+ },
+ "m2_rules": {
+  "total": 218,
+  "pass": 85,
+  "fail": 130,
+  "skip": 3
+ },
+ "m2_by_component": {
+  "R": "8/11",
+  "channels": "22/58",
+  "clients": "14/59",
+  "cluster": "8/13",
+  "features": "9/33",
+  "roles": "24/44"
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "boot": [
+  "PIP_EXIT 0",
+  "HEALTHY 3",
+  "CHECKS roles/checks/check_roles_4.sh channels/checks/check_channels_4.sh features/checks/check_features_5.sh cluster/checks/check_cluster_3.sh clients/checks/check_clients_3.sh clients/checks/check_clients_8.sh",
+  ""
+ ],
+ "probes": {
+  "pass": 47,
+  "fail": 2,
+  "skip": 0,
+  "error": 0,
+  "fail_ids": [
+   "msg.reactions",
+   "read_state"
+  ],
+  "fail_msgs": {
+   "msg.reactions": "after one user removes the reaction: count must be 1",
+   "read_state": "POST /api/channels/{id}/read {last_read_event_id:1}: expected 200, got no response (RemoteDisconnected on :8000)"
+  },
+  "skip_ids": [],
+  "error_ids": []
+ },
+ "m2": {
+  "roles/checks/check_roles_4.sh": {
+   "pass": 24,
+   "fail": 31,
+   "skip": 0,
+   "tail": [
+    "RESULT: 24 passed, 31 failed, 0 skipped in 8.6s"
+   ]
+  },
+  "channels/checks/check_channels_4.sh": {
+   "pass": 3,
+   "fail": 65,
+   "skip": 1,
+   "tail": [
+    "RESULT: 3 passed, 65 failed, 1 skipped in 19.6s"
+   ]
+  },
+  "features/checks/check_features_5.sh": {
+   "pass": 4,
+   "fail": 14,
+   "skip": 18,
+   "tail": [
+    "RESULT: 4 passed, 14 failed, 18 skipped in 2.0s"
+   ]
+  },
+  "cluster/checks/check_cluster_3.sh": {
+   "pass": 2,
+   "fail": 11,
+   "skip": 0,
+   "tail": [
+    "RESULT: 2 passed, 11 failed, 0 skipped in 8.4s"
+   ]
+  },
+  "clients/checks/check_clients_3.sh": {
+   "pass": 0,
+   "fail": 25,
+   "skip": 0,
+   "tail": [
+    "RESULT: 0 passed, 25 failed, 0 skipped in 24.2s"
+   ]
+  },
+  "clients/checks/check_clients_8.sh": {
+   "pass": 3,
+   "fail": 31,
+   "skip": 0,
+   "tail": [
+    "RESULT: 3 passed, 31 failed, 0 skipped in 11.4s"
+   ]
+  }
+ },
+ "flaky": [],
+ "m2_rules": {
+  "total": 218,
+  "pass": 34,
+  "fail": 165,
+  "skip": 19
+ },
+ "m2_by_component": {
+  "R": "5/11",
+  "channels": "1/58",
+  "clients": "3/59",
+  "cluster": "2/13",
+  "features": "2/33",
+  "roles": "21/44"
+ }
+}

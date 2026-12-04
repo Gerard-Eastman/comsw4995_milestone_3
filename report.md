@@ -97,44 +97,46 @@
 
 ## 2. Experiments
 
-All runs use an empty `/spec`. "Probes" is the number of the 49 harness probes that pass on the
-final `/app` in a fresh container. "M2 rules" is our milestone 2 check suite (about 219 rules for
-components A to E), which the agent never sees in these runs. Both are computed after the run by
-`scoring/grade.sh`; the per-run results are in `scoring/grades-with-m2-rules/`.
+All runs of the five settings use an empty `/spec`. "Probes" is the number of the 49 harness
+probes that pass on the final `/app` in a fresh container. "M2 rules" is our milestone 2 check
+suite (about 219 rules for components A to E), which the agent never sees in these runs. Both are computed after the run by
+`scoring/grade.sh`; the per-run results are in `scoring/grades-with-m2-rules/`, and every number in
+this report comes from there.
 
-`grade.sh` needs Genrui's milestone 2 suite, which is not in this repo, so the six runs of Dec 2 and
-3 have no M2 rule count. To compare all ten runs with one scorer, `scoring/grade_local.sh` runs the
-probe half of `grade.sh` the same way (fresh copy of `/app` without `data/`, a fresh Python 3.12
-venv, `pip install -r requirements.txt`, `start.sh`, wait for three healthy nodes, gate-tier probes
-with the 90 s deadline, failures re-run once) on one machine for every run; results are in
-`scoring/grades-probes-all-runs/`. On the four Nov 29 runs it reproduces `grade.sh` exactly for three of them
-(8, 41 and 34) and gives 16 instead of 20 for Baseline 1, whose IRC gateway did not start there.
-The analysis below uses these re-scored probe counts for all ten runs.
+As a cross-check, `scoring/grade_local.sh` runs the probe half of `grade.sh` without Docker (fresh
+copy of `/app` without `data/`, a fresh Python 3.12 venv, `pip install -r requirements.txt`,
+`start.sh`, wait for three healthy nodes, the gate probes with the 90 s deadline, failures re-run
+once) on one machine for every run; its results are in `scoring/grades-probes-all-runs/`. It gives
+the same probe count as `grade.sh` for 8 of the 10 runs, 16 instead of 20 for Baseline 1 (its IRC
+gateway did not start there) and 20 instead of 18 for Improvement 1 run 2. No conclusion below
+changes with either scorer. `scoring/README.md` explains the two folders and their labels.
 
-`milestone-3-specs/` is empty (only `.gitkeep`) in every setting, the final one included: all three
-improvements live in `mini-swe-agent/` and the prompts yaml, so every run's `/spec` was empty, as
-the baseline requires. `spec-copies/<label>/` keeps that (empty) `/spec` for each run, with these
-labels: `baseline-1`, `baseline-2`; `vil-3`, `vil-4` (Improvement 2 only); `imp1-1`, `imp1-2`;
-`imp3-1`, `imp3-2`; `all-1`, `all-2`; and `practice-*` for the three practice runs.
+`milestone-3-specs/` is empty (only `.gitkeep`) in every setting of the comparison, the final one
+included: all three improvements live in `mini-swe-agent/` and the prompts yaml, so every run's
+`/spec` was empty, as the baseline requires. `spec-copies/<label>/` keeps each run's `/spec`, with
+these labels: `baseline-1`, `baseline-2`; `vil-3`, `vil-4` (Improvement 2 only); `imp1-1`,
+`imp1-2`; `imp3-1`, `imp3-2`; `all-1`, `all-2`; `practice-*` for the three practice runs; and
+`m2all-1`, `m2all-2` for the extra setting below, the only runs with a non-empty `/spec`.
 
 All settings run the same code; only the three switches differ (`scoring/set_setting.sh`). With a
 switch off, that improvement's code does not run and its prompt section is not shown, so the
 Baseline and Improvement 2 runs stay valid after Improvements 1 and 3 were added. Baseline and
 Improvement 2 ran on Genrui's machine on Nov 29; Improvement 1, Improvement 3 and All improvements
-ran on Gerard's Mac (Colima, 4 CPUs, 12 GB) on Dec 2 and 3. Both of us ran two trials at a time.
+ran on Gerard's Mac (Colima, 4 CPUs, 12 GB) on Dec 2 and 3, and the extra setting on Dec 3. Both of
+us ran two trials at a time.
 
 | Setting | Repeat | Job folder | Check results | Cost | Ran checks (times) | Submitted with failures? | Problems |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Baseline | 1 | `2026-11-29__22-00-16` | probes 20/49 (16/49 re-scored), M2 rules 7/220 | $0.13 | 0 (no checks given) | yes: 24 probes failing | submitted after 25 steps, 5 minutes |
+| Baseline | 1 | `2026-11-29__22-00-16` | probes 20/49, M2 rules 7/220 | $0.13 | 0 (no checks given) | yes: 24 probes failing | submitted after 25 steps, 5 minutes |
 | Baseline | 2 | `2026-11-29__22-06-10` | probes 8/49, M2 rules 15/218 | $0.12 | 0 (no checks given) | yes: `GET /` fails and 40 probes cannot run | submitted after 23 steps |
-| Improvement 1 only | 1 | `2026-12-03__00-16-56` | probes 8/49 | $0.37 | 0 (no checks given); `mem` 0 times | yes: `POST /api/workspaces` hangs, 41 probes cannot run | the app stops answering once a workspace is created; 40 steps, 16 minutes |
-| Improvement 1 only | 2 | `2026-12-03__00-20-48` | probes 20/49 | $0.40 | 0 (no checks given); `mem show` once | yes: 24 probes failing | no roles, invitations, files or IRC bridge; 45 steps, 15 minutes |
+| Improvement 1 only | 1 | `2026-12-03__00-16-56` | probes 8/49, M2 rules 17/219 | $0.37 | 0 harness checks; `mem` 0 times | yes: 41 probes cannot run | node 8000 stops answering after the first workspace is created; 21 requirements name a route that is not in the code |
+| Improvement 1 only | 2 | `2026-12-03__00-20-48` | probes 18/49, M2 rules 9/219 | $0.40 | 0 harness checks; `mem show` once | yes: 25 failing, 6 cannot run | no Redis running, a killed node is not restarted |
 | Improvement 2 only | 1 | `2026-11-29__23-11-32` | probes 41/49, M2 rules 22/219 | $0.91 | harness: 6 gates, 10 re-tests | yes: 8 failing, after 5 refusals | no IRC registration, no Redis respawn |
 | Improvement 2 only | 2 | `2026-11-29__23-12-12` | probes 34/49, M2 rules 32/219 | $1.27 | harness: 5 gates, 16 re-tests | yes: 7 failing, after 4 refusals | the last fix broke 11 probes that passed in the gate before |
-| Improvement 3 only | 1 | `2026-12-03__00-48-52` | probes 8/49 | $0.07 | 0 (no checks given); `ckpt` 0 times, 5 automatic checkpoints | yes: `POST /api/workspaces` hangs, 41 probes cannot run | submitted after 14 steps, 2.4 minutes |
-| Improvement 3 only | 2 | `2026-12-03__00-50-13` | probes 25/49 | $0.40 | 0 (no checks given); `ckpt` 0 times, 23 automatic checkpoints | yes: 24 probes failing | submitted after 46 steps, 7 minutes |
-| All improvements | 1 | `2026-12-02__23-25-48` | probes 47/49 | $2.26 | harness: 5 gates, 32 re-tests; `mem show` twice; 44 checkpoints | yes: 2 failing (reactions, read state), accepted with under 6 minutes left | worked the full 45 minutes, the most expensive run |
-| All improvements | 2 | `2026-12-02__23-26-54` | probes 43/49 | $0.57 | harness: 6 gates, 13 re-tests; `mem` 0 times; 17 checkpoints | yes: 6 failing, after 5 refusals (the cap) | stopped at 26 minutes with 24 minutes unused |
+| Improvement 3 only | 1 | `2026-12-03__00-48-52` | probes 8/49, M2 rules 6/220 | $0.07 | 0 harness checks; 5 checkpoints, `ckpt` 0 times | yes: 41 probes cannot run | submitted after 14 steps, 2.4 minutes; node 8000 stops answering after the first workspace is created |
+| Improvement 3 only | 2 | `2026-12-03__00-50-13` | probes 25/49, M2 rules 9/219 | $0.40 | 0 harness checks; 23 checkpoints, `ckpt` 0 times | yes: 24 failing | submitted after 46 steps, 7 minutes |
+| All improvements | 1 | `2026-12-02__23-25-48` | probes 47/49, M2 rules 34/218 | $2.26 | harness: 5 gates, 32 re-tests; `mem show` twice; 56 checkpoints | yes: 2 failing (reactions, read state), after 4 refusals; the fifth submit came with under 6 minutes left, so it was accepted | used 45 of the 50 minutes |
+| All improvements | 2 | `2026-12-02__23-26-54` | probes 43/49, M2 rules 37/218 | $0.57 | harness: 6 gates, 13 re-tests; `mem` 0 times; 17 checkpoints | yes: 6 failing, after 5 refusals (the cap) | stopped after 26 minutes with $2.43 unused |
 
 Practice runs, kept in `tasks/slack-clone-course/jobs/practice/` and not used for the comparison,
 because the harness code changed after each of them:
@@ -145,70 +147,69 @@ because the harness code changed after each of them:
 | vil-1 | `2026-11-29__22-37-17` | 107 steps, $1.57, refused 5 times (17 to 34 probes), M2 rules 9/220 | none |
 | vil-2 | `2026-11-29__22-37-57` | 49 steps, $0.38, accepted at the first submit with only 4 probes run | bug: probes blocked by a hanging register request were not counted as failures; fixed before the two formal runs |
 
+Extra setting (optional in the milestone README): **milestone 2 spec + all improvements**. Same code
+and yaml as All improvements (all three switches on), but `/spec` holds Gerard's milestone 2 setup,
+Run 5.3: `README.md`, the specs for `base` and components `a` to `e` with their check scripts, and
+`tools/restart.sh` (copied in `spec-copies/m2all-1/` and `m2all-2/`). The agent sees a spec and
+checks here, so these runs are kept out of the comparison of the five settings above. These two
+runs were scored without Docker: the probes with `grade_local.sh`, and the milestone 2 rules with
+`scoring/grade_m2_local.sh`, which runs `grade.sh`'s milestone 2 steps the same way and gives exactly
+`grade.sh`'s counts on All 1 and All 2 (34 and 37, with the same failing and skipped rules).
+
+| Setting | Repeat | Job folder | Check results | Cost | Ran checks (times) | Submitted with failures? | Problems |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| M2 spec + all improvements | 1 | `2026-12-03__19-15-09` | probes 49/49, M2 rules 85/218 | $2.55 | spec check scripts in 87 commands, `restart.sh` 68 times; harness: 1 gate (49/49), 22 re-tests, 1 audit; `mem` 0 times; 64 checkpoints | no failing probe at the gate; accepted at the first submit | used 85% of the money in 21 minutes |
+| M2 spec + all improvements | 2 | `2026-12-03__19-24-31` | probes 49/49, M2 rules 82/218 | $2.70 | spec check scripts in 87 commands, `restart.sh` 85 times; harness: 1 gate (49/49), 19 re-tests, 1 audit; `mem` 0 times; 58 checkpoints | no failing probe at the gate; accepted at the first submit | used 90% of the money in 17 minutes |
+
 ## 3. Analysis
 
-All probe counts in this section are the re-scored ones from `scoring/grades-probes-all-runs/` (one scorer
-for every run). "Agent time" is the time from the start of the agent to the accepted submit, rounded.
+### Improvement 1
 
-| Setting | Probes, run 1 / run 2 (of 49) | Mean | Cost, mean | Agent time | Steps |
-| --- | --- | --- | --- | --- | --- |
-| Baseline | 16 / 8 | 12 | $0.13 | 5 / 4 min | 25 / 23 |
-| Improvement 1 only (memory) | 8 / 20 | 14 | $0.39 | 16 / 15 min | 40 / 45 |
-| Improvement 2 only (gate) | 41 / 34 | 37.5 | $1.09 | 16 / 18 min | 77 / 95 |
-| Improvement 3 only (checkpoints) | 8 / 25 | 16.5 | $0.24 | 2 / 7 min | 14 / 46 |
-| All improvements | 47 / 43 | 45 | $1.41 | 45 / 26 min | 115 / 50 |
+Runs compared: Baseline 1 and 2 against Improvement 1 only 1 and 2. The last two columns show how the
+ledger was used inside the All improvements runs.
 
-Two caveats hold for every comparison. First, with two repeats a single bad run moves a mean a
-lot: three of the ten apps (Baseline 2, Improvement 1 run 1, Improvement 3 run 1) stop answering
-early in the probe run, so most of their probes cannot run. Second, in the settings with the gate
-the agent is shown failing probes, so probes measure those runs partly on what they were trained
-against; in the settings without the gate the agent never sees a probe.
+| | Baseline 1 | Baseline 2 | Improvement 1, run 1 | Improvement 1, run 2 | All, run 1 | All, run 2 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Steps | 25 | 23 | 40 | 45 | 115 | 50 |
+| Minutes | 5 | 4 | 16 | 15 | 45 | 26 |
+| Cost | $0.13 | $0.12 | $0.37 | $0.40 | $2.26 | $0.57 |
+| `mem` commands | - | - | 0 | 1 (`show`) | 2 (`show`) | 0 |
+| Requirements marked done or skipped (of 76) | - | - | 0 | 0 | 0 | 0 |
+| Probes on final app (of 49) | 20 | 8 | 8 | 18 | 47 | 43 |
+| M2 rules on final app | 7 | 15 | 17 | 9 | 34 | 37 |
 
-### Improvement 1: requirement-ledger memory
+1. **Does it help?** Not alone. The mean is 13 probes and 13 milestone 2 rules, against 14 and 11
+   for the baseline, and the two repeats cross the two baselines on both measures. The agent worked
+   three times longer than the baseline (15 minutes against 5), but the apps are not better.
+   Inside All improvements the picture is different; see the last section.
+2. **Did the agent use it?** It saw it; it rarely operated it. The `<memory>` block came after every
+   command in all four runs, and the full list of open requirements was shown 3 to 8 times per run.
+   The agent ran `mem` three times in four runs, always `mem show`, and never marked a requirement
+   or wrote a note, so the ledger said "0/76 requirements done" from the first step to the last.
+   Each time it did read the ledger, its next step followed it. Improvement 1 run 2, step 42: "I'll
+   query the ledger's remaining open items to target the most valuable missing endpoint group
+   rather than making unfocused changes", and step 43 adds the missing frontend hooks. All run 1,
+   step 42: "The ledger confirms the most valuable remaining gap is bidirectional IRC bridging",
+   and after the second `mem show` (step 56) it builds the PATCH and DELETE routes for user groups
+   and the route that revokes an invitation.
+3. **Why or why not?** Three reasons.
+   - Memory never refuses anything. Both Improvement 1 runs submitted with over 85% of the money
+     and two thirds of the time unused, one with 21 requirements whose route was not in the code. This matches what we found
+     for Improvement 2: a refusal changes what the agent does, a note often does not.
+   - The agent does no bookkeeping. Marking a requirement costs a command and gives the agent
+     nothing back, so it never did it, and a counter that never moves carries no information.
+     The ledger should close items from evidence the harness can see, not from the agent's word.
+   - Two flaws in the command. `mem show` prints all 76 requirements, about 21,500 characters,
+     and the agent's shell output is cut above 10,000, so the middle of the list is hidden. And
+     the `[route not in code]` mark appears only in the periodic list, not in `mem show`: in All
+     run 1, step 56, the agent filtered `mem show` for that mark and found nothing.
 
-Runs compared: Baseline 1 and 2 against Improvement 1 only 1 and 2 (no gate in any of them), plus
-how All improvements 1 and 2 used the ledger.
+   **Consistency:** the two Improvement 1 runs agree on behaviour (16 and 15 minutes, 40 and 45
+   steps, three times the baseline's) but not on the result (8 and 18 probes; 17 and 9 milestone 2
+   rules, in the opposite order), and the four runs with memory split two and two on whether the
+   agent read the ledger at all.
 
-| | Baseline 1 | Baseline 2 | Improvement 1, run 1 | Improvement 1, run 2 |
-| --- | --- | --- | --- | --- |
-| Steps | 25 | 23 | 40 | 45 |
-| Cost | $0.13 | $0.12 | $0.37 | $0.40 |
-| Agent time | 4.8 min | 4.3 min | 15.8 min | 14.6 min |
-| `mem` commands | - | - | 0 | 1 (`mem show`) |
-| Requirements marked done | - | - | 0 of 76 | 0 of 76 |
-| Full open list shown | - | - | 3 times | 3 times |
-| Probes on final app (of 49) | 16 | 8 | 8 | 20 |
-
-1. **Does it help?** Not measurably for the final app. The probe mean goes from 12 to 14, inside
-   the noise: each pair has one run whose app hangs (Baseline 2 on `GET /`, Improvement 1 run 1
-   on `POST /api/workspaces`). What changed clearly is how long the agent works before it stops:
-   with the ledger in view both runs worked about 15 minutes and 40 to 45 steps instead of 5
-   minutes and 25 steps, at three times the cost. Without a gate, that extra work still ended in a
-   submit with 24 or more probes failing.
-2. **Did the agent use it?** As a display, yes; as a tool, almost never. In four runs with memory
-   on (Improvement 1 only and All improvements) `mem` ran three times in 250 steps, always
-   `mem show`, and no run ever marked a requirement done or wrote a note, so the counter stayed at
-   0 of 76. But the thoughts show the agent reading the block to choose its next task. Improvement
-   1 run 2, step 43: "The ledger confirms the remaining highest-impact browser gap is the pinned
-   initial DOM contract", after which it built that. All improvements run 1, step 42: "The ledger
-   confirms the most valuable remaining gap is bidirectional IRC bridging", and at step 56 it
-   filtered `mem show` for routes not in the code yet. All improvements run 2 and Improvement 1
-   run 1 never mention it.
-3. **Why or why not?** The part of the ledger the agent reacted to is the part that updates
-   itself: the count of open items whose endpoint is not in `/app` yet, and the open sections.
-   Marking items done is bookkeeping that gives a model without reasoning nothing in return, so it
-   skipped it and went on writing code. And the ledger never blocks anything: like the harness
-   notes in practice run vil-2, information alone does not stop an early submit; only the gate
-   does. Two lessons for a next version: the ledger should mark items itself (from the code and
-   from the probes the gate runs) instead of asking the agent to, and `mem show` should print the
-   same "route not in code" markers as the block (the agent noticed their absence at step 57 of
-   All improvements run 1).
-
-   **Consistency:** the two Improvement 1 runs agree on behaviour (about 15 minutes and 40 to 45
-   steps each, three times the baseline's) but not on the result (8 and 20 probes), and the four
-   runs with memory split two and two on whether the agent used the ledger at all.
-
-### Improvement 2: verification in the loop
+### Improvement 2
 
 Runs compared: Baseline 1 and 2 against Improvement 2 only 1 and 2.
 
@@ -224,7 +225,7 @@ Runs compared: Baseline 1 and 2 against Improvement 2 only 1 and 2.
 
 1. **Does it help?** Yes. Our main evidence is the milestone 2 rule suite, because the agent never
    sees it: the mean goes from 11 rules (7 and 15) to 27 (22 and 32). The probe count goes from a
-   mean of 14 (12 with Baseline 1 re-scored) to 37.5, but the refusals list exactly these probes, so a higher probe count mostly
+   mean of 14 to 37.5, but the refusals list exactly these probes, so a higher probe count mostly
    shows that the gate did its job, not that the app is close to done. The repeats agree in
    direction: both improvement runs beat both baselines on both measures. Two repeats are too few
    to say more than that. The absolute level is still low: 22 and 32 of about 219 rules, roughly
@@ -239,7 +240,7 @@ Runs compared: Baseline 1 and 2 against Improvement 2 only 1 and 2.
    "The clean-copy harness exposed six focused defects. I'll inspect the exact role/join/
    private-channel logic". The re-test after restarts ran 10 and 16 times and reported a
    regression once (run 2). The audit never fired, because every run submitted before 65% of the
-   budget.
+   budget (it fired only in the extra setting, at the end of this section).
 3. **Why or why not?** The baseline stops early: both baselines submitted after about 5 minutes
    and $0.13, sure that the work was done. The gate turns that early submit into a list of
    concrete failures, and the model is good at fixing a failure once it is named. Three limits
@@ -255,50 +256,86 @@ Runs compared: Baseline 1 and 2 against Improvement 2 only 1 and 2.
      reported three times that register no longer answered; the agent went on and submitted.
      Refusals change behaviour; notes alone do not always.
 
-### Improvement 3: checkpoints with rollback
+   **Consistency:** the two runs behave alike (4 and 5 refusals, a higher count at every gate until
+   run 2's last one) and both beat both baselines; they disagree on which measure they do better
+   on (run 1 has more probes, run 2 more milestone 2 rules).
 
-Runs compared: Baseline 1 and 2 against Improvement 3 only 1 and 2 for the tool alone; All
-improvements 1 and 2 for the part that works with the gate.
+### Improvement 3
+
+Runs compared: Baseline 1 and 2 against Improvement 3 only 1 and 2. The last two columns show the
+checkpoints inside the All improvements runs.
 
 | | Baseline 1 | Baseline 2 | Improvement 3, run 1 | Improvement 3, run 2 | All, run 1 | All, run 2 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Steps | 25 | 23 | 14 | 46 | 115 | 50 |
 | Cost | $0.13 | $0.12 | $0.07 | $0.40 | $2.26 | $0.57 |
-| Checkpoints saved | - | - | 5 | 23 | 44 | 17 |
+| Checkpoints saved by the harness | - | - | 5 | 23 | 56 | 17 |
 | `ckpt` commands | - | - | 0 | 0 | 0 | 0 |
-| Gate results recorded on checkpoints | - | - | - | - | 34, 38, 42, 45, 47 | 21, 24, 28, 31, 38, 43 |
-| Final-version check | - | - | - | - | kept (47 is the best) | kept (43 is the best) |
-| Probes on final app (of 49) | 16 | 8 | 8 | 25 | 47 | 43 |
+| Harness checks recorded on a checkpoint | - | - | - | - | 4 | 5 |
+| Final check against the best earlier check | - | - | - | - | 47 against 45 | 43 against 38 |
+| Probes on final app (of 49) | 20 | 8 | 8 | 25 | 47 | 43 |
+| M2 rules on final app | 7 | 15 | 6 | 9 | 34 | 37 |
 
-1. **Does it help?** Alone, not measurably: the probe mean goes from 12 to 16.5, and run 1
-   submitted after 14 steps and 2.4 minutes an app that hangs on `POST /api/workspaces`. Checkpoints
-   are insurance against a change that makes the app worse, and nothing alone tells the agent
-   that has happened, so there is nothing to roll back to. With the gate, they would have
-   mattered in Improvement 2 run 2, which went from 44 probes to 33 at the last gate and shipped
-   the worse version; with checkpoints the harness would have shipped the 44-probe code. That case
-   did not happen again: in both All improvements runs every gate passed more probes than the one
-   before, so the final-version check correctly kept the last version both times.
-2. **Did the agent use it?** The automatic part ran in all four runs: 5, 23, 44 and 17 checkpoints,
-   each gate result recorded on the code it tested, and no errors in `checkpoint_events.jsonl`.
-   The agent itself never ran `ckpt`, and the "fewer probes than check N" hint never fired.
-3. **Why or why not?** Rollback is worth something only after a regression the agent notices.
-   When All improvements run 2 broke channel creation for a few steps (the re-test after a
-   restart reported `ch.create`, `ch.join`, then `msg.post` regressions at steps 25 to 29), the
-   agent fixed forward and was back to 13 passing re-tests by step 31, without looking at a diff.
-   A model without reasoning tends to fix forward rather than restore. The part that does not
-   depend on the agent (shipping the best checked version) is the one we expect to pay off, but
-   two repeats with no late regression cannot show it; it is covered by the unit tests in
-   `mini-swe-agent/tests/checkpoint` (a worse final check ships the best code; an unchecked or a
-   better final version is kept).
+1. **Does it help?** We could not measure a gain. Alone, the mean is 16.5 probes and 7.5 milestone 2
+   rules, against 14 and 11 for the baseline; run 1 is the shortest run we have (14 steps, 2.4
+   minutes). In All improvements the rollback had nothing to do: in both runs the final check was
+   the best one, so the harness kept the final code.
+2. **Did the agent use it?** The automatic part ran; the command was never used. The harness saved
+   a checkpoint after every command that changed the code (5 to 56 per run) and showed the
+   `<checkpoint>` block each time. In the All runs every harness check was recorded on the
+   checkpoint of the code it tested, and at the accepted submit the harness compared the final
+   check with the best earlier one (the `final_kept` event in `checkpoint_events.jsonl`). The
+   agent never ran `ckpt list`, `diff` or `restore`. In All run 2 it took over the word but not the
+   command (step 34: "I'll submit this checkpoint to obtain the next harness result").
+3. **Why or why not?** Rollback is insurance, and in these runs the accident did not happen. The
+   number of passing probes rose at every check (34, 38, 42, 45, 47 and 21, 24, 28, 31, 38, 43), so
+   the last version was always the best. The accident is real: in Improvement 2 run 2 the count
+   fell from 44 to 33 at the last check, and with checkpoints on the harness would have shipped
+   the version that passed 44. The agent itself fixes forward. When a check names the failure, it
+   edits the code again and has no reason to go back. Without the gate there is no score to
+   compare versions, so only the manual undo is left, and runs of 14 to 46 steps did not need it.
+   The part that does not depend on the agent, shipping the best checked version, is covered by the
+   unit tests in `mini-swe-agent/tests/checkpoint` (a worse final check ships the best code; an
+   unchecked or a better final version is kept).
 
-   **Consistency:** the automatic part behaved the same in all four runs (no errors, every gate
-   recorded); the two Improvement 3 runs differ a lot in length (14 and 46 steps) and result (8 and
-   25 probes), as the two baselines do (16 and 8).
+   **Consistency:** the automatic part behaved the same in all four runs (no errors, every refused
+   check recorded on its checkpoint); the two Improvement 3 runs differ a lot in length (14 and 46
+   steps) and result (8 and 25 probes), as the two baselines do (20 and 8).
 
 ### Do the improvements work well together?
 
-Runs compared: Improvement 2 only 1 and 2 against All improvements 1 and 2. Both have the gate;
-All adds the ledger and checkpoints.
+Means of the two repeats of each setting:
+
+| | Baseline | Improvement 1 only | Improvement 2 only | Improvement 3 only | All improvements |
+| --- | --- | --- | --- | --- | --- |
+| Probes on final app (of 49) | 14 | 13 | 37.5 | 16.5 | 45 |
+| M2 rules on final app | 11 | 13 | 27 | 7.5 | 35.5 |
+| Cost | $0.13 | $0.39 | $1.09 | $0.24 | $1.41 |
+
+Yes, with a caveat about how sure we can be.
+
+- **All improvements is the best setting.** Both All runs beat both runs of every other setting on
+  both measures: at least 43 probes against at most 41, and at least 34 milestone 2 rules against
+  at most 32. It is also the most consistent pair (34 and 37 rules; Improvement 2 alone gave 22
+  and 32, the baseline 7 and 15). Against the baseline the app passes three times as many rules.
+- **Only the gate helps alone.** Memory and checkpoints never refuse a submit, so alone the agent
+  still submits after 2 to 16 minutes and they have little time to matter. The gate keeps the
+  agent working; then the other two have a job. In All run 1 the agent read the ledger twice before
+  its first submit and built what it listed (IRC bridging, group and invitation routes); its first
+  harness check passed 34 probes, against 26 and 32 for the gate alone. Checkpoints recorded every
+  check and would have shipped the best version if the last one had been worse.
+- **The three do not get in each other's way.** The memory, checkpoint and harness blocks appear
+  together after a command, no improvement logged an error in any run, and every run ended with a
+  normal submit.
+- **How sure we are.** Not very, about the size of the gain over the gate alone. There are two
+  repeats per setting. All run 2 never ran `mem` or `ckpt` and looks like a gate run, yet it
+  scored 37. The Improvement 2 runs and the All runs ran on different machines. So we claim that
+  All is at least as good as the gate alone and was better in both repeats, not a number.
+- **The cost.** All run 1 used $2.26 of the $3 limit and 45 of the 50 minutes. The absolute level
+  is still low: about 16% of the milestone 2 rules pass.
+
+The closest comparison is with the gate alone, since both settings have it and All adds the ledger
+and checkpoints:
 
 | | Improvement 2, run 1 | Improvement 2, run 2 | All, run 1 | All, run 2 |
 | --- | --- | --- | --- | --- |
@@ -307,32 +344,72 @@ All adds the ledger and checkpoints.
 | Accepted | 16 min, cap reached | 18 min, no progress | 45 min, under 6 min left | 26 min, cap reached |
 | Cost | $0.91 | $1.27 | $2.26 | $0.57 |
 | Probes on final app (of 49) | 41 | 34 | 47 | 43 |
+| M2 rules on final app | 22 | 32 | 34 | 37 |
 
-Against memory alone (14) and checkpoints alone (16.5), All improvements is far ahead (45), but
-most of that gap is the gate's: the closer comparison is with the gate alone, in the table above.
+The run that used the ledger (All run 1) built IRC bridging, file attachments, cross-node WebSocket
+delivery and Redis restart handling before its first submit at 32 minutes; then the gate took it
+from 34 to 47. The run that ignored the ledger (All run 2) behaved like an Improvement 2 run: it
+submitted at 9 minutes with 21 probes passing and climbed one refusal at a time. The three parts do
+different jobs: the gate makes the agent finish, the ledger widens what it builds before the gate
+starts listing failures, and checkpoints make the end safe if the last fix is a bad one.
 
-Yes, as far as two repeats can show. Both All runs end above both Improvement 2 runs (mean 45 vs
-37.5), neither ends on a regression, and the best run of the whole study (47 of 49) is an All run.
-The run that used the ledger (All run 1) worked through IRC bridging, file attachments,
-cross-node WebSocket delivery and Redis restart handling before its first submit at 32 minutes,
-and its first gate already passed 34 probes; then the gate took it to 47. The run that ignored the
-ledger (All run 2) behaved like an Improvement 2 run: it submitted at 9 minutes with 21 probes and
-climbed one refusal at a time. The three parts do different jobs: the gate makes the agent finish,
-the ledger widens what it builds before the gate starts listing failures, and checkpoints make the
-end safe if the last fix is a bad one. They do not get in each other's way, but they cost: the blocks add a few lines to every
-observation (and the full open list every 15 commands), and All run 1 is the most expensive run
-($2.26), still under the $3 cap.
+**Consistency:** the two All runs agree on the outcome (both above both gate-only runs on both
+measures) but not on how they got there (45 versus 26 minutes, $2.26 versus $0.57, ledger read or
+ignored).
 
 What we would change next, from these runs: refuse a submit that is worse than the previous gate
-(Improvement 2 run 2) or ship the best checkpoint, which our harness now does; cap refusals by
-remaining time instead of count (All run 2 stopped with 24 minutes unused); and let the ledger
-mark requirements itself from the gate's probe results, so the counter means something without
-the agent's bookkeeping.
+(Improvement 2 run 2), or ship the best checkpoint, which our harness now does; cap refusals by the
+time left instead of by count (All run 2 stopped with 24 minutes unused); and let the ledger mark
+requirements itself from the gate's probe results, so the counter means something without the
+agent's bookkeeping.
 
-**Consistency:** the two All runs agree on the outcome (47 and 43, both above both gate-only runs)
-but not on how they got there (45 versus 26 minutes, $2.26 versus $0.57, ledger used or ignored).
-We could not run the milestone 2 suite on the Dec 2 and 3 runs, so for
-those the probe count is the only measure of the final app.
+### Extra setting: milestone 2 spec + all improvements
+
+Runs compared: All improvements 1 and 2 (empty `/spec`) against milestone 2 spec + all improvements
+1 and 2 (`/spec` holds Gerard's milestone 2 setup, Run 5.3). Same code, same yaml, all three
+switches on. The milestone 2 rules we score with are Genrui's milestone 2 suite, a different spec
+from the one these runs saw, so they stay unseen here too.
+
+| | All, run 1 | All, run 2 | M2 spec + all, run 1 | M2 spec + all, run 2 |
+| --- | --- | --- | --- | --- |
+| Steps | 115 | 50 | 122 | 124 |
+| Cost | $2.26 | $0.57 | $2.55 | $2.70 |
+| Commands running a spec check script | - | - | 87 | 87 |
+| `restart.sh` runs | - | - | 68 | 85 |
+| Submits (refused) | 5 (4) | 6 (5) | 1 (0) | 1 (0) |
+| Accepted | 45 min | 26 min | 21 min | 17 min |
+| Probes passing at each gate | 34, 38, 42, 45, 47 | 21, 24, 28, 31, 38, 43 | 49 | 49 |
+| `mem` / `ckpt` commands | 2 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Checkpoints saved | 56 | 17 | 64 | 58 |
+| Probes on final app (of 49) | 47 | 43 | 49 | 49 |
+| M2 rules on final app (of 218) | 34 | 37 | 85 | 82 |
+
+1. **What changes with a spec?** The agent tests itself. It ran the spec's check scripts in 87 of
+   its commands in each run and the spec's `restart.sh` 68 and 85 times, then submitted once. The
+   gate passed all 49 probes at the first submit, so it never refused, and the re-test after
+   restarts (22 and 19 times) never found a regression. These are the only runs in which the audit
+   fired: both reached 65% of the money ($1.97) before their first submit, and the audit found 47
+   probes passing and none failing on the running cluster. Both final apps pass all 49 probes and
+   85 and 82 of the 218 milestone 2 rules, against 34 and 37 for All improvements: more than twice
+   as many rules the agent never ran. Every component gains (channels 22 and 20 of 58, against 1
+   and 8; clients 14 and 11 of 59, against 3 and 2). The spec spells out details of the contract
+   that `instruction.md` leaves open, and its checks make the agent test them; the rules test the
+   same details.
+2. **Do the improvements still help?** Little, in these two runs. With the spec's checks the gate
+   becomes a last confirmation on a clean copy of `/app`, which the milestone 2 setup did not have,
+   instead of the thing that keeps the agent working. The agent never ran `mem` or `ckpt`; the
+   harness saved checkpoints after code changes (64 and 58; the 40 newest automatic ones are kept),
+   but with a single gate there was nothing to compare or roll back. Nothing got in the way either:
+   no improvement logged an error and both runs ended with a normal submit.
+3. **The cost.** Running the spec's checks is expensive: $2.55 and $2.70 in 21 and 17 minutes. Run 2
+   submitted with $0.30 left, below the $0.45 a refusal needs, so the gate could not have refused it
+   had a probe failed. A spec and the gate compete for the same money.
+
+These runs do not change our final setup. The milestone README defines All improvements, the final
+setup that is replayed for the hidden tests, as the baseline's empty `/spec` plus every
+improvement, and offers the milestone 2 setup only as an extra setting. So `milestone-3-specs/`
+stays empty. What the runs do show is how much a detailed spec still adds on top of a better agent:
+with two runs each, 83.5 against 35.5 milestone 2 rules is the largest difference in this study.
 
 ## 4. Replay instructions
 
@@ -347,15 +424,18 @@ those the probe count is the only measure of the final app.
     the three switches, one prompt section per improvement (shown only when it is on), and the
     `<memory>`, `<checkpoint>` and `<harness>` blocks in the observation template
   - `mini-swe-agent/tests/memory/`, `mini-swe-agent/tests/checkpoint/`: tests (`pytest tests/memory tests/checkpoint`)
-  - `scoring/`: `set_setting.sh` (switches a setting), `grade.sh` (scores a finished run: probes and
-    the milestone 2 suite), `grade_local.sh` (the probe half without Docker, used to score all ten runs
-    the same way), `analyze.py` and `usage.py` (facts and improvement usage per run), `grades-with-m2-rules/` and
-    `grades-probes-all-runs/` (results; `scoring/README.md` explains the two)
+  - `scoring/`: `set_setting.sh` (switches a setting), `grade.sh` (scores a finished run: the probes
+    and our milestone 2 suite, which is kept outside this repo), `grade_local.sh` (the probe half
+    without Docker, the cross-check), `grade_m2_local.sh` (the milestone 2 half without Docker, used
+    for the extra setting), `analyze.py` and `usage.py` (facts and improvement usage per
+    run), and the results in `grades-with-m2-rules/` and `grades-probes-all-runs/`
+    (`scoring/README.md` explains the two)
+  - `spec-copies/`: each run's `/spec` (empty except for the extra setting's `m2all-*`)
 - **Setup steps:** the usual ones from the README (Docker, `uv`, the key in `dev.env`, the `spec`
   link to `milestone-3-specs`). Leave `milestone-3-specs/` empty, as committed: the final setup
-  gives the agent no spec files, only the three improvements. The improvements need no extra setup: they are installed with
-  `mini-swe-agent` on every run, use only the Python that runs the agent, and keep their files in
-  `/tmp`, outside `/app`. The committed yaml is the final setup ("All improvements"). To run another
+  gives the agent no spec files, only the three improvements. The improvements need no extra
+  setup: they are installed with `mini-swe-agent` on every run, use only the Python that runs the
+  agent, and keep their files in `/tmp`, outside `/app`. The committed yaml is the final setup ("All improvements"). To run another
   setting, switch it first from the repo root:
 
   ```bash
@@ -363,7 +443,8 @@ those the probe count is the only measure of the final app.
   ```
 
   With all three switched off (`baseline`), the agent gets exactly the prompt and observations of the
-  unmodified repo.
+  unmodified repo. For the extra setting, keep `all` and copy `spec-copies/m2all-1/` into
+  `milestone-3-specs/` first; empty the folder again afterwards.
 - **Commands:**
 
   ```bash
