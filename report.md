@@ -115,9 +115,12 @@ the same probe count as `grade.sh` for 8 of the 10 runs, 16 instead of 20 for Ba
 gateway did not start there) and 20 instead of 18 for Improvement 1 run 2. No conclusion below
 changes with either scorer. `scoring/README.md` explains the two folders and their labels.
 
-`milestone-3-specs/` is empty (only `.gitkeep`) in every setting of the comparison, the final one
-included: all three improvements live in `mini-swe-agent/` and the prompts yaml, so every run's
-`/spec` was empty, as the baseline requires. `spec-copies/<label>/` keeps each run's `/spec`, with
+`milestone-3-specs/` was empty (only `.gitkeep`) in every setting of the comparison: all three
+improvements live in `mini-swe-agent/` and the prompts yaml, so every run's `/spec` was empty, as
+the baseline requires. The submitted folder adds one file, a one-line `README.md` ("There is no
+spec for this run: work from instruction.md alone."), because the submission list asks for one.
+It gives the agent the same instruction as an empty `/spec`: `instruction.md` says to work from
+itself alone when `/spec` is empty. `spec-copies/<label>/` keeps each run's `/spec`, with
 these labels: `baseline-1`, `baseline-2`; `vil-3`, `vil-4` (Improvement 2 only); `imp1-1`,
 `imp1-2`; `imp3-1`, `imp3-2`; `all-1`, `all-2`; `practice-*` for the three practice runs; and
 `m2all-1`, `m2all-2` for the extra setting below, the only runs with a non-empty `/spec`.
@@ -357,7 +360,9 @@ Means of the two repeats of each setting:
 
 Yes, with a caveat about how sure we can be.
 
-- **All improvements is the best setting.** Both All runs beat both runs of every other setting on
+- **All improvements is the best setting in these first two runs per setting** (the later repeats
+  in "More repeats, and which part helps on top of the gate" below narrow this: over 6 runs All
+  averages 37.0 probes against 33.5 for the gate alone, and the ranges overlap). Both All runs beat both runs of every other setting on
   both measures: at least 43 probes against at most 41, and at least 34 milestone 2 rules against
   at most 32. It is also the most consistent pair (34 and 37 rules; Improvement 2 alone gave 22
   and 32, the baseline 7 and 15). Against the baseline the app passes three times as many rules.
@@ -566,7 +571,7 @@ from the one these runs saw, so they stay unseen here too.
 These runs do not change our final setup. The milestone README defines All improvements, the final
 setup that is replayed for the hidden tests, as the baseline's empty `/spec` plus every
 improvement, and offers the milestone 2 setup only as an extra setting. So `milestone-3-specs/`
-stays empty. What the runs do show is how much a detailed spec still adds on top of a better agent:
+holds no spec, only the one-line `README.md`. What the runs do show is how much a detailed spec still adds on top of a better agent:
 with two runs each, 83.5 against 35.5 milestone 2 rules is the largest difference in this study.
 
 ## 4. Replay instructions
@@ -590,10 +595,12 @@ with two runs each, 83.5 against 35.5 milestone 2 rules is the largest differenc
     (`scoring/README.md` explains the two)
   - `spec-copies/`: each run's `/spec` (empty except for the extra setting's `m2all-*`)
 - **Setup steps:** the usual ones from the README (Docker, `uv`, the key in `dev.env`, the `spec`
-  link to `milestone-3-specs`). Leave `milestone-3-specs/` empty, as committed: the final setup
-  gives the agent no spec files, only the three improvements. The improvements need no extra
+  link to `milestone-3-specs`). Leave `milestone-3-specs/` as committed (only the one-line
+  `README.md` saying there is no spec): the final setup gives the agent no spec files, only the
+  three improvements. The improvements need no extra
   setup: they are installed with `mini-swe-agent` on every run, use only the Python that runs the
-  agent, and keep their files in `/tmp`, outside `/app`. The committed yaml is the final setup ("All improvements"). To run another
+  agent, and keep their files in `/tmp`, outside `/app`. The committed yaml is the final setup: All improvements with the storage sentence (section 3,
+  "The final setting"). To run another
   setting, switch it first from the repo root:
 
   ```bash
@@ -602,7 +609,8 @@ with two runs each, 83.5 against 35.5 milestone 2 rules is the largest differenc
 
   With all three switched off (`baseline`), the agent gets exactly the prompt and observations of the
   unmodified repo. For the extra setting, keep `all` and copy `spec-copies/m2all-1/` into
-  `milestone-3-specs/` first; empty the folder again afterwards.
+  `milestone-3-specs/` first (its `README.md` replaces ours); afterwards restore the folder with
+  `git clean -fd` and `git checkout --` on it.
 - **Commands:**
 
   ```bash
