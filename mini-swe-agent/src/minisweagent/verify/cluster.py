@@ -1,8 +1,9 @@
 """Process and file helpers for the harness checks (Linux only, standard library only).
 
-The harness stops and starts the app's cluster by itself. It never selects a process by name:
-only PIDs that own one of the cluster ports (and their parent chain / children) are signalled,
-and the harness process, its ancestors and PID 1 are always excluded.
+The harness stops and starts the app's cluster by itself. It signals only PIDs that own one of the
+cluster ports, their parent chain and children, and processes with the exact command line of one of
+those (supervisor loops left by an earlier start). The harness process, its ancestors, PID 1 and
+PID 1's session are always excluded.
 """
 
 import hashlib
@@ -72,16 +73,47 @@ def _kill(pids, sig) -> None:
             pass
 
 
-def stop_cluster(timeout: float = 8.0) -> bool:
-    """Stop whatever serves the cluster ports. Returns True once all of them are free."""
+def _cmdline(pid: int) -> str:
+    try:
+        return Path(f"/proc/{pid}/cmdline").read_bytes().replace(b"\0", b" ").decode(errors="replace").strip()
+    except OSError:
+        return ""
+
+
+def _in_init_session(pid: int) -> bool:
+    """True for the container's own process chain (PID 1 and what it started), which must never be signalled."""
+    try:
+        return Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[3] == "1"
+    except (OSError, IndexError):
+        return True
+
+
+def leftovers(table: dict[int, tuple[int, int]], keep: set[int], seen: set[str]) -> set[int]:
+    """Processes with the command line of one already stopped: supervisor loops of an earlier start of the cluster."""
+    return {pid for pid in table if pid not in keep and _cmdline(pid) in seen and not _in_init_session(pid)} if seen else set()
+
+
+def stop_cluster(timeout: float = 15.0, quiet: float = 1.5) -> bool:
+    """Stop whatever serves the cluster ports. Returns True once all of them are free and stay free.
+
+    An agent that restarts its cluster by killing only the node processes leaves supervisor loops of earlier
+    starts behind. They own no port while they wait, and take the ports back a second later. So a process with
+    the same command line as one stopped here is stopped too, and after a kill the ports must stay free for
+    `quiet` seconds.
+    """
     end = time.time() + timeout
-    first = True
+    first, free_since, seen = True, None, set()
     while True:
         table = proc_table()
         keep = protected(table)
         owners = set().union(*listeners().values()) - keep
+        owners |= leftovers(table, keep, seen)
         if not owners:
-            return True
+            if first or time.time() > end or time.time() - (free_since := free_since or time.time()) >= quiet:
+                return True
+            time.sleep(0.3)
+            continue
+        free_since = None
         if time.time() > end:
             return False
         roots = set()
@@ -98,6 +130,7 @@ def stop_cluster(timeout: float = 8.0) -> bool:
             if pid not in tree and pid not in keep:
                 tree.add(pid)
                 todo.extend(children.get(pid, []))
+        seen |= {c for c in map(_cmdline, tree) if " " in c and not c.startswith("sleep ")}  # `sh` or `sleep 1` names nothing
         if first:
             _kill(roots, signal.SIGTERM)
             time.sleep(0.5)
