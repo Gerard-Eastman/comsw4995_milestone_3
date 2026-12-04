@@ -161,6 +161,36 @@ runs were scored without Docker: the probes with `grade_local.sh`, and the miles
 | M2 spec + all improvements | 1 | `2026-12-03__19-15-09` | probes 49/49, M2 rules 85/218 | $2.55 | spec check scripts in 87 commands, `restart.sh` 68 times; harness: 1 gate (49/49), 22 re-tests, 1 audit; `mem` 0 times; 64 checkpoints | no failing probe at the gate; accepted at the first submit | used 85% of the money in 21 minutes |
 | M2 spec + all improvements | 2 | `2026-12-03__19-24-31` | probes 49/49, M2 rules 82/218 | $2.70 | spec check scripts in 87 commands, `restart.sh` 85 times; harness: 1 gate (49/49), 19 re-tests, 1 audit; `mem` 0 times; 58 checkpoints | no failing probe at the gate; accepted at the first submit | used 90% of the money in 17 minutes |
 
+More runs, made on Genrui's Mac on Dec 3 and 4 after the tables above, two at a time, with the same
+code as the runs above (commit `dc80233`; repeats 5 and 6 of All improvements use the code with the
+port fix described in section 3, now on `main`): two more repeats of Improvement 2 only and of All
+improvements, and two settings that the milestone does not require, to see which part helps on
+top of the gate: **gate + memory** (checkpoints off) and **gate + checkpoints** (memory off). The
+last rows use Genrui's milestone 2 setup (Run 5.3, 65 files, `spec-copies/m2-run-5.3/` on branch
+`m2-spec`) as `/spec` with all improvements on; that spec contains the milestone 2 rule suite
+itself, so its M2 rule count is not a hidden measure there. All were scored with `grade.sh`. Two
+runs that started in the same second share a timestamp, so the second job folder carries its label
+as a suffix. Labels in `scoring/` and `spec-copies/`, in table order: `imp2-3`, `imp2-4`, `all-3`, `all-4`,
+`all-5` and `all-6` (aborted, not scored), `all-7` and `all-8` (repeats 5 and 6), `gm-1`, `gm-2`,
+`gc-1`, `gc-2`, `m2all-gz-1`, `m2all-gz-2`.
+
+| Setting | Repeat | Job folder | Check results | Cost | Ran checks (times) | Submitted with failures? | Problems |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Improvement 2 only | 3 | `2026-12-03__18-59-52_imp2-3` | probes 32/49, M2 rules 36/218 | $1.62 | harness: 0 gates (the gate raised an error), 20 re-tests | yes: 14 failing, 3 cannot run; the only submit was accepted unchecked | the gate could not free the cluster ports and failed open (fixed afterwards, see below); 116 steps, 18 minutes |
+| Improvement 2 only | 4 | `2026-12-03__19-19-14` | probes 27/49, M2 rules 4/220 | $0.65 | harness: 6 gates, 8 re-tests | yes: 19 failing, after 5 refusals (the cap) | the `auth.login` probe failed at every gate (a register request in it got no answer within 5 s), and almost every milestone 2 rule fails the same way |
+| All improvements | 3 | `2026-12-03__18-59-52` | probes 44/49, M2 rules 52/218 | $1.13 | harness: 6 gates, 11 re-tests; `mem show` once; 27 checkpoints | yes: 5 failing, after 5 refusals | the last gate fell from 44 to 14 probes; the harness shipped the code of the 44-probe gate |
+| All improvements | 4 | `2026-12-03__19-19-14_all-4` | probes 40/49, M2 rules 47/218 | $1.09 | harness: 6 gates, 11 re-tests; `mem` 0 times; 33 checkpoints | yes: 9 failing, after 5 refusals | first submit only after 56 steps |
+| All improvements (with the port fix) | aborted | `2026-12-04__02-41-58` | not scored (run aborted) | $0.39 | harness: 2 gates (20 and 25 probes), 7 re-tests | no submit | Docker on the Mac stopped after 10 minutes and ended the trial (`NetworkConnectionError`); the gates ran without a gate error |
+| All improvements (with the port fix) | aborted | `2026-12-04__02-41-58_all-6` | not scored (run aborted) | $1.00 | harness: 1 gate (24 probes), 9 re-tests | no submit | Docker on the Mac stopped after 10 minutes and ended the trial (`NetworkConnectionError`); the gates ran without a gate error |
+| All improvements (with the port fix) | 5 | `2026-12-04__02-53-41` | probes 23/49, M2 rules 14/219 | $0.47 | harness: 3 gates, 7 re-tests; 24 checkpoints | yes: 20 failing, after 2 refusals | gates 18, 21, 17; final-version check: restored |
+| All improvements (with the port fix) | 6 | `2026-12-04__02-53-41_all-8` | probes 25/49, M2 rules 7/220 | $0.84 | harness: 5 gates, 10 re-tests; 25 checkpoints | yes: 16 failing, after 4 refusals | gates 13, 18, 21, 23, 9; final-version check: restored |
+| Gate + memory | 1 | `2026-12-03__19-36-58_gm-1` | probes 33/49, M2 rules 6/220 | $1.24 | harness: 3 gates, 17 re-tests; `mem show` 3 times | yes: 2 refusals, then accepted because the count did not grow | the last gate read 4 probes (login and speed probes timed out) but the same app passes 33 in a fresh container |
+| Gate + memory | 2 | `2026-12-03__19-55-49` | probes 44/49, M2 rules 37/218 | $0.68 | harness: 6 gates, 5 re-tests; `mem` 0 times | yes: 5 failing, after 5 refusals | none |
+| Gate + checkpoints | 1 | `2026-12-03__19-36-58` | probes 28/49, M2 rules 5/220 | $0.57 | harness: 5 gates, 15 re-tests; 27 checkpoints | yes: 14 failing, 7 cannot run, after 4 refusals | the last gate fell from 28 to 9 probes; the harness shipped the code of the 28-probe gate; `auth.login` failed at every gate |
+| Gate + checkpoints | 2 | `2026-12-03__19-55-50` | probes 42/49, M2 rules 43/218 | $0.64 | harness: 6 gates, 7 re-tests; 25 checkpoints | yes: 7 failing, after 5 refusals | none |
+| Genrui's M2 spec + all improvements | 1 | `2026-12-03__20-10-42` | probes 49/49, M2 rules 206/218 | $3.02 | spec checks; harness: 0 gates, 21 re-tests; 40 checkpoints | never submitted | reached the $3 limit after 127 steps without a submit; the app left in `/app` still passes every probe |
+| Genrui's M2 spec + all improvements | 2 | `2026-12-03__20-10-42_m2all-gz-2` | probes 49/49, M2 rules 218/218 | $2.31 | spec checks; harness: 1 gate (49/49), 19 re-tests; 40 checkpoints | no failing probe at the gate; accepted at the first submit | 28 minutes, 113 steps |
+
 ## 3. Analysis
 
 ### Improvement 1
@@ -362,6 +392,60 @@ What we would change next, from these runs: refuse a submit that is worse than t
 time left instead of by count (All run 2 stopped with 24 minutes unused); and let the ledger mark
 requirements itself from the gate's probe results, so the counter means something without the
 agent's bookkeeping.
+
+### More repeats, and which part helps on top of the gate
+
+Runs compared: all Improvement 2 only runs against all All improvements runs, and the two extra
+settings gate + memory and gate + checkpoints (table "More runs" in section 2).
+
+| | Improvement 2 only | Gate + memory | Gate + checkpoints | All improvements |
+| --- | --- | --- | --- | --- |
+| Probes on final app (of 49), each run | 41, 34, 32, 27 | 33, 44 | 28, 42 | 47, 43, 44, 40, 23, 25 |
+| Mean | 33.5 | 38.5 | 35.0 | 37.0 |
+| M2 rules on final app, each run | 22, 32, 36, 4 | 6, 37 | 5, 43 | 34, 37, 52, 47, 14, 7 |
+| Mean | 23.5 | 21.5 | 24.0 | 31.8 |
+
+1. **With more repeats, All improvements is ahead of the gate alone on average, but not in every
+   run.** With 6 and 4 runs the probe mean is 37.0 against 33.5 and the M2 rule mean 31.8
+   against 23.5. The first four All runs end at 37 to 47 probes; repeats 5 and 6 end at 23 and 25, so
+   the ranges overlap (23 to 47 against 27 to 41). In both of those runs the `auth.login` probe
+   timed out at every gate and 9 to 37 probes could not run, the same pattern as in the three weak
+   runs of point 5; the run-to-run spread is larger than the gap between the two settings.
+2. **Checkpoints now have a case where they changed the result.** In All improvements run 3 the
+   gates read 31, 34, 36, 41, 44 and then 14, and in gate + checkpoints run 1 they read 18, 21, 25,
+   28 and then 9. Both times `checkpoint_events.jsonl` records `final_restored`: the harness
+   shipped the code of the best gate, and that app scores 44 and 28 in a fresh container, exactly
+   the best gate's count. Without checkpoints a run ships whatever its last version is, as
+   Improvement 2 run 2 did (44, then 33).
+3. **A low last gate is not always a broken app.** Gate + memory run 1 ended on a gate that read 4
+   (the login and speed probes timed out and 43 probes could not run), but its final app passes
+   33 probes in a fresh container. That gate ran while the other trial on the same machine was in
+   its own gate. So gate readings are noisy under load, and shipping the best checked version is
+   the safer rule either way.
+4. **Memory still shows no measurable effect.** Gate + memory ends at 33, 44 probes, inside the range
+   of the gate alone. In the four new runs with memory on, `mem show` ran 4 times and no item was
+   ever marked done.
+5. **Three apps score 4 to 6 M2 rules although they pass 27 to 33 probes** (Improvement 2 run 4,
+   gate + memory run 1, gate + checkpoints run 1). In all three the `auth.login` probe failed at
+   every gate with "POST /api/auth/register: no response (timeout after 5 s)" and the agent never
+   fixed it. Almost every milestone 2 rule registers and logs in first, so one slow endpoint fails
+   most of the suite. The probe count hides this, the hidden rules do not.
+6. **The gate failed open once, and we fixed the cause.** In Improvement 2 run 3 the only submit
+   was accepted unchecked: `verify_events.jsonl` ends with `gate_error: could not free the cluster
+   ports`. The agent had restarted its cluster about ten times by killing only the node PIDs, so
+   `start.sh`'s supervisor loops from the earlier starts kept running and took the ports back.
+   `stop_cluster` now also stops processes with the exact command line of one it already stopped,
+   and waits until the ports stay free (`mini-swe-agent/tests/verify/test_stop_cluster.py`
+   reproduces the case; with that run's real `/app` the old code leaves the ports taken again
+   after 3 s, the new code leaves nothing running). Two All improvements runs on the fixed code (repeats 5 and 6) went through 3 and 5 gates (8 in total) without a gate error and end at 23 and 25 probes. Both
+   also ended on a low last gate (17 after 21, and 9 after 23) and `final_restored` shipped the
+   best checked version. The fix changes nothing when no such
+   process is left, except a 1.5 s wait after each stop.
+
+**Consistency:** the four gate-only runs agree that the gate lifts the result well above the
+baseline (27 to 41 probes against 8 and 20) but spread widely on the hidden rules (4 to 36); the
+All improvements runs spread as widely (23 to 47 probes, 7 to 52 rules). With this model, one
+run tells little; the means over all repeats are the numbers to compare.
 
 ### Extra setting: milestone 2 spec + all improvements
 

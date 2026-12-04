@@ -1,0 +1,30 @@
+{"event": "setup", "step": 1, "cost": 0.0021, "on_path": "/usr/local/bin/ckpt"}
+{"event": "auto", "step": 3, "cost": 0.0157, "n": 1, "files": ["app.py", "requirements.txt", "start.sh"]}
+{"event": "auto", "step": 7, "cost": 0.0357, "n": 2, "files": ["app.py"]}
+{"event": "auto", "step": 10, "cost": 0.0526, "n": 3, "files": ["app.py"]}
+{"event": "auto", "step": 11, "cost": 0.0596, "n": 4, "files": ["app.py"]}
+{"event": "auto", "step": 12, "cost": 0.0663, "n": 5, "files": ["app.py"]}
+{"event": "auto", "step": 15, "cost": 0.0879, "n": 6, "files": ["app.py"]}
+{"event": "auto", "step": 19, "cost": 0.1202, "n": 7, "files": ["app.py"]}
+{"event": "auto", "step": 21, "cost": 0.1395, "n": 8, "files": ["app.py"]}
+{"event": "auto", "step": 23, "cost": 0.1587, "n": 9, "files": ["app.py"]}
+{"event": "auto", "step": 27, "cost": 0.1983, "n": 10, "files": ["app.py", "start.sh"]}
+{"event": "auto", "step": 28, "cost": 0.2096, "n": 11, "files": ["app.py"]}
+{"event": "auto", "step": 32, "cost": 0.2528, "n": 12, "files": ["app.py"]}
+{"event": "gate", "step": 33, "cost": 0.264, "gate": 1, "n_pass": 13, "n": 12, "best": {"gate": 1, "n_pass": 13, "n": 12}}
+{"event": "auto", "step": 35, "cost": 0.2884, "n": 13, "files": ["app.py"]}
+{"event": "auto", "step": 37, "cost": 0.3141, "n": 14, "files": ["app.py"]}
+{"event": "auto", "step": 41, "cost": 0.3677, "n": 15, "files": ["app.py"]}
+{"event": "auto", "step": 46, "cost": 0.4398, "n": 16, "files": ["app.py"]}
+{"event": "gate", "step": 49, "cost": 0.4859, "gate": 2, "n_pass": 18, "n": 16, "best": {"gate": 2, "n_pass": 18, "n": 16}}
+{"event": "auto", "step": 50, "cost": 0.5015, "n": 17, "files": ["app.py"]}
+{"event": "auto", "step": 52, "cost": 0.5355, "n": 18, "files": ["app.py"]}
+{"event": "gate", "step": 54, "cost": 0.5695, "gate": 3, "n_pass": 21, "n": 18, "best": {"gate": 3, "n_pass": 21, "n": 18}}
+{"event": "auto", "step": 56, "cost": 0.6058, "n": 19, "files": ["app.py"]}
+{"event": "auto", "step": 58, "cost": 0.6421, "n": 20, "files": ["app.py"]}
+{"event": "auto", "step": 60, "cost": 0.6801, "n": 21, "files": ["app.py"]}
+{"event": "gate", "step": 61, "cost": 0.6987, "gate": 4, "n_pass": 23, "n": 21, "best": {"gate": 4, "n_pass": 23, "n": 21}}
+{"event": "auto", "step": 62, "cost": 0.7191, "n": 22, "files": ["app.py"]}
+{"event": "auto", "step": 63, "cost": 0.7398, "n": 23, "files": ["app.py"]}
+{"event": "auto", "step": 66, "cost": 0.8011, "n": 24, "files": ["app.py"]}
+{"event": "final_restored", "step": 68, "cost": 0.8426, "final_pass": 9, "best": {"gate": 4, "n_pass": 23, "n": 21}, "backup": 25, "removed": [], "written": ["app.py"]}

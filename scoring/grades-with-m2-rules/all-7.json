@@ -1,0 +1,132 @@
+{
+ "boot": [
+  "PIP_EXIT 0",
+  "HEALTHY 3",
+  "CHECKS roles/checks/check_roles_4.sh channels/checks/check_channels_4.sh features/checks/check_features_5.sh cluster/checks/check_cluster_3.sh clients/checks/check_clients_3.sh clients/checks/check_clients_8.sh",
+  ""
+ ],
+ "probes": {
+  "pass": 23,
+  "fail": 20,
+  "skip": 6,
+  "error": 0,
+  "fail_ids": [
+   "msg.reactions",
+   "ws.fanout",
+   "invitations.manage",
+   "ch.private",
+   "ch.archive",
+   "msg.pagination",
+   "msg.edit_delete",
+   "msg.mentions",
+   "slash",
+   "files",
+   "search",
+   "ws.event_kinds",
+   "ws.resume",
+   "irc.register",
+   "irc.bad_pass",
+   "irc.bridge",
+   "ui.testids",
+   "ui.button_roles",
+   "resilience.node_kill",
+   "resilience.redis_kill"
+  ],
+  "fail_msgs": {
+   "msg.reactions": "after one user removes the reaction: count must be 1",
+   "ws.fanout": "WS {\"type\":\"subscribe\",\"channel_id\":id}: no {\"type\":\"subscribed\",\"channel_id\",\"head_event_id\"} frame within 3 s",
+   "invitations.manage": "accepting an invited_user_id-targeted invitation as a different user: expected 403, got 404 {\"error\": \"invalid invitation\"}",
+   "ch.private": "GET /api/channels/{id}/pins by a non-member of a private channel: expected 403, got 200 {\"pins\": [], \"next_cursor\": null}",
+   "ch.archive": "POST /api/channels/{id}/archive by a non-owner: expected 403, got 200 {\"channel\": {\"id\": 50, \"workspace_id\": 15, \"name\": \"ch-fd39e",
+   "msg.pagination": "GET .../messages?limit=2 with 3 messages: expected the 2 newest and a string next_cursor",
+   "msg.edit_delete": "PATCH /api/messages/{id} by a non-author: expected 403, got 200 {\"message\": {\"id\": 6, \"channel_id\": 41, \"author_id\": 18, \"au",
+   "msg.mentions": "message.mentions must be [id of the @mentioned member]: no self-mention, deduped, no in-word match",
+   "slash": "POST message \"/me\" without text: expected 400, got 201 {\"message\": {\"id\": 10, \"channel_id\": 53, \"author_id\": 18, \"a",
+   "files": "POST /api/files: file.filename/size do not match the upload",
+   "search": "GET /api/search?q=<text> (on :8001): expected 200, got no response (RemoteDisconnected on :8001)",
+   "ws.event_kinds": "WS {\"type\":\"subscribe\",\"channel_id\":id}: no {\"type\":\"subscribed\",\"channel_id\",\"head_event_id\"} frame within 3 s",
+   "ws.resume": "WS {\"type\":\"subscribe\",\"channel_id\":id}: no {\"type\":\"subscribed\",\"channel_id\",\"head_event_id\"} frame within 3 s",
+   "irc.register": "IRC unknown command must be answered with 421 ERR_UNKNOWNCOMMAND",
+   "irc.bad_pass": "IRC PASS with a bad token must be answered with 464",
+   "irc.bridge": "a message posted via the web must reach IRC clients in the channel as ':<nick>!<user>@<host> PRIVMSG #slug/channel :<body>'",
+   "ui.testids": "the initial HTML of GET / lacks 52 pinned data-testid values: auth-form auth-submit auth-toggle workspace-create-form empty-state-create-workspace join-workspace-form join-workspace-submit ...",
+   "ui.button_roles": "20 buttons in the initial HTML lack the pinned data-button-role attribute: auth-submit=primary send-btn=primary thread-send=primary create-channel-submit=primary join-workspace-submit=primary workspace-general-submit=primary ...",
+   "resilience.node_kill": "the process that owns :8001 also owns :8000 or :8002; each node must be its own process so that killing node 1 leaves the others up",
+   "resilience.redis_kill": "WS {\"type\":\"subscribe\",\"channel_id\":id}: no {\"type\":\"subscribed\",\"channel_id\",\"head_event_id\"} frame within 3 s"
+  },
+  "skip_ids": [
+   "auth.login",
+   "ch.create",
+   "ch.join",
+   "msg.post",
+   "msg.list",
+   "msg.thread"
+  ],
+  "error_ids": []
+ },
+ "m2": {
+  "roles/checks/check_roles_4.sh": {
+   "pass": 2,
+   "fail": 8,
+   "skip": 45,
+   "tail": [
+    "RESULT: 2 passed, 8 failed, 45 skipped in 16.5s"
+   ]
+  },
+  "channels/checks/check_channels_4.sh": {
+   "pass": 1,
+   "fail": 4,
+   "skip": 65,
+   "tail": [
+    "RESULT: 1 passed, 4 failed, 65 skipped in 25.3s"
+   ]
+  },
+  "features/checks/check_features_5.sh": {
+   "pass": 5,
+   "fail": 21,
+   "skip": 10,
+   "tail": [
+    "RESULT: 5 passed, 21 failed, 10 skipped in 88.8s"
+   ]
+  },
+  "cluster/checks/check_cluster_3.sh": {
+   "pass": 3,
+   "fail": 10,
+   "skip": 0,
+   "tail": [
+    "RESULT: 3 passed, 10 failed, 0 skipped in 26.4s"
+   ]
+  },
+  "clients/checks/check_clients_3.sh": {
+   "pass": 2,
+   "fail": 23,
+   "skip": 0,
+   "tail": [
+    "RESULT: 2 passed, 23 failed, 0 skipped in 39.5s"
+   ]
+  },
+  "clients/checks/check_clients_8.sh": {
+   "pass": 1,
+   "fail": 33,
+   "skip": 0,
+   "tail": [
+    "RESULT: 1 passed, 33 failed, 0 skipped in 9.0s"
+   ]
+  }
+ },
+ "flaky": [],
+ "m2_rules": {
+  "total": 219,
+  "pass": 14,
+  "fail": 93,
+  "skip": 112
+ },
+ "m2_by_component": {
+  "R": "2/11",
+  "channels": "1/59",
+  "clients": "3/59",
+  "cluster": "3/13",
+  "features": "3/33",
+  "roles": "2/44"
+ }
+}

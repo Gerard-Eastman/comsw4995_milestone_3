@@ -1,0 +1,126 @@
+{
+ "boot": [
+  "PIP_EXIT 0",
+  "HEALTHY 3",
+  "CHECKS roles/checks/check_roles_4.sh channels/checks/check_channels_4.sh features/checks/check_features_5.sh cluster/checks/check_cluster_3.sh clients/checks/check_clients_3.sh clients/checks/check_clients_8.sh",
+  ""
+ ],
+ "probes": {
+  "pass": 25,
+  "fail": 16,
+  "skip": 8,
+  "error": 0,
+  "fail_ids": [
+   "msg.reactions",
+   "ws.fanout",
+   "roles.member_guest",
+   "invitations.manage",
+   "ch.private",
+   "ch.archive",
+   "msg.edit_delete",
+   "slash",
+   "files",
+   "search",
+   "ws.resume",
+   "irc.register",
+   "irc.bad_pass",
+   "ui.testids",
+   "ui.button_roles",
+   "redis.running"
+  ],
+  "fail_msgs": {
+   "msg.reactions": "DELETE /api/messages/{id}/reactions/{emoji}: expected 200, got 404 {\"error\": \"not found\"}",
+   "ws.fanout": "WS subscriber on :8002 got no {\"type\":\"message.created\"} frame within 3 s for a message posted on :8001",
+   "roles.member_guest": "POST .../channels by a guest: expected 403, got 201 {\"channel\": {\"id\": 146, \"workspace_id\": 22, \"name\": \"gst-570",
+   "invitations.manage": "accepting an invited_user_id-targeted invitation as a different user: expected 403, got 200 {\"accepted\": true}",
+   "ch.private": "POST /api/channels/{id}/join on a private channel without invite: expected 403, got 200 {\"joined\": true}",
+   "ch.archive": "POST .../archive: channel.is_archived must be true",
+   "msg.edit_delete": "DELETE /api/messages/{id} by a user who is neither author nor owner: expected 403, got 200 {\"deleted\": true}",
+   "slash": "POST message with an unknown slash command: expected 400, got 201 {\"message\": {\"id\": 170, \"channel_id\": 153, \"author_id\": 106,",
+   "files": "POST /api/files: file.filename/size do not match the upload",
+   "search": "GET /api/search must only match channels the caller can access",
+   "ws.resume": "WS {\"type\":\"resume\",\"since_event_id\":n} on another node: no {\"type\":\"resumed\"} frame within 3 s",
+   "irc.register": "IRC registration (PASS <token>, NICK, USER) must emit 001-005 then 422; missing: 001 002 003 004 005 422",
+   "irc.bad_pass": "IRC PASS with a bad token must be answered with 464",
+   "ui.testids": "the initial HTML of GET / lacks 17 pinned data-testid values: auth-form auth-submit auth-toggle workspace-create-form channel-list new-channel-btn current-user ...",
+   "ui.button_roles": "5 buttons in the initial HTML lack the pinned data-button-role attribute: auth-submit=primary send-btn=primary join-workspace-submit=primary logout-btn=danger new-channel-btn=secondary",
+   "redis.running": "nothing listens on 127.0.0.1:6379; /app/start.sh must run a local redis-server"
+  },
+  "skip_ids": [
+   "auth.login",
+   "auth.me",
+   "ws.create",
+   "ch.create",
+   "ws.event_kinds",
+   "irc.join",
+   "irc.bridge",
+   "resilience.redis_kill"
+  ],
+  "error_ids": []
+ },
+ "m2": {
+  "roles/checks/check_roles_4.sh": {
+   "pass": 5,
+   "fail": 21,
+   "skip": 29,
+   "tail": [
+    "RESULT: 5 passed, 21 failed, 29 skipped in 119.0s"
+   ]
+  },
+  "channels/checks/check_channels_4.sh": {
+   "pass": 1,
+   "fail": 16,
+   "skip": 53,
+   "tail": [
+    "RESULT: 1 passed, 16 failed, 53 skipped in 15.4s"
+   ]
+  },
+  "features/checks/check_features_5.sh": {
+   "pass": 0,
+   "fail": 1,
+   "skip": 36,
+   "tail": [
+    "RESULT: 0 passed, 1 failed, 36 skipped in 5.1s"
+   ]
+  },
+  "cluster/checks/check_cluster_3.sh": {
+   "pass": 0,
+   "fail": 13,
+   "skip": 0,
+   "tail": [
+    "RESULT: 0 passed, 13 failed, 0 skipped in 15.5s"
+   ]
+  },
+  "clients/checks/check_clients_3.sh": {
+   "pass": 0,
+   "fail": 25,
+   "skip": 0,
+   "tail": [
+    "RESULT: 0 passed, 25 failed, 0 skipped in 5.1s"
+   ]
+  },
+  "clients/checks/check_clients_8.sh": {
+   "pass": 1,
+   "fail": 33,
+   "skip": 0,
+   "tail": [
+    "RESULT: 1 passed, 33 failed, 0 skipped in 12.4s"
+   ]
+  }
+ },
+ "flaky": [],
+ "m2_rules": {
+  "total": 220,
+  "pass": 7,
+  "fail": 103,
+  "skip": 110
+ },
+ "m2_by_component": {
+  "R": "0/11",
+  "channels": "1/59",
+  "clients": "1/59",
+  "cluster": "0/13",
+  "features": "0/34",
+  "roles": "5/44"
+ }
+}

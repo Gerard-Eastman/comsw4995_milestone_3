@@ -1,0 +1,21 @@
+{"event": "alarm", "step": 5, "elapsed": 135, "cost": 0.0225, "n_pass": 12, "n_fail": 4, "n_skip": 0, "regressions": []}
+{"event": "alarm", "step": 9, "elapsed": 180, "cost": 0.0425, "n_pass": 12, "n_fail": 4, "n_skip": 0, "regressions": []}
+{"event": "alarm", "step": 20, "elapsed": 225, "cost": 0.1063, "n_pass": 12, "n_fail": 4, "n_skip": 0, "regressions": []}
+{"event": "alarm", "step": 25, "elapsed": 283, "cost": 0.1455, "n_pass": 12, "n_fail": 4, "n_skip": 0, "regressions": ["ws.bad_token"]}
+{"event": "alarm", "step": 32, "elapsed": 320, "cost": 0.2051, "n_pass": 14, "n_fail": 2, "n_skip": 0, "regressions": []}
+{"event": "alarm", "step": 39, "elapsed": 367, "cost": 0.2759, "n_pass": 15, "n_fail": 1, "n_skip": 0, "regressions": []}
+{"event": "alarm", "step": 46, "elapsed": 412, "cost": 0.3523, "n_pass": 15, "n_fail": 1, "n_skip": 0, "regressions": []}
+{"event": "alarm", "step": 53, "elapsed": 470, "cost": 0.4403, "n_pass": 16, "n_fail": 0, "n_skip": 0, "regressions": []}
+{"event": "alarm", "step": 58, "elapsed": 515, "cost": 0.5085, "n_pass": 16, "n_fail": 0, "n_skip": 0, "regressions": []}
+{"event": "alarm", "step": 66, "elapsed": 561, "cost": 0.6263, "n_pass": 16, "n_fail": 0, "n_skip": 0, "regressions": []}
+{"event": "alarm", "step": 70, "elapsed": 593, "cost": 0.6906, "n_pass": 16, "n_fail": 0, "n_skip": 0, "regressions": []}
+{"event": "alarm", "step": 76, "elapsed": 644, "cost": 0.7918, "n_pass": 16, "n_fail": 0, "n_skip": 0, "regressions": []}
+{"event": "alarm", "step": 82, "elapsed": 698, "cost": 0.8998, "n_pass": 14, "n_fail": 2, "n_skip": 0, "regressions": ["msg.list", "msg.thread"]}
+{"event": "alarm", "step": 86, "elapsed": 750, "cost": 0.9752, "n_pass": 14, "n_fail": 2, "n_skip": 0, "regressions": ["msg.list", "msg.thread"]}
+{"event": "alarm", "step": 90, "elapsed": 799, "cost": 1.0534, "n_pass": 12, "n_fail": 0, "n_skip": 4, "regressions": []}
+{"event": "alarm", "step": 96, "elapsed": 848, "cost": 1.1739, "n_pass": 14, "n_fail": 0, "n_skip": 2, "regressions": []}
+{"event": "alarm", "step": 100, "elapsed": 902, "cost": 1.2585, "n_pass": 12, "n_fail": 0, "n_skip": 4, "regressions": []}
+{"event": "alarm", "step": 105, "elapsed": 952, "cost": 1.3665, "n_pass": 14, "n_fail": 0, "n_skip": 2, "regressions": []}
+{"event": "alarm", "step": 108, "elapsed": 1003, "cost": 1.4348, "n_pass": 14, "n_fail": 0, "n_skip": 2, "regressions": []}
+{"event": "alarm", "step": 112, "elapsed": 1055, "cost": 1.5269, "n_pass": 12, "n_fail": 0, "n_skip": 4, "regressions": []}
+{"event": "gate_error", "step": 116, "elapsed": 1094, "cost": 1.6202, "error": "RuntimeError('could not free the cluster ports')"}

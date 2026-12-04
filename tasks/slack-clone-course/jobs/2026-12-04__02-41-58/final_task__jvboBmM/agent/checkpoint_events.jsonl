@@ -1,0 +1,23 @@
+{"event": "setup", "step": 1, "cost": 0.0021, "on_path": "/usr/local/bin/ckpt"}
+{"event": "auto", "step": 3, "cost": 0.0141, "n": 1, "files": ["requirements.txt", "server.py", "start.sh"]}
+{"event": "auto", "step": 5, "cost": 0.0225, "n": 2, "files": ["server.py"]}
+{"event": "auto", "step": 6, "cost": 0.027, "n": 3, "files": ["server.py"]}
+{"event": "auto", "step": 8, "cost": 0.037, "n": 4, "files": ["server.py"]}
+{"event": "auto", "step": 13, "cost": 0.0643, "n": 5, "files": ["server.py"]}
+{"event": "auto", "step": 14, "cost": 0.0706, "n": 6, "files": ["server.py"]}
+{"event": "auto", "step": 18, "cost": 0.0998, "n": 7, "files": ["server.py"]}
+{"event": "auto", "step": 19, "cost": 0.1088, "n": 8, "files": ["server.py"]}
+{"event": "auto", "step": 20, "cost": 0.1186, "n": 9, "files": ["server.py"]}
+{"event": "auto", "step": 22, "cost": 0.1377, "n": 10, "files": ["irc.py", "start.sh"]}
+{"event": "auto", "step": 23, "cost": 0.1481, "n": 11, "files": ["server.py"]}
+{"event": "auto", "step": 25, "cost": 0.1685, "n": 12, "files": ["server.py"]}
+{"event": "auto", "step": 29, "cost": 0.2102, "n": 13, "files": ["start.sh"]}
+{"event": "auto", "step": 32, "cost": 0.2451, "n": 14, "files": ["server.py"]}
+{"event": "auto", "step": 33, "cost": 0.2571, "n": 15, "files": ["server.py"]}
+{"event": "auto", "step": 34, "cost": 0.2706, "n": 16, "files": ["redis_stub.py", "server.py", "start.sh"]}
+{"event": "gate", "step": 37, "cost": 0.3084, "gate": 1, "n_pass": 20, "n": 16, "best": {"gate": 1, "n_pass": 20, "n": 16}}
+{"event": "auto", "step": 39, "cost": 0.3348, "n": 17, "files": ["server.py", "start.sh"]}
+{"event": "auto", "step": 41, "cost": 0.3626, "n": 18, "files": ["server.py"]}
+{"event": "gate", "step": 43, "cost": 0.3919, "gate": 2, "n_pass": 25, "n": 18, "best": {"gate": 2, "n_pass": 25, "n": 18}}
+{"event": "auto", "step": 44, "cost": 0.4074, "n": 19, "files": ["server.py"]}
+{"event": "auto", "step": 45, "cost": 0.4222, "n": 20, "files": ["server.py"]}
