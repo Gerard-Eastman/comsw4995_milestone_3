@@ -407,10 +407,9 @@ settings gate + memory and gate + checkpoints (table "More runs" in section 2).
 
 1. **With more repeats, All improvements is ahead of the gate alone on average, but not in every
    run.** With 6 and 4 runs the probe mean is 37.0 against 33.5 and the M2 rule mean 31.8
-   against 23.5. The first four All runs end at 37 to 47 probes; repeats 5 and 6 end at 23 and 25, so
-   the ranges overlap (23 to 47 against 27 to 41). In both of those runs the `auth.login` probe
-   timed out at every gate and 9 to 37 probes could not run, the same pattern as in the three weak
-   runs of point 5; the run-to-run spread is larger than the gap between the two settings.
+   against 23.5. The first four All runs end at 40 to 47 probes; repeats 5 and 6 end at 23 and
+   25, so the ranges overlap (23 to 47 against 27 to 41). The run-to-run spread is larger than
+   the gap between the two settings, and point 7 shows where most of it comes from.
 2. **Checkpoints now have a case where they changed the result.** In All improvements run 3 the
    gates read 31, 34, 36, 41, 44 and then 14, and in gate + checkpoints run 1 they read 18, 21, 25,
    28 and then 9. Both times `checkpoint_events.jsonl` records `final_restored`: the harness
@@ -429,7 +428,8 @@ settings gate + memory and gate + checkpoints (table "More runs" in section 2).
    gate + memory run 1, gate + checkpoints run 1). In all three the `auth.login` probe failed at
    every gate with "POST /api/auth/register: no response (timeout after 5 s)" and the agent never
    fixed it. Almost every milestone 2 rule registers and logs in first, so one slow endpoint fails
-   most of the suite. The probe count hides this, the hidden rules do not.
+   most of the suite. The probe count hides this, the hidden rules do not. All improvements
+   repeats 5 and 6 show the same failure (14 and 7 rules).
 6. **The gate failed open once, and we fixed the cause.** In Improvement 2 run 3 the only submit
    was accepted unchecked: `verify_events.jsonl` ends with `gate_error: could not free the cluster
    ports`. The agent had restarted its cluster about ten times by killing only the node PIDs, so
@@ -437,15 +437,37 @@ settings gate + memory and gate + checkpoints (table "More runs" in section 2).
    `stop_cluster` now also stops processes with the exact command line of one it already stopped,
    and waits until the ports stay free (`mini-swe-agent/tests/verify/test_stop_cluster.py`
    reproduces the case; with that run's real `/app` the old code leaves the ports taken again
-   after 3 s, the new code leaves nothing running). Two All improvements runs on the fixed code (repeats 5 and 6) went through 3 and 5 gates (8 in total) without a gate error and end at 23 and 25 probes. Both
-   also ended on a low last gate (17 after 21, and 9 after 23) and `final_restored` shipped the
-   best checked version. The fix changes nothing when no such
-   process is left, except a 1.5 s wait after each stop.
+   after 3 s, the new code leaves nothing running). All improvements repeats 5 and 6 are the
+   first full runs on the fixed code. They went through 3 and 5 gates without a gate error (11
+   gates with the two aborted runs), and both ended on a low last gate (17 after 21, and 9 after
+   23), where `final_restored` shipped the best checked version. Because they scored low, we
+   checked that the fix is not the reason. Run on the same final app, the gate's steps give the
+   same counts with the old and the new `stop_cluster`: 44 and 44 passing probes for All run 3's
+   app, 21 and 21 for repeat 5's, 23 or 24 for repeat 6's (two gates each); only the first stop
+   takes 2.3 s instead of 0.8 s. Two apps scored the evening before score the same again on the
+   same machine (44 and 42). And the changed code first runs at a run's first submit, long after
+   the design choice of point 7.
+7. **One early design choice of the agent explains most of the spread.** In its first three
+   steps the agent either puts all state into one SQLite file that the three nodes share, or it
+   never uses SQLite. Of the 14 scored runs with the gate on (gate only, the two extra settings
+   and All), six never use SQLite and end at 41 to 47 probes (mean 43.5) and 22 to 52 M2 rules.
+   Eight use SQLite and end at 23 to 40 probes (mean 30.3) and 4 to 47 M2 rules, and five of
+   those eight have the `auth.login` timeout of point 5 through the whole run; no run without
+   SQLite has it. The six runs without the gate (Baseline, Improvement 1 only, Improvement 3
+   only) all use SQLite. The choice is made before the first submit, so the gate cannot
+   influence it, and the settings are not balanced on it: All improvements has three runs
+   without SQLite and three with it, Improvement 2 only one and three. Within each group the
+   settings differ little (without SQLite: 41 for the gate alone, 44 and 42 for the two extra
+   settings, 43 to 47 for All; with SQLite: 27 to 34, 33 and 28, 23 to 40). So the gap between
+   All improvements and the gate alone in point 1 may come from this choice and not from the
+   improvements. What the gate does not do is make the agent give up a design that keeps failing:
+   in the five runs with the timeout it refused 2 to 5 submits and the agent kept the SQLite file.
 
 **Consistency:** the four gate-only runs agree that the gate lifts the result well above the
 baseline (27 to 41 probes against 8 and 20) but spread widely on the hidden rules (4 to 36); the
-All improvements runs spread as widely (23 to 47 probes, 7 to 52 rules). With this model, one
-run tells little; the means over all repeats are the numbers to compare.
+All improvements runs spread as widely (23 to 47 probes, 7 to 52 rules). With this model one run
+tells little, and a fair comparison of settings needs enough runs to balance the storage choice
+of point 7.
 
 ### Extra setting: milestone 2 spec + all improvements
 
